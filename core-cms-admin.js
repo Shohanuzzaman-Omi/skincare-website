@@ -401,7 +401,12 @@ var MENU=[
  ['features','⧉','Plugins','প্লাগইন'],
  ['pos','⚒','Tools · POS Connect','টুলস · POS কানেক্ট'],
  ['set','⚙','Settings','সেটিংস'],
- ['checkout','◈','Payment','পেমেন্ট','sub'] /* Settings > Payment */
+ /* Settings dropdown: every Settings tab, each opens that tab directly */
+ ['set-general','◎','General','সাধারণ','sub','general'],
+ ['checkout','◈','Payment','পেমেন্ট','sub','payment'],
+ ['set-delivery','➤','Delivery','ডেলিভারি','sub','delivery'],
+ ['set-seo','⌕','SEO','SEO','sub','seo'],
+ ['set-security','⛨','Security & Backup','নিরাপত্তা ও ব্যাকআপ','sub','security']
 ];
 function menuLabel(entry){
  if(entry[0]==='items')return cmsLabel(CFG.itemLabel);
@@ -433,21 +438,39 @@ renderTabs=function(){origTabs();
  if(feats.state.pages!==false)addTab('pages','▭','Pages');
  if(feats.state.media!==false)addTab('media','▣','Media');
  addTab('appearance','◐','Appearance');
+ addTab('set-general','◎','General',true);
  if(feats.state.checkout)addTab('checkout','◈','Payment',true);
+ addTab('set-delivery','➤','Delivery',true);
+ addTab('set-seo','⌕','SEO',true);
+ addTab('set-security','⛨','Security & Backup',true);
  if(window.CoreCMSModules)addTab('features','⧉','Plugins');
  /* relabel + reorder the original buttons into sidebar order */
  var byId={};
+ var setKeyById={};MENU.forEach(function(e){if(e[5])setKeyById[e[0]]=e[5]});
  [].slice.call(nav.querySelectorAll('button')).forEach(function(b){
   var m=(b.getAttribute('onclick')||'').match(/tab='(\w+)'/);
   var id=b.getAttribute('data-cms-tab')||(m&&m[1]);
   if(id)byId[id]=b;
-  b.onclick=(function(id){return function(){tab=id;document.body.classList.remove('cmsMenuOpen');renderTabs();render()}})(id);
+  if(setKeyById[id]){
+   b.setAttribute('data-cms-settings-key',setKeyById[id]);
+   b.onclick=(function(key){return function(){
+    document.body.classList.remove('cmsMenuOpen');
+    if(window.cmsSettingsGo)cmsSettingsGo(key);
+    renderTabs(); /* refresh sidebar active state after the jump */
+   }})(setKeyById[id]);
+  }else{
+   b.onclick=(function(id){return function(){tab=id;document.body.classList.remove('cmsMenuOpen');renderTabs();render()}})(id);
+  }
  });
  MENU.forEach(function(entry){
   var id=entry[0],b=byId[id];if(!b)return;
   var label=menuLabel(entry);
   b.innerHTML='<span class="ic">'+entry[1]+'</span>'+esc(label);
-  b.classList.toggle('on',tab===id);
+  var on=tab===id;
+  if(entry[5])on=(entry[5]==='payment'&&tab==='checkout')
+   ||(tab==='set'&&typeof cmsSettingsTab==='function'&&cmsSettingsTab()===entry[5]);
+  if(id==='set')on=(tab==='set'||tab==='checkout');
+  b.classList.toggle('on',on);
   if(entry[4])b.classList.add('sub');
   nav.appendChild(b); /* append in MENU order = sidebar order */
   if(id==='orders'||id==='media'||id==='pos'){
@@ -887,6 +910,9 @@ function cmsApplySettingsTab(active){
   b.tabIndex=on?0:-1;});
  [].slice.call(document.querySelectorAll('[data-cms-set-panel]')).forEach(function(pn){
   pn.hidden=pn.getAttribute('data-cms-set-panel')!==active;});
+ /* keep the sidebar Settings dropdown in sync with the open tab */
+ [].slice.call(document.querySelectorAll('[data-cms-settings-key]')).forEach(function(b){
+  b.classList.toggle('on',b.getAttribute('data-cms-settings-key')===active);});
  var h=document.querySelector('#view .cmsTitle');
  if(h)h.textContent=cmsSettingsTitle();
 }
