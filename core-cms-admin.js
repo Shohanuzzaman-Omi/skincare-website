@@ -572,5 +572,203 @@ window.cmsVerify=function(i,ok){
  orders[i].status=ok?'confirmed':'cancelled';
  save('orders',orders);notice(ok?'Payment verified — order confirmed':'Payment rejected');render();
 };
+
+/* ================= Polish (2026-12-30, অমি approved) ================= */
+var polishCSS=[
+'#cmsSearch{background:#2c3338!important;color:#f0f0f1!important;border:1px solid #50575e!important;border-radius:4px;padding:6px 10px!important;margin:0!important;width:170px;font-size:13px}',
+'#cmsSearch::placeholder{color:#a7aaad}',
+'#cmsScheme{background:#2c3338!important;color:#f0f0f1!important;border:1px solid #50575e!important;margin:0!important;padding:5px!important;width:auto;font-size:12px}',
+'.cmsToast{position:fixed;right:18px;bottom:18px;background:#1d2327;color:#fff;border-left:4px solid #00a32a;padding:13px 18px;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.3);z-index:200;max-width:86vw;font-size:14px;animation:cmsIn .25s}',
+'@keyframes cmsIn{from{transform:translateY(12px);opacity:0}}',
+'.cmsProgress{height:12px;background:#dcdcde;border-radius:8px;overflow:hidden;margin:8px 0}',
+'.cmsProgress i{display:block;height:100%;background:linear-gradient(90deg,#2271b1,#00a32a);border-radius:8px;transition:width .4s}',
+'.cmsCheck{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0f0f1}',
+'.cmsCheck .done{color:#00a32a;font-weight:700}.cmsCheck .todo{color:#dba617;font-weight:700}',
+'.cmsCheck a{margin-left:auto;color:#2271b1;text-decoration:none;font-size:13px}',
+'.cmsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}',
+'.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600}',
+'.pill.new{background:#fcf0c8;color:#7a5b00}.pill.confirmed{background:#dbeafe;color:#1e40af}',
+'.pill.delivered{background:#d5e8d4;color:#1e6b1e}.pill.cancelled{background:#f8d7da;color:#842029}',
+'.pill.pending{background:#fde68a;color:#92400e}',
+'.cmsEmpty{text-align:center;padding:22px 12px;color:#646970}',
+'.cmsEmpty .big{font-size:34px;display:block;margin-bottom:8px}',
+'.cmsPreview{border:1px solid #c3c4c7;border-radius:6px;overflow:hidden;margin:10px 0}',
+'.cmsPreviewBar{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff;font-weight:700}',
+'.cmsPreviewBar img{height:34px;background:#fff;border-radius:4px;padding:2px}',
+'.cmsPreviewBody{padding:14px 16px;background:#fff}.cmsPreviewBtn{display:inline-block;color:#fff;padding:7px 16px;border-radius:4px;font-size:13px}',
+'.cmsFilterBtns button{margin-right:6px}.cmsFilterBtns button.on{background:#2271b1!important;color:#fff!important}',
+'/* colour schemes */',
+'body.cms-scheme-light #cmsTopbar,body.cms-scheme-light #cmsSidebar{background:#f6f7f7;color:#1d2327}',
+'body.cms-scheme-light #tabs button{color:#1d2327!important}body.cms-scheme-light #cmsSidebar .brand{color:#1d2327}',
+'body.cms-scheme-light #cmsTopbar a{color:#1d2327}',
+'body.cms-scheme-blue #cmsTopbar,body.cms-scheme-blue #cmsSidebar{background:#0a2a4a}',
+'body.cms-scheme-dark{background:#1d2327!important}body.cms-scheme-dark #cmsContent{color:#e5e7eb}',
+'body.cms-scheme-dark .card,body.cms-scheme-dark .stat,body.cms-scheme-dark .cmsWelcome{background:#2c3338!important;color:#e5e7eb!important;border-color:#50575e!important}',
+'body.cms-scheme-dark .card h3,body.cms-scheme-dark .cmsWelcome h2,body.cms-scheme-dark #cmsContent h1.cmsTitle,body.cms-scheme-dark .stat b{color:#fff}',
+'body.cms-scheme-dark label{color:#e5e7eb!important}body.cms-scheme-dark small{color:#a7aaad!important}',
+'body.cms-scheme-dark input,body.cms-scheme-dark select,body.cms-scheme-dark textarea{background:#1d2327!important;color:#fff!important}',
+'body.cms-scheme-dark .item{border-color:#50575e!important}body.cms-scheme-dark .item:nth-child(even){background:#23282d}',
+'@media(max-width:782px){#tabs button{min-height:48px}.btn,.btn2{min-height:44px;padding:10px 16px!important}',
+'#cmsTopbar a{white-space:nowrap}#cmsSearch{width:110px}#cmsScheme{display:none}input,select,textarea{min-height:44px}}'
+].join('\n');
+var ps=document.createElement('style');ps.textContent=polishCSS;document.head.appendChild(ps);
+
+function scheme(){try{return localStorage.getItem(CFG.slug+'_scheme')||'default'}catch(e){return 'default'}}
+function applyScheme(s){document.body.classList.remove('cms-scheme-light','cms-scheme-dark','cms-scheme-blue');
+ if(s!=='default')document.body.classList.add('cms-scheme-'+s);
+ try{localStorage.setItem(CFG.slug+'_scheme',s)}catch(e){}
+ var sel=document.getElementById('cmsScheme');if(sel)sel.value=s;}
+window.cmsSetScheme=function(s){applyScheme(s);toast('Admin colour scheme: '+s)};
+
+function toast(msg){var old=document.querySelector('.cmsToast');if(old)old.remove();
+ var t=document.createElement('div');t.className='cmsToast';t.textContent=msg;document.body.appendChild(t);
+ setTimeout(function(){t.remove()},3400);}
+
+/* unsaved warning */
+var cmsDirty=false;
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#view'))cmsDirty=true});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');
+ if(b&&/save|publish|update|apply|activate|deactivate|verified/i.test(b.textContent))setTimeout(function(){cmsDirty=false},50)});
+window.addEventListener('beforeunload',function(e){if(cmsDirty){e.preventDefault();e.returnValue=''}});
+
+/* topbar search + scheme */
+function polishTopbar(){
+ var top=document.getElementById('cmsTopbar');if(!top||document.getElementById('cmsSearch'))return;
+ var wrap=document.createElement('span');wrap.className='hideM';
+ wrap.innerHTML='<input id="cmsSearch" type="search" placeholder="🔎 Menu search…" list="cmsMenuList">'
+  +'<datalist id="cmsMenuList">'+MENU.map(function(m){return '<option value="'+esc(m[2]||(m[0]==='items'?CFG.itemLabel:m[0]==='orders'?CFG.orderLabel:m[0]))+'">'}).join('')+'</datalist>'
+  +' <select id="cmsScheme" onchange="cmsSetScheme(this.value)" title="Admin colour scheme">'
+  +['default','light','dark','blue'].map(function(s){return '<option value="'+s+'">'+s[0].toUpperCase()+s.slice(1)+'</option>'}).join('')+'</select>';
+ var sp=top.querySelector('.sp');top.insertBefore(wrap,sp);
+ applyScheme(scheme());
+ document.getElementById('cmsSearch').addEventListener('change',function(){
+  var q=this.value.toLowerCase();
+  var hit=MENU.filter(function(m){var l=(m[2]||(m[0]==='items'?CFG.itemLabel:m[0]==='orders'?CFG.orderLabel:m[0])).toLowerCase();return l.indexOf(q)>=0})[0];
+  if(hit){tab=hit[0];renderTabs();render();this.value=''}});
+ document.addEventListener('keydown',function(e){
+  if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+   e.preventDefault();document.getElementById('cmsSearch').focus()}});
+}
+
+function setupChecklist(){
+ var s=payCfg(),feats=cmsFeatures();
+ var payOn=Object.keys(s.pay||{}).some(function(k){return s.pay[k]&&s.pay[k].on});
+ var steps=[
+  ['Logo বসানো',!!s.logo,'appearance'],
+  ['Phone / WhatsApp নম্বর',!!(s.phone||s.wa),'set'],
+  ['ঠিকানা (address)',!!s.address,'set'],
+  ['Payment method চালু',payOn,'checkout'],
+  ['Features / Plugins বাছাই ('+feats.on.length+' active)',feats.on.length>0,'features'],
+  [(CFG.itemLabel||'Items')+' যোগ করা',(typeof items!=='undefined'&&items.length>0),'items']
+ ];
+ var done=steps.filter(function(x){return x[1]}).length,pct=Math.round(done/steps.length*100);
+ return '<div class="card"><h3>🚀 Setup checklist — '+pct+'% ready</h3>'
+  +'<div class="cmsProgress"><i style="width:'+pct+'%"></i></div>'
+  +steps.map(function(x){return '<div class="cmsCheck"><span class="'+(x[1]?'done':'todo')+'">'+(x[1]?'✓':'○')+'</span> '+esc(x[0])
+   +(x[1]?'':'<a href="#" onclick="tab=\''+x[2]+'\';renderTabs();render();return false">এখনই করুন →</a>')+'</div>'}).join('')+'</div>';
+}
+function recentCard(){
+ var list=(typeof orders!=='undefined'?orders:[]).slice(-5).reverse();
+ return '<div class="card"><h3>🧾 Recent '+esc(CFG.orderLabel||'Orders')+'</h3>'
+  +(list.length?list.map(function(o){return '<div class="item"><div><b>'+esc(o.name||'Customer')+'</b><br><small>'
+    +esc(o.time||'')+' · '+esc(o.phone||o.sender_phone||'')+'</small></div>'
+    +'<span class="pill '+esc(o.status||'new')+'">'+esc(o.status||'new')+'</span></div>'}).join('')
+   :'<div class="cmsEmpty"><span class="big">🧾</span>এখনো কোনো '+esc(CFG.orderLabel||'order')+' নেই<br><small>Website থেকে এলেই এখানে দেখাবে</small></div>')
+  +'<button class="btn2" onclick="tab=\'orders\';renderTabs();render()">সব দেখুন</button></div>';
+}
+function quickCard(){
+ return '<div class="card"><h3>⚡ Quick actions</h3><div class="row" style="flex-wrap:wrap;gap:8px">'
+  +'<button class="btn" onclick="tab=\'items\';renderTabs();render()">+ '+esc(CFG.itemLabel||'Item')+'</button>'
+  +'<button class="btn2" onclick="tab=\'appearance\';renderTabs();render()">🎨 Logo / colour</button>'
+  +'<button class="btn2" onclick="tab=\'checkout\';renderTabs();render()">💳 Payment</button>'
+  +'<button class="btn2" onclick="tab=\'features\';renderTabs();render()">🔌 Plugins</button>'
+  +'<a class="btn2" style="text-decoration:none" href="./index.html" target="_blank" rel="noopener">👁 View Site</a>'
+  +'</div><p><small>Tip: <b>/</b> চাপলেই menu search খুলবে।</small></p></div>';
+}
+
+function polishDashboard(){
+ var v=document.getElementById('view');if(!v||v.querySelector('.cmsPolishDash'))return;
+ var d=document.createElement('div');d.className='cmsPolishDash';
+ d.innerHTML=setupChecklist()+'<div class="cmsGrid">'+recentCard()+quickCard()+'</div>';
+ var w=v.querySelector('.cmsWelcome');
+ if(w&&w.nextSibling)v.insertBefore(d,w.nextSibling);else v.appendChild(d);
+}
+function polishPlugins(){
+ var v=document.getElementById('view');if(!v||v.querySelector('.cmsPluginBar'))return;
+ var bar=document.createElement('div');bar.className='card cmsPluginBar';
+ bar.innerHTML='<div class="cmsToolbar" style="margin:0"><input type="search" placeholder="🔎 Plugin search…" oninput="cmsPluginFilter()">'
+  +'<span class="cmsFilterBtns"><button class="btn2 on" data-f="all" onclick="cmsPluginState(this)">All</button>'
+  +'<button class="btn2" data-f="active" onclick="cmsPluginState(this)">Active</button>'
+  +'<button class="btn2" data-f="inactive" onclick="cmsPluginState(this)">Inactive</button></span>'
+  +'<small id="cmsPluginCount"></small></div>';
+ var first=v.querySelector('.card');v.insertBefore(bar,first?first.nextSibling:null);
+ cmsPluginFilter();
+}
+window.cmsPluginState=function(btn){
+ [].slice.call(document.querySelectorAll('.cmsFilterBtns button')).forEach(function(b){b.classList.remove('on')});
+ btn.classList.add('on');cmsPluginFilter();};
+window.cmsPluginFilter=function(){
+ var q=(document.querySelector('.cmsPluginBar input')||{}).value||'';q=q.toLowerCase();
+ var f=(document.querySelector('.cmsFilterBtns button.on')||{}).dataset;
+ f=f?f.f:'all';var shown=0;
+ [].slice.call(document.querySelectorAll('.cmsPlugin')).forEach(function(r){
+  var ok=r.textContent.toLowerCase().indexOf(q)>=0&&(f==='all'||r.classList.contains(f));
+  r.style.display=ok?'':'none';if(ok)shown++;});
+ [].slice.call(document.querySelectorAll('#view .card')).forEach(function(c){
+  var rows=c.querySelectorAll('.cmsPlugin');if(!rows.length)return;
+  c.style.display=[].slice.call(rows).some(function(r){return r.style.display!=='none'})?'':'none';});
+ var cnt=document.getElementById('cmsPluginCount');if(cnt)cnt.textContent=shown+' plugin দেখাচ্ছে';
+};
+function polishAppearance(){
+ var v=document.getElementById('view');if(!v||v.querySelector('.cmsPreview'))return;
+ var card=v.querySelector('.card');if(!card)return;
+ var p=document.createElement('div');p.className='cmsPreview';p.innerHTML='<div class="cmsPreviewBar" id="cmsPvBar"></div>'
+  +'<div class="cmsPreviewBody"><b id="cmsPvTitle"></b><br><small>Live preview — colour/logo বদলালেই এখানে দেখাবে</small><br><br>'
+  +'<span class="cmsPreviewBtn" id="cmsPvBtn">Order Now</span></div>';
+ card.appendChild(p);
+ function upd(){
+  var prim=(document.getElementById('cmsPrimary')||{}).value||'#0b7a4b';
+  var acc=(document.getElementById('cmsAccent')||{}).value||'#f5b301';
+  var logo=(document.getElementById('cmsLogo')||{}).value||'';
+  var biz=(document.getElementById('cmsBizName')||{}).value||CFG.biz||'My Site';
+  document.getElementById('cmsPvBar').style.background=prim;
+  document.getElementById('cmsPvBar').innerHTML=(logo?'<img src="'+esc(logo)+'">':'')+esc(biz);
+  document.getElementById('cmsPvTitle').textContent=biz;
+  document.getElementById('cmsPvBtn').style.background=acc;
+ }
+ ['cmsPrimary','cmsAccent','cmsLogo','cmsBizName'].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.addEventListener('input',upd);});
+ upd();
+ var sc=document.createElement('div');sc.className='card';
+ sc.innerHTML='<h3>🖥 Admin colour scheme</h3><p><small>WordPress-এর মতো admin-এর নিজের রঙ বাছুন।</small></p>'
+  +['default','light','dark','blue'].map(function(s){
+   return '<button class="btn2" style="margin-right:6px" onclick="cmsSetScheme(\''+s+'\')">'+s[0].toUpperCase()+s.slice(1)+'</button>'}).join('');
+ v.appendChild(sc);
+}
+function polishLists(){
+ var v=document.getElementById('view');if(!v)return;
+ [].slice.call(v.querySelectorAll('.badge')).forEach(function(b){
+  var t=b.textContent.trim().toLowerCase();
+  if(['new','confirmed','delivered','cancelled'].indexOf(t)>=0){b.className='pill '+t}});
+ [].slice.call(v.querySelectorAll('.card')).forEach(function(c){
+  if(c.querySelector('.cmsEmpty')||c.querySelector('.item')||c.querySelector('input'))return;
+  if(/নেই|empty|no /i.test(c.textContent)&&c.textContent.length<220){
+   var d=document.createElement('div');d.className='cmsEmpty';
+   d.innerHTML='<span class="big">📭</span><button class="btn2" onclick="tab=\'items\';renderTabs();render()">+ '+esc(CFG.itemLabel||'Add')+'</button>';
+   c.appendChild(d);}});
+}
+function polishAfter(){
+ polishTopbar();
+ var n=document.querySelector('#view .cmsNotice');
+ if(n)toast(n.textContent.trim());
+ if(tab==='dash')polishDashboard();
+ if(tab==='features')polishPlugins();
+ if(tab==='appearance')polishAppearance();
+ polishLists();
+ cmsDirty=false;
+}
+var _renderPolish=render;
+render=function(){_renderPolish();polishAfter()};
+
 if(sessionStorage.getItem(K+'auth')){buildLayout();renderTabs();render()}
 })();
