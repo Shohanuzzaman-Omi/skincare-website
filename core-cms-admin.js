@@ -672,7 +672,51 @@ var polishCSS=[
 '.cmsUp img{max-width:180px;max-height:140px;border-radius:12px;border:1px solid rgba(124,58,237,.2);background:#fff;object-fit:contain}',
 '.cmsUp .row{justify-content:center;align-items:center;flex-wrap:wrap}',
 '.cmsUp small{display:block;margin-top:7px}',
-'body.cms-scheme-dark .cmsUp{background:rgba(255,255,255,.05)}'
+'body.cms-scheme-dark .cmsUp{background:rgba(255,255,255,.05)}',
+
+/* item form toggle cards: Available + Publish on site (2026-12-30) */
+'.cmsToggleGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 10px}',
+'.cmsToggle{position:relative;display:flex;align-items:center;gap:12px;min-height:76px;padding:14px 16px;border:2px solid #d9def5;border-radius:18px;background:rgba(255,255,255,.72);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .18s,background .18s,box-shadow .18s,transform .12s}',
+'.cmsToggle:hover{border-color:rgba(124,58,237,.5);transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,27,75,.12)}',
+'.cmsToggle:active{transform:scale(.985)}',
+'.cmsToggle input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0!important;pointer-events:none}',
+'.cmsToggle:has(input:focus-visible){outline:3px solid rgba(6,182,212,.55);outline-offset:2px}',
+'.cmsToggleIcon{width:44px;height:44px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;background:#eef1ff;filter:grayscale(1);opacity:.55;transition:background .18s,filter .18s,opacity .18s,transform .18s}',
+'.cmsToggleText{flex:1;min-width:0}.cmsToggleText b{display:block;font-size:15.5px;color:var(--cms-ink);letter-spacing:-.01em}',
+'.cmsToggleText small{display:block;font-size:12.5px;line-height:1.45;margin-top:2px}',
+'.cmsToggleState{flex:none;font-size:11px;font-weight:850;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:#e5e7eb;color:#6b7280;transition:background .18s,color .18s}',
+'.cmsToggleState::after{content:"OFF"}',
+'.cmsSwitch{flex:none;width:52px;height:30px;border-radius:999px;background:#cbd5e1;position:relative;transition:background .2s;box-shadow:inset 0 2px 5px rgba(15,23,42,.18)}',
+'.cmsSwitch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 7px rgba(15,23,42,.3);transition:transform .22s cubic-bezier(.22,1,.36,1)}',
+'.cmsToggle:has(input:checked){border-color:rgba(22,163,74,.55);background:linear-gradient(125deg,rgba(220,252,231,.95),rgba(204,251,241,.85));box-shadow:0 12px 28px rgba(22,163,74,.16)}',
+'.cmsToggle:has(input:checked) .cmsToggleIcon{background:#bbf7d0;filter:none;opacity:1;transform:scale(1.06)}',
+'.cmsToggle:has(input:checked) .cmsToggleState{background:#16a34a;color:#fff}',
+'.cmsToggle:has(input:checked) .cmsToggleState::after{content:"ON ✓"}',
+'.cmsToggle:has(input:checked) .cmsSwitch{background:linear-gradient(120deg,#22c55e,#06b6d4)}',
+'.cmsToggle:has(input:checked) .cmsSwitch i{transform:translateX(22px)}',
+'.cmsToggle[data-kind=publish]:has(input:checked){border-color:rgba(124,58,237,.55);background:linear-gradient(125deg,rgba(237,233,254,.97),rgba(219,234,254,.9));box-shadow:0 12px 28px rgba(124,58,237,.18)}',
+'.cmsToggle[data-kind=publish]:has(input:checked) .cmsToggleIcon{background:#ddd6fe}',
+'.cmsToggle[data-kind=publish]:has(input:checked) .cmsToggleState{background:#7c3aed}',
+'.cmsToggle[data-kind=publish]:has(input:checked) .cmsSwitch{background:var(--cms-grad)}',
+'.cmsToggleNote{margin:0 0 16px;padding:11px 15px;border-radius:14px;font-size:13.5px;font-weight:600;background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.16);color:#3b1470;transition:background .2s,border-color .2s,color .2s}',
+'.cmsToggleNote.warn{background:#fef9c3;border-color:rgba(217,119,6,.4);color:#713f12}',
+'.cmsToggleNote.off{background:#f1f5f9;border-color:#cbd5e1;color:#475569}',
+'/* other simple form checkboxes (payment methods etc.): same toggle language */',
+'.cmsCheckToggle{display:flex;align-items:center;gap:11px;min-height:56px;padding:11px 15px;border:2px solid #d9def5;border-radius:16px;background:rgba(255,255,255,.72);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .18s,background .18s,transform .12s;margin-bottom:12px}',
+'.cmsCheckToggle:hover{border-color:rgba(124,58,237,.5)}.cmsCheckToggle:active{transform:scale(.99)}',
+'.cmsCheckToggle input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0!important;pointer-events:none}',
+'.cmsCheckToggle{position:relative}.cmsCheckToggle:has(input:focus-visible){outline:3px solid rgba(6,182,212,.55);outline-offset:2px}',
+'.cmsCheckToggle .cmsSwitch{margin-left:auto}',
+'.cmsCheckToggle:has(input:checked){border-color:rgba(22,163,74,.55);background:linear-gradient(125deg,rgba(220,252,231,.95),rgba(204,251,241,.85))}',
+'.cmsCheckToggle:has(input:checked) .cmsSwitch{background:linear-gradient(120deg,#22c55e,#06b6d4)}',
+'.cmsCheckToggle:has(input:checked) .cmsSwitch i{transform:translateX(22px)}',
+'.cmsBulkCb{width:22px!important;height:22px;flex:none;cursor:pointer}',
+'body.cms-scheme-dark .cmsToggle,body.cms-scheme-dark .cmsCheckToggle{background:rgba(255,255,255,.06);border-color:rgba(165,180,252,.3)}',
+'body.cms-scheme-dark .cmsToggleText b{color:#fff}',
+'body.cms-scheme-dark .cmsToggle:has(input:checked){background:linear-gradient(125deg,rgba(22,163,74,.32),rgba(6,182,212,.25))}',
+'body.cms-scheme-dark .cmsToggle[data-kind=publish]:has(input:checked){background:linear-gradient(125deg,rgba(124,58,237,.4),rgba(6,182,212,.28))}',
+'body.cms-scheme-dark .cmsToggleNote{background:rgba(124,58,237,.18);color:#ddd6fe}',
+'@media(max-width:640px){.cmsToggleGrid{grid-template-columns:1fr}.cmsToggle{min-height:72px;padding:13px 14px}.cmsToggleIcon{width:40px;height:40px;font-size:19px}}'
 ].join('\n');
 var ps=document.createElement('style');ps.textContent=polishCSS;document.head.appendChild(ps);
 
@@ -986,6 +1030,89 @@ function enhanceImages(){
 }
 window.cmsCompressImage=cmsCompressImage; /* exposed for tests */
 
+/* ================= Item toggles: Available + Publish on site =================
+   The two bare checkboxes at the bottom of the Add/Edit form become large
+   tappable toggle cards (whole card clickable, instant ON/OFF colour +
+   icon + switch). Original inputs/ids are kept, so saveItem/editItem work
+   unchanged; card state follows :checked via CSS, so programmatic changes
+   (Edit) show correctly too. A live note explains the combination —
+   especially Publish ON + Available OFF. Other simple form checkboxes
+   (payment methods…) get the same toggle-row treatment. */
+function cmsToggleNoteSync(){
+ var a=document.getElementById('iavail'),p=document.getElementById('ipub'),
+     n=document.getElementById('cmsToggleNote');
+ if(!a||!p||!n)return;
+ var msg,cls='';
+ if(p.checked&&a.checked){msg='✅ Live — website-এ দেখাবে এবং order/booking নেওয়া যাবে।'}
+ else if(p.checked&&!a.checked){cls='warn';
+  msg='⚠️ Publish ON, কিন্তু Available OFF — website-এ “Unavailable” হিসেবে দেখাবে, order নেওয়া যাবে না। Stock এলে Available ON করুন।'}
+ else if(!p.checked&&a.checked){cls='off';
+  msg='👁 Available ON, কিন্তু Publish OFF — item ready, তবে website-এ দেখাবে না (hidden)।'}
+ else{cls='off';msg='🚫 দুটোই OFF — item website-এ দেখাবেও না, order-ও নেওয়া যাবে না।'}
+ n.textContent=msg;n.className='cmsToggleNote '+cls;
+}
+function cmsToggleCard(input,kind,icon,title,hint){
+ var card=document.createElement('label');
+ card.className='cmsToggle';card.setAttribute('data-kind',kind);
+ input.removeAttribute('style');
+ input.setAttribute('aria-label',title);
+ card.appendChild(input);
+ var ic=document.createElement('span');ic.className='cmsToggleIcon';ic.textContent=icon;
+ var tx=document.createElement('span');tx.className='cmsToggleText';
+ tx.innerHTML='<b>'+esc(title)+'</b><small>'+esc(hint)+'</small>';
+ var st=document.createElement('span');st.className='cmsToggleState';
+ var sw=document.createElement('span');sw.className='cmsSwitch';sw.innerHTML='<i></i>';
+ card.appendChild(ic);card.appendChild(tx);card.appendChild(st);card.appendChild(sw);
+ input.addEventListener('change',cmsToggleNoteSync);
+ return card;
+}
+function enhanceToggles(){
+ var v=document.getElementById('view');if(!v)return;
+ var a=document.getElementById('iavail'),p=document.getElementById('ipub');
+ if(a&&p&&!v.querySelector('.cmsToggleGrid')){
+  var availHint={order:'Stock আছে · order নেওয়া যাবে',
+   booking:'Slot/service available · booking নেওয়া যাবে',
+   donation:'Donation/item available আছে',
+   inquiry:'Available আছে · inquiry নেওয়া যাবে'}[MODE]||'Available আছে · order নেওয়া যাবে';
+  var grid=document.createElement('div');grid.className='cmsToggleGrid';
+  var aLab=a.closest('label'),pLab=p.closest('label');
+  var anchor=aLab||a;
+  anchor.parentNode.insertBefore(grid,anchor);
+  grid.appendChild(cmsToggleCard(a,'available','📦','Available',availHint));
+  grid.appendChild(cmsToggleCard(p,'publish','🌐','Publish on site','Website-এ customer-দের দেখাবে'));
+  if(aLab)aLab.remove();
+  if(pLab)pLab.remove();
+  /* drop the old <br><br> spacer before the Save button */
+  var nx=grid.nextSibling,guard=0;
+  while(nx&&guard++<6&&(nx.nodeType===3||nx.tagName==='BR')){
+   var dead=nx;nx=nx.nextSibling;dead.remove();}
+  var note=document.createElement('p');
+  note.className='cmsToggleNote';note.id='cmsToggleNote';
+  note.setAttribute('aria-live','polite');
+  grid.parentNode.insertBefore(note,grid.nextSibling);
+  a.setAttribute('aria-describedby','cmsToggleNote');
+  p.setAttribute('aria-describedby','cmsToggleNote');
+  cmsToggleNoteSync();
+ }
+ /* other simple checkboxes in forms (payment method enable, future ones):
+    same large toggle row, original input/label content preserved */
+ [].slice.call(v.querySelectorAll('label>input[type=checkbox]')).forEach(function(inp){
+  var lab=inp.parentNode;
+  if(lab.classList.contains('cmsToggle')||lab.classList.contains('cmsCheckToggle'))return;
+  if(inp.classList.contains('cmsBulkCb'))return; /* list selection stays compact */
+  if(lab.querySelectorAll('input,select,textarea,button').length>1)return;
+  lab.classList.add('cmsCheckToggle');
+  inp.removeAttribute('style');
+  if(!lab.querySelector('.cmsSwitch')){
+   var sw=document.createElement('span');sw.className='cmsSwitch';sw.innerHTML='<i></i>';
+   lab.appendChild(sw);}
+ });
+}
+document.addEventListener('click',function(){
+ /* Edit fills the form without re-render: resync the explanation note */
+ setTimeout(cmsToggleNoteSync,0);
+});
+
 function polishAfter(){
  polishTopbar();
  var n=document.querySelector('#view .cmsNotice');
@@ -995,6 +1122,7 @@ function polishAfter(){
  if(tab==='appearance')polishAppearance();
  polishLists();
  enhanceImages();
+ enhanceToggles();
  cmsDirty=false;
 }
 var _renderPolish=render;
