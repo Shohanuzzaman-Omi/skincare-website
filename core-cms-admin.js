@@ -394,8 +394,8 @@ function renderMedia(){
   if(it.photo)photos.push({url:it.photo,name:it.name})});
  media.forEach(function(m){photos.push(m)});
  v.innerHTML='<div class="card"><h3>🖼 Media Library</h3>'
-  +'<label>Upload image (400KB পর্যন্ত)</label><input type="file" accept="image/*" id="cmsMediaFile">'
-  +'<p><small>Upload করা ছবি এখানে থাকে; URL copy করে item/logo-তে বসাতে পারবেন। '
+  +'<input type="file" accept="image/*" id="cmsMediaFile">'
+  +'<p><small>Upload করা ছবি compress হয়ে এখানে থাকে; URL copy করে item/logo-তে বসাতে পারবেন। '
   +'Server connect হলে ছবি server-এর media folder-এ যাবে।</small></p></div>'
   +'<div class="card">'+(photos.length?photos.map(function(p){
      return '<div class="item"><span class="row"><img src="'+esc(p.url)+'" style="width:52px;height:52px;object-fit:cover;border-radius:4px;border:1px solid #dcdcde">'
@@ -664,7 +664,15 @@ var polishCSS=[
 'body.cms-scheme-dark .cmsSubnav button{color:#c4b5fd}',
 '@media(max-width:900px){#tabs button{min-height:50px}.btn,.btn2{min-height:45px;padding:11px 18px!important}',
 '#cmsTopbar a{white-space:nowrap}#cmsSearch{width:112px}#cmsSearch:focus{width:140px}#cmsScheme{display:none}input,select,textarea{min-height:45px}.cmsChart{gap:9px}}',
-'@media(prefers-reduced-motion:reduce){.cmsProgress i,.cmsEmpty .big,.cmsBar i{animation:none!important}}'
+'@media(prefers-reduced-motion:reduce){.cmsProgress i,.cmsEmpty .big,.cmsBar i{animation:none!important}}',
+
+/* image upload (URL + Upload both) */
+'.cmsUp{border:2px dashed rgba(124,58,237,.35);border-radius:16px;padding:14px;margin:-4px 0 14px;background:rgba(124,58,237,.04);text-align:center;transition:border-color .2s,background .2s}',
+'.cmsUp.drag{border-color:var(--cms-cyan);background:rgba(6,182,212,.12)}',
+'.cmsUp img{max-width:180px;max-height:140px;border-radius:12px;border:1px solid rgba(124,58,237,.2);background:#fff;object-fit:contain}',
+'.cmsUp .row{justify-content:center;align-items:center;flex-wrap:wrap}',
+'.cmsUp small{display:block;margin-top:7px}',
+'body.cms-scheme-dark .cmsUp{background:rgba(255,255,255,.05)}'
 ].join('\n');
 var ps=document.createElement('style');ps.textContent=polishCSS;document.head.appendChild(ps);
 
@@ -838,6 +846,146 @@ function polishLists(){
    d.innerHTML='<span class="big">📭</span><button class="btn2" onclick="tab=\'items\';renderTabs();render()">+ '+esc(CFG.itemLabel||'Add')+'</button>';
    c.appendChild(d);}});
 }
+
+/* ================= Image: URL + Upload (both, everywhere) =================
+   Upload = picker + drag-drop, client resize/compress (max 1200px,
+   WebP/JPEG), preview. Now: stored as data URL in localStorage with a
+   size guard. Server-ready: if a backend API base + staff token are
+   connected, uploads to POST /api/upload/image and keeps the returned
+   URL; any failure falls back to the compressed data URL (honest note). */
+var CMS_IMG_MAX_BYTES=420*1024; /* data-URL budget per image in localStorage */
+function cmsImgStatus(box,msg){var el=box.querySelector('.cmsUpStatus');if(el)el.textContent=msg}
+function cmsCompressImage(file,maxDim){
+ return new Promise(function(resolve,reject){
+  if(!file||!/^image\//.test(file.type))return reject(new Error('শুধু ছবি (JPG/PNG/WebP) দেওয়া যাবে'));
+  if(file.size>15*1024*1024)return reject(new Error('ছবি 15MB-এর বেশি — ছোট ছবি দিন'));
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+   URL.revokeObjectURL(url);
+   var scale=Math.min(1,(maxDim||1200)/Math.max(img.naturalWidth,img.naturalHeight));
+   function attempt(sc,q){
+    var c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(img.naturalWidth*sc));
+    c.height=Math.max(1,Math.round(img.naturalHeight*sc));
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    var out=c.toDataURL('image/webp',q);
+    if(out.indexOf('data:image/webp')!==0)out=c.toDataURL('image/jpeg',q);
+    return {dataUrl:out,width:c.width,height:c.height,bytes:Math.round(out.length*3/4)};
+   }
+   var r=attempt(scale,.82),guard=0;
+   while(r.bytes>CMS_IMG_MAX_BYTES&&guard++<6){
+    scale*=.78;r=attempt(scale,Math.max(.5,.82-guard*.07));}
+   r.origBytes=file.size;r.name=file.name;
+   resolve(r);
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);reject(new Error('ছবি পড়া যায়নি'))};
+  img.src=url;
+ });
+}
+function cmsServerUpload(result){
+ /* returns Promise<url|null>: null = no server connected, use data URL */
+ var api='';try{api=(payCfg().api||'')}catch(e){}
+ var token='';try{token=localStorage.getItem(K+'token')||localStorage.getItem(K+'cms_token')||''}catch(e){}
+ if(!api||!/\/api(\/|$|\?)/.test(api)||!token)return Promise.resolve(null);
+ var base=api.split('?')[0].replace(/\/+$/,'');
+ if(!/\/api$/.test(base))base=base.replace(/(\/api)\/.*$/,'$1');
+ return fetch(result.dataUrl).then(function(r){return r.blob()}).then(function(blob){
+  var fd=new FormData();fd.append('image',blob,result.name||'image.webp');
+  return fetch(base+'/upload/image',{method:'POST',
+   headers:{'Authorization':'Bearer '+token},body:fd});
+ }).then(function(r){if(!r.ok)throw new Error('server '+r.status);return r.json()})
+  .then(function(j){return j.url||j.thumb_url||null});
+}
+function cmsHandleImageFile(file,input,box,onDone){
+ cmsImgStatus(box,'⏳ ছবি compress হচ্ছে…');
+ var maxDim=(input&&/logo/i.test(input.id))?800:1200;
+ cmsCompressImage(file,maxDim).then(function(r){
+  return cmsServerUpload(r).then(function(serverUrl){
+   var value=serverUrl||r.dataUrl;
+   if(!serverUrl&&r.bytes>CMS_IMG_MAX_BYTES)
+    throw new Error('Compress করেও ছবি বড় ('+Math.round(r.bytes/1024)+'KB) — browser storage-এ রাখা যাবে না, URL ব্যবহার করুন বা ছোট ছবি দিন');
+   if(input){input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));}
+   cmsUpPreview(box,value);
+   cmsImgStatus(box,(serverUrl?'✅ Server-এ upload হয়েছে':'✅ Upload হয়েছে (এই browser-এ save হবে; server connect হলে server-এ যাবে)')
+    +' · '+r.width+'×'+r.height+' · '+Math.round(r.bytes/1024)+'KB'
+    +(r.origBytes>r.bytes?' (আগে '+Math.round(r.origBytes/1024)+'KB)':''));
+   if(onDone)onDone(value,r);
+  }).catch(function(err){
+   /* server attempt failed -> honest fallback to data URL if it fits */
+   if(r.bytes<=CMS_IMG_MAX_BYTES){
+    if(input){input.value=r.dataUrl;input.dispatchEvent(new Event('input',{bubbles:true}));}
+    cmsUpPreview(box,r.dataUrl);
+    cmsImgStatus(box,'⚠️ Server upload হয়নি ('+err.message+') — ছবি এই browser-এ রাখা হলো · '+Math.round(r.bytes/1024)+'KB');
+    if(onDone)onDone(r.dataUrl,r);
+   }else cmsImgStatus(box,'❌ '+err.message);
+  });
+ }).catch(function(err){cmsImgStatus(box,'❌ '+err.message)});
+}
+function cmsUpPreview(box,value){
+ var img=box.querySelector('img'),rm=box.querySelector('.cmsUpRemove');
+ if(value){img.src=value;img.style.display='';if(rm)rm.style.display=''}
+ else{img.removeAttribute('src');img.style.display='none';if(rm)rm.style.display='none'}
+}
+function cmsImageWidget(input,onDone){
+ if(!input||input.dataset.cmsUp)return null;
+ input.dataset.cmsUp='1';
+ var box=document.createElement('div');box.className='cmsUp';
+ box.innerHTML='<img alt="" style="display:none">'
+  +'<div class="row"><button type="button" class="btn2">📤 Upload ছবি</button>'
+  +'<button type="button" class="btn2 danger cmsUpRemove" style="display:none">Remove</button></div>'
+  +'<small>অথবা ছবি এখানে drag &amp; drop করুন · উপরে URL-ও বসাতে পারবেন · ছবি নিজে resize/compress হবে</small>'
+  +'<small class="cmsUpStatus"></small>'
+  +'<input type="file" accept="image/*" style="display:none">';
+ input.parentNode.insertBefore(box,input.nextSibling);
+ var picker=box.querySelector('input[type=file]');
+ box.querySelector('.btn2').onclick=function(){picker.click()};
+ picker.onchange=function(){if(picker.files[0])cmsHandleImageFile(picker.files[0],input,box,onDone);picker.value=''};
+ box.querySelector('.cmsUpRemove').onclick=function(){
+  input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));
+  cmsUpPreview(box,'');cmsImgStatus(box,'ছবি সরানো হয়েছে — Save করলে apply হবে');};
+ ['dragenter','dragover'].forEach(function(ev){box.addEventListener(ev,function(e){e.preventDefault();box.classList.add('drag')})});
+ ['dragleave','drop'].forEach(function(ev){box.addEventListener(ev,function(e){e.preventDefault();box.classList.remove('drag')})});
+ box.addEventListener('drop',function(e){
+  var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(f)cmsHandleImageFile(f,input,box,onDone);});
+ function mask(){var v=input.value.trim();
+  input.type=v.indexOf('data:image')===0?'password':'text';
+  input.title=v.indexOf('data:image')===0?'Uploaded ছবি (data) — বদলাতে Remove বা নতুন Upload/URL দিন':'';}
+ input.addEventListener('input',function(){cmsUpPreview(box,input.value.trim());mask()});
+ cmsUpPreview(box,input.value.trim());mask();
+ return box;
+}
+function enhanceImages(){
+ var v=document.getElementById('view');if(!v)return;
+ /* drop the old bare file inputs — the widget replaces them */
+ ['cmsLogoFile','cmsMediaFile'].forEach(function(id){
+  var f=document.getElementById(id);if(!f)return;
+  var lab=f.previousElementSibling;
+  if(lab&&lab.tagName==='LABEL'&&/upload/i.test(lab.textContent))lab.remove();
+  f.remove();});
+ /* every image URL field gets Upload beside it */
+ [].slice.call(v.querySelectorAll('input')).forEach(function(inp){
+  if(inp.type==='file'||inp.type==='hidden'||inp.dataset.cmsUp)return;
+  var id=(inp.id||'').toLowerCase();
+  var lab=inp.previousElementSibling;
+  var labText=(lab&&lab.tagName==='LABEL')?lab.textContent:'';
+  if(/photo|image|logo|cover|og/.test(id)||/photo|image|logo|cover|ছবি/i.test(labText))
+   cmsImageWidget(inp);
+ });
+ /* Media library: upload adds straight to the library */
+ if(tab==='media'&&!v.querySelector('.cmsUpMedia')){
+  var card=v.querySelector('.card');if(!card)return;
+  var hidden=document.createElement('input');hidden.type='hidden';hidden.id='cmsMediaNew';
+  card.appendChild(hidden);
+  var box=cmsImageWidget(hidden,function(value,r){
+   var m=load('media',[])||[];m.push({url:value,name:r.name||'Uploaded image'});
+   try{save('media',m)}catch(e){}
+   notice('Media uploaded');render();});
+  if(box)box.classList.add('cmsUpMedia');
+ }
+}
+window.cmsCompressImage=cmsCompressImage; /* exposed for tests */
+
 function polishAfter(){
  polishTopbar();
  var n=document.querySelector('#view .cmsNotice');
@@ -846,6 +994,7 @@ function polishAfter(){
  if(tab==='features')polishPlugins();
  if(tab==='appearance')polishAppearance();
  polishLists();
+ enhanceImages();
  cmsDirty=false;
 }
 var _renderPolish=render;
