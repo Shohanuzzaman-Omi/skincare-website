@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skincare Shop — Admin Panel</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#eee}
+header{background:#171a21;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header b{font-size:17px}header a{color:#9fd356;text-decoration:none;font-size:14px}
+nav{display:flex;gap:8px;padding:12px 14px;overflow-x:auto}nav button{background:#1d212b;color:#ddd;border:1px solid #2c313d;padding:10px 16px;border-radius:99px;cursor:pointer;white-space:nowrap}
+nav button.on{background:#9fd356;color:#111;font-weight:700}
+main{padding:6px 14px 90px;max-width:960px;margin:auto}
+.card{background:#171a21;border:1px solid #262b36;border-radius:16px;padding:16px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.stat{background:#1d212b;border-radius:14px;padding:16px}.stat b{font-size:28px;display:block}.stat span{color:#9aa3b2;font-size:13px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #333947;background:#10131a;color:#eee;margin:5px 0 10px}
+label{font-size:13px;color:#9aa3b2}.btn{background:#9fd356;color:#111;border:0;padding:11px 18px;border-radius:99px;font-weight:700;cursor:pointer}
+.btn2{background:#262b36;color:#eee;border:0;padding:9px 14px;border-radius:99px;cursor:pointer}.danger{background:#5a2020;color:#ffb3b3}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #262b36}
+.badge{background:#26351c;color:#b7e48a;padding:2px 9px;border-radius:99px;font-size:12px}.badge.off{background:#3a2a2a;color:#e4a3a3}
+small{color:#9aa3b2}#login{max-width:380px;margin:12vh auto;padding:20px}
+@media(max-width:560px){.item{flex-direction:column}}
+</style></head><body>
+<div id="login"><div class="card"><h2>🔐 Skincare Shop Admin</h2><p><small>Demo PIN: <b>1234</b> (change in Settings). Data is stored locally in this browser until the server is connected.</small></p>
+<label>Admin PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="PIN">
+<button class="btn" style="width:100%" onclick="doLogin()">Login</button><p id="lerr" style="color:#ff9c9c"></p></div></div>
+<div id="app" style="display:none">
+<header><b>Skincare Shop — Admin</b><span class="row"><a href="./index.html">← View site</a><button class="btn2" onclick="logout()">Logout</button></span></header>
+<nav id="tabs"></nav><main id="view"></main></div>
+<script>
+var CFG={"slug": "skincare", "biz": "Skincare Shop", "itemLabel": "Products", "orderLabel": "Orders", "seed": [["Vitamin C Serum", 890, "Serum"], ["Moisturizer Cream", 650, "Cream"], ["Sunscreen SPF50", 750, "Sun Care"], ["Face Wash", 420, "Cleanser"]], "delivery": true},K='adm_'+CFG.slug+'_';
+function load(k,d){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){localStorage.setItem(K+k,JSON.stringify(v))}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return ''+h}
+var items=load('items',null);if(!items){items=CFG.seed.map(function(s,i){return{id:i+1,name:s[0],price:s[1],cat:s[2],photo:'',available:true,published:true}});save('items',items)}
+var orders=load('orders',[]),settings=load('settings',{biz:CFG.biz,wa:'8801323579979',delivery:CFG.delivery?60:0,api:''});
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function doLogin(){var p=document.getElementById('pin').value,stored=load('pin',null);
+ if(stored?hash(p)===stored:p==='1234'){sessionStorage.setItem(K+'auth','1');show()}else document.getElementById('lerr').textContent='Wrong PIN'}
+function logout(){sessionStorage.removeItem(K+'auth');location.reload()}
+var tab='dash';
+function show(){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';renderTabs();render()}
+function renderTabs(){var t=[['dash','📊 Dashboard'],['items','📦 '+CFG.itemLabel],['orders','🧾 '+CFG.orderLabel],['pos','🔗 POS Connect'],['set','⚙️ Settings']];
+ document.getElementById('tabs').innerHTML=t.map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" onclick="tab=\''+x[0]+'\';renderTabs();render()">'+x[1]+'</button>'}).join('')}
+function render(){var v=document.getElementById('view');
+ if(tab==='dash'){var nw=orders.filter(function(o){return o.status==='new'}).length;
+  v.innerHTML='<div class="stats"><div class="stat"><b>'+items.length+'</b><span>'+CFG.itemLabel+'</span></div><div class="stat"><b>'+orders.length+'</b><span>'+CFG.orderLabel+'</span></div><div class="stat"><b>'+nw+'</b><span>New / pending</span></div><div class="stat"><b>'+(settings.api?'Connected':'Local')+'</b><span>Sync status</span></div></div><div class="card"><h3>How it works</h3><p><small>Edit '+CFG.itemLabel.toLowerCase()+' here — changes show on the website in this browser. When a POS API link is connected (POS Connect), live POS data overrides local items and orders go straight to POS. Full server sync activates after domain/deploy.</small></p></div>'}
+ if(tab==='items'){v.innerHTML='<div class="card"><h3>Add / Edit</h3><input type="hidden" id="iid"><label>Name</label><input id="iname"><div class="row"><div style="flex:1"><label>Price (৳)</label><input id="iprice" type="number"></div><div style="flex:1"><label>Category</label><input id="icat"></div></div><label>Photo URL</label><input id="iphoto"><label><input type="checkbox" id="iavail" checked style="width:auto"> Available</label> <label><input type="checkbox" id="ipub" checked style="width:auto"> Published on site</label><br><br><button class="btn" onclick="saveItem()">Save item</button></div><div class="card">'+items.map(function(it){return '<div class="item"><div><b>'+esc(it.name)+'</b> <span class="badge'+(it.available&&it.published?'':' off')+'">'+(it.published?(it.available?'Live':'Unavailable'):'Hidden')+'</span><br><small>'+esc(it.cat)+' · ৳'+Number(it.price).toLocaleString()+'</small></div><span class="row"><button class="btn2" onclick="editItem('+it.id+')">Edit</button><button class="btn2 danger" onclick="delItem('+it.id+')">Delete</button></span></div>'}).join('')+'</div>'}
+ if(tab==='orders'){v.innerHTML='<div class="card"><h3>'+CFG.orderLabel+' ('+orders.length+')</h3>'+(orders.length?orders.slice().reverse().map(function(o){var i=orders.indexOf(o);return '<div class="item"><div><b>'+esc(o.name||'Customer')+'</b> <span class="badge">'+esc(o.status)+'</span><br><small>'+esc(o.phone||'')+' · '+esc(o.detail||'')+' · '+esc(o.time||'')+'</small></div><span class="row">'+['new','confirmed','delivered','cancelled'].map(function(s){return '<button class="btn2" onclick="setStatus('+i+',\''+s+'\')">'+s+'</button>'}).join('')+'</span></div>'}).join(''):'<p><small>No '+CFG.orderLabel.toLowerCase()+' yet. Orders/leads from the website will appear here.</small></p>')+'</div>'}
+ if(tab==='pos'){v.innerHTML='<div class="card"><h3>POS Connect</h3><p><small>Paste the POS API link (from Super Shop / Restaurant POS → Website API). When connected, live menu/products and orders sync with POS (polling, not real-time push). Leave empty to use local admin items.</small></p><label>POS API link</label><input id="api" value="'+esc(settings.api)+'" placeholder="https://…?action=menu&code=…&key=…"><div class="row"><button class="btn" onclick="saveApi()">Save & test</button><button class="btn2" onclick="settings.api=\'\';save(\'settings\',settings);render()">Disconnect</button></div><p id="apist"><small>Status: '+(settings.api?'link saved':'not connected (local mode)')+'</small></p></div>'}
+ if(tab==='set'){v.innerHTML='<div class="card"><h3>Settings</h3><label>Business name</label><input id="sbiz" value="'+esc(settings.biz)+'"><label>WhatsApp number (8801…)</label><input id="swa" value="'+esc(settings.wa)+'">'+(CFG.delivery?'<label>Delivery charge (৳)</label><input id="sdel" type="number" value="'+settings.delivery+'">':'')+'<button class="btn" onclick="saveSettings()">Save settings</button></div><div class="card"><h3>Change PIN</h3><label>New PIN</label><input id="newpin" type="password" inputmode="numeric"><button class="btn2" onclick="changePin()">Change PIN</button></div><div class="card"><h3>Backup</h3><div class="row"><button class="btn2" onclick="exportJson()">⬇ Export JSON</button><label class="btn2" style="cursor:pointer">⬆ Import JSON<input type="file" accept=".json" style="display:none" onchange="importJson(this)"></label></div></div>'}
+}
+function saveItem(){var id=document.getElementById('iid').value,it={id:id?+id:Date.now(),name:document.getElementById('iname').value.trim(),price:+document.getElementById('iprice').value||0,cat:document.getElementById('icat').value.trim(),photo:document.getElementById('iphoto').value.trim(),available:document.getElementById('iavail').checked,published:document.getElementById('ipub').checked};
+ if(!it.name)return alert('Name required');var i=items.findIndex(function(x){return x.id===it.id});if(i>=0)items[i]=it;else items.push(it);save('items',items);render()}
+function editItem(id){var it=items.find(function(x){return x.id===id});if(!it)return;['iid','iname','iprice','icat','iphoto'].forEach(function(f){});document.getElementById('iid').value=it.id;document.getElementById('iname').value=it.name;document.getElementById('iprice').value=it.price;document.getElementById('icat').value=it.cat;document.getElementById('iphoto').value=it.photo||'';document.getElementById('iavail').checked=it.available;document.getElementById('ipub').checked=it.published;scrollTo(0,0)}
+function delItem(id){if(confirm('Delete this item?')){items=items.filter(function(x){return x.id!==id});save('items',items);render()}}
+function setStatus(i,s){orders[i].status=s;save('orders',orders);render()}
+function saveApi(){settings.api=document.getElementById('api').value.trim();save('settings',settings);var st=document.getElementById('apist');
+ if(!settings.api){st.innerHTML='<small>Disconnected — local mode.</small>';return}
+ st.innerHTML='<small>Testing…</small>';fetch(settings.api).then(function(r){st.innerHTML='<small>'+(r.ok?'✅ Connected — POS responded.':'⚠️ Link saved, POS returned '+r.status+'.')+'</small>'}).catch(function(){st.innerHTML='<small>⚠️ Link saved, but could not reach POS yet (server/deploy pending). Local mode continues.</small>'})}
+function saveSettings(){settings.biz=document.getElementById('sbiz').value;settings.wa=document.getElementById('swa').value.replace(/\D/g,'');var d=document.getElementById('sdel');if(d)settings.delivery=+d.value||0;save('settings',settings);alert('Saved')}
+function changePin(){var p=document.getElementById('newpin').value;if(p.length<4)return alert('PIN must be 4+ digits');save('pin',hash(p));alert('PIN changed')}
+function exportJson(){var blob=new Blob([JSON.stringify({items:items,orders:orders,settings:settings},null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=CFG.slug+'-admin-backup.json';a.click()}
+function importJson(inp){var f=inp.files[0];if(!f)return;f.text().then(function(t){try{var d=JSON.parse(t);if(d.items){items=d.items;save('items',items)}if(d.orders){orders=d.orders;save('orders',orders)}if(d.settings){settings=d.settings;save('settings',settings)}render();alert('Imported')}catch(e){alert('Invalid file')}})}
+if(sessionStorage.getItem(K+'auth'))show();
+</script></body></html>

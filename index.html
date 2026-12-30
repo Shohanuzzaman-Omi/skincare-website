@@ -446,4 +446,34 @@ renderFilters();render();update();showAdmin();showReview(0);resetRT();tick();set
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+
+<!-- admin-panel-link + local admin sync -->
+<script>
+(function(){var SLUG='skincare',K='adm_'+SLUG+'_';
+function load(k,d){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){localStorage.setItem(K+k,JSON.stringify(v))}
+document.addEventListener('DOMContentLoaded',function(){
+ var f=document.querySelector('footer');if(f&&!f.querySelector('a[href$="admin.html"]')){var a=document.createElement('a');a.href='admin.html';a.textContent='Admin';a.style.cssText='opacity:.65;font-size:13px;margin-left:14px';f.appendChild(a)}
+ var settings=load('settings',null),items=load('items',null);
+ if(settings&&settings.wa){document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+settings.wa)})}
+ /* admin item overrides (only when no POS API link): update product/menu cards in place */
+ if(items&&items.length&&!(settings&&settings.api)){
+  var live=items.filter(function(i){return i.published&&i.available});
+  var heads=[].slice.call(document.querySelectorAll('h3,h4')).filter(function(h){var c=h.closest('article,li,div');return c&&/৳|Tk|BDT/.test(c.textContent)&&c.textContent.length<400});
+  live.slice(0,heads.length).forEach(function(it,i){var h=heads[i],card=h.closest('article,li,div');
+   h.textContent=it.name;
+   var walker=document.createTreeWalker(card,NodeFilter.SHOW_TEXT),n;
+   while(n=walker.nextNode()){if(/৳\s?[\d,]+/.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/৳\s?[\d,]+/,'৳'+Number(it.price).toLocaleString());break}}
+   if(it.photo){var img=card.querySelector('img');if(img)img.src=it.photo}
+  });
+ }
+ /* capture orders/leads from forms into admin inbox */
+ document.querySelectorAll('form').forEach(function(form){form.addEventListener('submit',function(){
+  var fd=new FormData(form),o={status:'new',time:new Date().toLocaleString(),name:'',phone:'',detail:[]};
+  fd.forEach(function(v,k){if(/name/i.test(k))o.name=v;else if(/phone|mobile|tel/i.test(k))o.phone=v;else if(v)o.detail.push(k+': '+v)});
+  o.detail=o.detail.join(' · ').slice(0,300);var orders=load('orders',[]);orders.push(o);save('orders',orders);
+ })});
+});
+})();
+</script>
 </body></html>
