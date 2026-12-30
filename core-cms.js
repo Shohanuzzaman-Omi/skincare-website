@@ -268,13 +268,15 @@ function bottomBarHTML(s,fc,biz,hasAdmin){
  var copy=fc.copyright||((biz||'This business')+'. All rights reserved.');
  var h='<div class="cmsFootBar"><span class="cmsFootCopy">© '+year+' '+esc(copy)+'</span>';
  h+='<span class="cmsFootCredit">';
- if(hasAdmin)h+='<a class="cmsFootAdmin" href="admin.html">Admin</a>';
  if(fc.credit_on)h+='<span aria-hidden="true">✦</span> '+esc(CREDIT.text)+' '
   +'<a href="'+CREDIT.url+'" target="_blank" rel="noopener">'+esc(CREDIT.name)+'</a>';
  h+='</span></div>';
  return h;
 }
 function applyFooter(){
+ /* backend-only UI never on customer frontend */
+ var pc=document.getElementById('pos-connect');if(pc)pc.remove();
+ [].slice.call(document.querySelectorAll('a[href$="admin.html"]')).forEach(function(a){a.remove()});
  var foot=document.querySelector('footer');
  if(!foot||foot.dataset.cmsFooter)return;
  foot.dataset.cmsFooter='1';

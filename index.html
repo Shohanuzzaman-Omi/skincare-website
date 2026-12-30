@@ -453,7 +453,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 function load(k,d){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){localStorage.setItem(K+k,JSON.stringify(v))}
 document.addEventListener('DOMContentLoaded',function(){
- var f=document.querySelector('footer');if(f&&!f.querySelector('a[href$="admin.html"]')){var a=document.createElement('a');a.href='admin.html';a.textContent='Admin';a.style.cssText='opacity:.65;font-size:13px;margin-left:14px';f.appendChild(a)}
+ /* Admin access is direct /admin.html only — no frontend link. */
  var settings=load('settings',null),items=load('items',null);
  if(settings&&settings.wa){document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+settings.wa)})}
  /* admin item overrides (only when no POS API link): update product/menu cards in place */
