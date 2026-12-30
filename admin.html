@@ -23,7 +23,7 @@ small{color:#9aa3b2}#login{max-width:380px;margin:12vh auto;padding:20px}
 <header><b>Skincare Shop — Admin</b><span class="row"><a href="./index.html">← View site</a><button class="btn2" onclick="logout()">Logout</button></span></header>
 <nav id="tabs"></nav><main id="view"></main></div>
 <script>
-var CFG={"slug": "skincare", "biz": "Skincare Shop", "itemLabel": "Products", "orderLabel": "Orders", "seed": [["Vitamin C Serum", 890, "Serum"], ["Moisturizer Cream", 650, "Cream"], ["Sunscreen SPF50", 750, "Sun Care"], ["Face Wash", 420, "Cleanser"]], "delivery": true},K='adm_'+CFG.slug+'_';
+var CFG={"mode": "order", "slug": "skincare", "biz": "Skincare Shop", "itemLabel": "Products", "orderLabel": "Orders", "seed": [["Vitamin C Serum", 890, "Serum"], ["Moisturizer Cream", 650, "Cream"], ["Sunscreen SPF50", 750, "Sun Care"], ["Face Wash", 420, "Cleanser"]], "delivery": true},K='adm_'+CFG.slug+'_';
 function load(k,d){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){localStorage.setItem(K+k,JSON.stringify(v))}
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return ''+h}
@@ -58,4 +58,6 @@ function changePin(){var p=document.getElementById('newpin').value;if(p.length<4
 function exportJson(){var blob=new Blob([JSON.stringify({items:items,orders:orders,settings:settings},null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=CFG.slug+'-admin-backup.json';a.click()}
 function importJson(inp){var f=inp.files[0];if(!f)return;f.text().then(function(t){try{var d=JSON.parse(t);if(d.items){items=d.items;save('items',items)}if(d.orders){orders=d.orders;save('orders',orders)}if(d.settings){settings=d.settings;save('settings',settings)}render();alert('Imported')}catch(e){alert('Invalid file')}})}
 if(sessionStorage.getItem(K+'auth'))show();
-</script></body></html>
+</script><script src="core-cms.js"></script>
+<script src="core-cms-admin.js"></script>
+</body></html>
