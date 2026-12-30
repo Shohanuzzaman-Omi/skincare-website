@@ -5,7 +5,7 @@
    mode: order | booking | donation | inquiry  (arrangement tailored per category) */
 (function(){
 'use strict';
-var CFG=window.CMS_CFG||{slug:'site',mode:'order',biz:''};
+var CFG=window.CMS_CFG||window.CFG||{slug:'site',mode:'order',biz:''}; /* admin pages define CFG (same slug) */
 var K='adm_'+CFG.slug+'_';
 function load(k,d){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
@@ -183,7 +183,51 @@ function mountStandalone(){
  },true);
 }
 
+/* ---------- feature registry (modules.js): preset + admin overrides ---------- */
+function features(){
+ var type=CFG.type||CFG.mode||'order';
+ var overrides=load('features',null);
+ if(window.CoreCMSModules)return CoreCMSModules.resolveFeatures(type,overrides||{});
+ return{type:type,state:{checkout:true},on:['checkout'],unknown:[]};
+}
+function featureOn(id){return !!features().state[id]}
+function moduleSettings(id){
+ var all=load('module_settings',{})||{},out={},mod=window.CoreCMSModules&&CoreCMSModules.BY_ID[id];
+ if(mod)mod.settings.forEach(function(s){out[s.key]=s.def});
+ return Object.assign(out,all[id]||{});
+}
+/* theme colours + SEO + page-section text, only when those modules are ON */
+function applyModules(){
+ var s=settings();
+ if(featureOn('theme')){
+  var t=moduleSettings('theme'),r=document.documentElement;
+  if(t.primary)r.style.setProperty('--cms-primary',t.primary);
+  if(t.accent)r.style.setProperty('--cms-accent',t.accent);
+ }
+ if(featureOn('seo')){
+  var seo=moduleSettings('seo');
+  if(seo.title)document.title=seo.title;
+  [['description',seo.meta_desc],['og:description',seo.meta_desc],['og:title',seo.title],['og:image',seo.og_image]]
+   .forEach(function(p){if(!p[1])return;
+    var el=document.querySelector('meta[name="'+p[0]+'"],meta[property="'+p[0]+'"]');
+    if(!el){el=document.createElement('meta');
+     el.setAttribute(p[0].indexOf('og:')===0?'property':'name',p[0]);document.head.appendChild(el)}
+    el.setAttribute('content',p[1])});
+ }
+ if(featureOn('pages')){
+  var pg=load('pages',{})||{};
+  document.querySelectorAll('[data-cms-page]').forEach(function(el){
+   var v=pg[el.getAttribute('data-cms-page')];if(v)el.textContent=v});
+ }
+ /* hide site sections of OFF modules: <section data-cms-module="blog"> */
+ document.querySelectorAll('[data-cms-module]').forEach(function(el){
+  if(!featureOn(el.getAttribute('data-cms-module')))el.style.display='none'});
+}
+
 window.CoreCMS={settings:settings,saveSettings:saveSettings,METHODS:METHODS,enabledMethods:enabledMethods,
- applySettings:applySettings,validatePayment:validatePayment,CFG:CFG,money:money,fmtPhone:fmtPhone};
-document.addEventListener('DOMContentLoaded',function(){applySettings();mountCheckout();mountStandalone()});
+ applySettings:applySettings,validatePayment:validatePayment,CFG:CFG,money:money,fmtPhone:fmtPhone,
+ features:features,featureOn:featureOn,moduleSettings:moduleSettings,applyModules:applyModules,
+ VERSION:(window.CoreCMSModules?CoreCMSModules.VERSION:'1.0.0')};
+document.addEventListener('DOMContentLoaded',function(){applySettings();applyModules();
+ if(featureOn('checkout')){mountCheckout();mountStandalone()}});
 })();
