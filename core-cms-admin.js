@@ -17,6 +17,159 @@ try{var _t=load('cms_type',null);if(_t)CFG.type=_t}catch(e){}
 window.CMS_CFG={slug:CFG.slug,type:CFG.type,mode:MODE,biz:CFG.biz,delivery:CFG.delivery};
 var origTabs=renderTabs,origRender=render;
 
+/* ================= Language: English default, Bangla in Settings =================
+   অমি rule (2026-12-30): the whole CMS is English by default — even when the
+   browser language is Bangla. Settings > General can switch the admin UI to
+   Bangla; the choice persists per site in localStorage (+ settings.language
+   for server sync later) and applies instantly without a reload. Only admin
+   UI strings translate — item/customer/business content is never touched. */
+var CMS_LANG_KEY=(typeof K!=='undefined'?K:'adm_'+CFG.slug+'_')+'cms_lang';
+function cmsLang(){
+ try{var v=localStorage.getItem(CMS_LANG_KEY);
+  if(v==='bn'||v==='en')return v;
+  var st=load('settings',{})||{};if(st.language==='bn'||st.language==='en')return st.language;
+ }catch(e){}
+ return 'en'; /* default English, regardless of browser language */
+}
+function T(en,bn){return cmsLang()==='bn'?(bn==null?en:bn):en}
+var CMS_LABEL_BN={'Menu Items':'মেনু আইটেম','Orders':'অর্ডার','Courses':'কোর্স',
+ 'Admission Leads':'ভর্তি লিড','Products':'পণ্য','Demo Requests':'ডেমো অনুরোধ',
+ 'Services':'সেবা','Appointments':'অ্যাপয়েন্টমেন্ট','Packages':'প্যাকেজ',
+ 'Project Inquiries':'প্রজেক্ট ইনকোয়ারি','Programs':'কর্মসূচি',
+ 'Donations / Volunteers':'দান / স্বেচ্ছাসেবী','Listings':'লিস্টিং','Inquiries':'ইনকোয়ারি',
+ 'Bookings':'বুকিং','Styles / Products':'স্টাইল / পণ্য','Buyer Inquiries':'ক্রেতা ইনকোয়ারি',
+ 'Items':'আইটেম','Item':'আইটেম','order':'অর্ডার','Customer':'কাস্টমার'};
+function cmsLabel(en){return cmsLang()==='bn'?(CMS_LABEL_BN[en]||en):en}
+/* exact UI phrases from the per-site admin.html layer (content untouched:
+   only whole-text matches on labels/buttons/headings/badges/options) */
+var CMS_UI_BN={
+ 'Dashboard':'ড্যাশবোর্ড','Customers':'কাস্টমার','Pages':'পেজ','Media':'মিডিয়া',
+ 'Appearance':'অ্যাপিয়ারেন্স','Plugins':'প্লাগইন','Settings':'সেটিংস','Payment':'পেমেন্ট',
+ 'Tools · POS Connect':'টুলস · POS কানেক্ট','View Site':'ওয়েবসাইট দেখুন','Log Out':'লগ আউট',
+ 'Admin':'অ্যাডমিন','Menu':'মেনু','Login':'লগইন','Admin PIN':'অ্যাডমিন PIN',
+ 'Wrong PIN':'ভুল PIN','Name required':'নাম দিতে হবে','Saved':'সেভ হয়েছে',
+ 'PIN must be 4+ digits':'PIN কমপক্ষে ৪ ডিজিট হতে হবে','PIN changed':'PIN বদলে গেছে',
+ 'Imported':'ইমপোর্ট হয়েছে','Invalid file':'ভুল ফাইল','Delete this item?':'এই আইটেমটি delete হবে?',
+ 'New / pending':'নতুন / বাকি','New inquiries':'নতুন ইনকোয়ারি','Sync status':'Sync অবস্থা',
+ 'Connected':'কানেক্টেড','Local':'লোকাল','How it works':'কীভাবে কাজ করে',
+ 'Add / Edit':'যোগ / এডিট','Name':'নাম','Price (৳)':'দাম (৳)','Category':'ক্যাটাগরি',
+ 'Photo URL':'ছবির URL','Available':'Available','Published on site':'ওয়েবসাইটে প্রকাশিত',
+ 'Save item':'আইটেম সেভ করুন','Edit':'এডিট','Delete':'Delete','Live':'Live',
+ 'Unavailable':'Unavailable','Hidden':'লুকানো','new':'নতুন','confirmed':'নিশ্চিত',
+ 'delivered':'ডেলিভারি হয়েছে','cancelled':'বাতিল','contacted':'যোগাযোগ হয়েছে',
+ 'quoted':'কোটেশন দেওয়া হয়েছে','POS Connect':'POS কানেক্ট','System Connect':'সিস্টেম কানেক্ট',
+ 'POS API link':'POS API লিংক','Save & test':'সেভ ও টেস্ট','Disconnect':'ডিসকানেক্ট',
+ 'Business name':'ব্যবসার নাম','WhatsApp number (8801…)':'WhatsApp নম্বর (8801…)',
+ 'Delivery charge (৳)':'ডেলিভারি চার্জ (৳)','Save settings':'সেটিংস সেভ করুন',
+ 'Change PIN':'PIN বদলান','New PIN':'নতুন PIN','Backup':'ব্যাকআপ',
+ '⬇ Export JSON':'⬇ JSON এক্সপোর্ট','⬆ Import JSON':'⬆ JSON ইমপোর্ট',
+ 'General':'সাধারণ','Delivery':'ডেলিভারি','SEO':'SEO','Activate':'চালু করুন',
+ 'Deactivate':'বন্ধ করুন','Active':'চালু','Inactive':'বন্ধ','All':'সব',
+ 'Bulk: Delete selected':'Bulk: বাছাই করা delete','Apply':'প্রয়োগ করুন',
+ 'Bulk actions…':'Bulk action…','Search…':'খুঁজুন…','Remove':'সরান',
+ 'Copy URL':'URL কপি করুন','Copied ✓':'কপি হয়েছে ✓','Verified':'যাচাই হয়েছে',
+ 'Reject':'বাতিল করুন','Publish changes':'পরিবর্তন প্রকাশ করুন',
+ 'Update page':'পেজ আপডেট করুন','Save Changes':'পরিবর্তন সেভ করুন',
+ 'Hero heading':'Hero heading','Hero sub-text':'Hero sub-text','About text':'About লেখা',
+ 'Contact note':'যোগাযোগ নোট','Site logo URL':'সাইট লোগোর URL',
+ 'Site title / business name':'সাইটের নাম / ব্যবসার নাম','Primary colour':'প্রধান রঙ',
+ 'Accent colour':'Accent রঙ','Menus & widgets':'মেনু ও widget','Logo URL':'লোগোর URL',
+ 'Email':'ইমেইল','Default':'Default','Light':'Light','Dark':'Dark','Blue':'Blue',
+ 'Order Now':'অর্ডার করুন','Customer':'কাস্টমার','Buyer':'ক্রেতা','Target':'Target',
+ 'Demo PIN:':'Demo PIN:','(change in Settings). Data is stored locally in this browser until the server is connected.':'(Settings থেকে বদলানো যাবে)। Server connect না হওয়া পর্যন্ত data এই browser-এই থাকে।',
+ 'Status: link saved':'অবস্থা: লিংক save আছে','Status: not connected (local mode)':'অবস্থা: connect করা নেই (local mode)',
+ 'Disconnected — local mode.':'Disconnect হয়েছে — local mode।','Testing…':'টেস্ট হচ্ছে…',
+ '✅ Connected — POS responded.':'✅ Connect হয়েছে — POS সাড়া দিয়েছে।'
+};
+function cmsTranslateText(trim){
+ var hit=CMS_UI_BN[trim]||CMS_LABEL_BN[trim];if(hit)return hit;
+ var m=trim.match(/^(\S+\s+)(.+)$/);
+ if(m&&(CMS_UI_BN[m[2]]||CMS_LABEL_BN[m[2]]))return m[1]+(CMS_UI_BN[m[2]]||CMS_LABEL_BN[m[2]]);
+ /* dynamic sentences from the per-site admin layer */
+ if(/^Edit .+ here — changes show on the website/.test(trim))
+  return 'এখানে '+cmsLabel(CFG.itemLabel)+' এডিট করুন — পরিবর্তন এই browser-এ website-এ দেখাবে। POS API link connect থাকলে (POS Connect) live POS data local item-এর উপরে প্রাধান্য পাবে এবং order সরাসরি POS-এ যাবে। Domain/deploy-এর পর full server sync চালু হবে।';
+ if(/^Manage garment styles/.test(trim))
+  return 'এখানে garment style, MOQ আর indicative FOB দাম সামলান। Website form থেকে quotation অনুরোধ Buyer Inquiries inbox-এ save হয় (এই browser-এ) এবং WhatsApp-এও খোলে। System/POS API link connect থাকলে live data local item-এর উপরে প্রাধান্য পাবে এবং inquiry সরাসরি system-এ যাবে। Domain/deploy-এর পর full server sync চালু হবে।';
+ if(/^Paste the POS API link/.test(trim))
+  return 'POS API link বসান (Super Shop / Restaurant POS → Website API থেকে)। Connect থাকলে live menu/products ও orders POS-এর সঙ্গে sync হবে (polling, real-time push নয়)। Local admin item ব্যবহার করতে খালি রাখুন।';
+ if(/^Paste the system API link/.test(trim)||/^Paste the .*API link/.test(trim))
+  return 'System API link বসান। Connect থাকলে live data ও inquiry system-এর সঙ্গে sync হবে। Local admin item ব্যবহার করতে খালি রাখুন।';
+ m=trim.match(/^No (.+) yet\. Orders\/leads from the website will appear here\.$/);
+ if(m)return 'এখনো কোনো '+cmsLabel(CFG.orderLabel)+' নেই। Website থেকে order/lead এলেই এখানে দেখাবে।';
+ if(/^No buyer inquiries yet/.test(trim))
+  return 'এখনো কোনো buyer inquiry নেই। Website form থেকে quotation অনুরোধ এলেই এখানে দেখাবে।';
+ m=trim.match(/^(.+) \((\d+)\)$/);
+ if(m&&(CMS_LABEL_BN[m[1]]||CMS_UI_BN[m[1]]))return (CMS_LABEL_BN[m[1]]||CMS_UI_BN[m[1]])+' ('+m[2]+')';
+ m=trim.match(/^⚠️ Link saved, POS returned (\d+)\.$/);
+ if(m)return '⚠️ লিংক save হয়েছে, POS '+m[1]+' ফেরত দিয়েছে।';
+ if(/^⚠️ Link saved, but could not reach POS/.test(trim))
+  return '⚠️ লিংক save হয়েছে, কিন্তু এখনো POS-এ পৌঁছানো যায়নি (server/deploy বাকি)। Local mode চলবে।';
+ return null;
+}
+function cmsTranslateDom(root){
+ if(cmsLang()!=='bn'||!root)return;
+ var sel='h1,h2,h3,label,button,a,span,small,p,option,.badge,.pill';
+ [].slice.call(root.querySelectorAll(sel)).forEach(function(el){
+  if(el.children.length&&!/^(BUTTON|A|LABEL|OPTION)$/.test(el.tagName))return;
+  /* never rewrite rows that carry customer/item content */
+  if(el.closest&&el.closest('.item')&&!/^(BUTTON|A)$/.test(el.tagName)
+     &&!el.classList.contains('badge')&&!el.classList.contains('pill'))return;
+  [].slice.call(el.childNodes).forEach(function(n){
+   if(n.nodeType!==3)return;
+   var raw=n.nodeValue,trim=raw.trim();if(!trim)return;
+   var hit=cmsTranslateText(trim);
+   if(hit)n.nodeValue=raw.replace(trim,hit);
+  });
+ });
+ [].slice.call(root.querySelectorAll('[placeholder],[title],[aria-label]')).forEach(function(el){
+  ['placeholder','title','aria-label'].forEach(function(a){
+   var v=el.getAttribute(a);if(v&&CMS_UI_BN[v])el.setAttribute(a,CMS_UI_BN[v]);});
+ });
+}
+function cmsApplyChrome(){
+ document.documentElement.lang=cmsLang()==='bn'?'bn':'en';
+ var top=document.getElementById('cmsTopbar');
+ if(top){
+  var links=top.querySelectorAll('a');
+  if(links[0])links[0].textContent='👁 '+T('View Site','ওয়েবসাইট দেখুন');
+  var out=document.getElementById('cmsLogout');if(out)out.textContent=T('Log Out','লগ আউট');
+  var user=top.querySelector('.user .hideM');if(user)user.textContent=T('Admin','অ্যাডমিন');
+  var burger=document.getElementById('cmsBurger');if(burger)burger.setAttribute('aria-label',T('Menu','মেনু'));
+ }
+ var search=document.getElementById('cmsSearch');
+ if(search)search.placeholder='🔎 '+T('Menu search…','মেনু খুঁজুন…');
+ var scheme=document.getElementById('cmsScheme');
+ if(scheme){scheme.title=T('Admin colour scheme','অ্যাডমিন রঙের স্কিম');
+  var names={default:T('Default','ডিফল্ট'),light:T('Light','লাইট'),dark:T('Dark','ডার্ক'),blue:T('Blue','ব্লু')};
+  [].slice.call(scheme.options).forEach(function(o){if(names[o.value])o.textContent=names[o.value]});}
+ var login=document.getElementById('login');
+ if(login)cmsTranslateDom(login);
+}
+window.cmsSetLanguage=function(lang){
+ lang=(lang==='bn')?'bn':'en';
+ try{localStorage.setItem(CMS_LANG_KEY,lang)}catch(e){}
+ try{var st=payCfg();st.language=lang;settings=st;save('settings',settings)}catch(e){}
+ /* preserve unsaved form values across the instant re-render */
+ var keep={},sc=window.scrollY||0;
+ [].slice.call(document.querySelectorAll('#view input[id],#view select[id],#view textarea[id]'))
+  .forEach(function(el){keep[el.id]={v:el.value,c:el.checked}});
+ cmsApplyChrome();renderTabs();render();
+ Object.keys(keep).forEach(function(id){if(id==='cmsLanguage')return; /* avoid re-firing the switch */
+  var el=document.getElementById(id);if(!el)return;
+  if(el.type==='checkbox'||el.type==='radio')el.checked=keep[id].c;
+  else if(el.type!=='file')el.value=keep[id].v;
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+  el.dispatchEvent(new Event('change',{bubbles:true}));});
+ var sel=document.getElementById('cmsLanguage');if(sel)sel.value=lang;
+ window.scrollTo(0,sc);
+ toast(T('Language: English','ভাষা: বাংলা'));
+};
+window.CoreCMSAdminI18n={get:cmsLang,set:window.cmsSetLanguage,t:T};
+var _cmsAlert=window.alert,_cmsConfirm=window.confirm;
+window.alert=function(msg){return _cmsAlert(cmsLang()==='bn'?(CMS_UI_BN[msg]||msg):msg)};
+window.confirm=function(msg){return _cmsConfirm(cmsLang()==='bn'?(CMS_UI_BN[msg]||msg):msg)};
+
+
 /* ================= Futuristic design language (familiar structure) ================= */
 var CSS=[
 ':root{--cms-ink:#10142b;--cms-muted:#5b6285;--cms-violet:#7c3aed;--cms-cyan:#06b6d4;--cms-lime:#a3e635;--cms-grad:linear-gradient(120deg,#7c3aed,#06b6d4);--cms-grad2:linear-gradient(120deg,#a3e635,#06b6d4);--cms-card:rgba(255,255,255,.86);--cms-line:rgba(124,58,237,.14);--cms-shadow:0 12px 34px rgba(30,27,75,.10),0 2px 8px rgba(30,27,75,.06)}',
@@ -140,11 +293,11 @@ function buildLayout(){
  var top=document.createElement('div');top.id='cmsTopbar';
  top.innerHTML='<button id="cmsBurger" aria-label="Menu">☰</button>'
   +'<span class="site">🏠 '+biz+'</span>'
-  +'<a href="./index.html" target="_blank" rel="noopener">👁 View Site</a>'
+  +'<a href="./index.html" target="_blank" rel="noopener">👁 '+T('View Site','ওয়েবসাইট দেখুন')+'</a>'
   +'<span class="sp"></span>'
   +'<span class="hideM" style="color:#a7aaad">Core CMS</span>'
-  +'<span class="user"><span class="hideM">Admin</span><span class="ava">A</span></span>'
-  +'<a href="#" id="cmsLogout">Log Out</a>';
+  +'<span class="user"><span class="hideM">'+T('Admin','অ্যাডমিন')+'</span><span class="ava">A</span></span>'
+  +'<a href="#" id="cmsLogout">'+T('Log Out','লগ আউট')+'</a>';
  var side=document.createElement('aside');side.id='cmsSidebar';
  side.innerHTML='<div class="brand"><span class="mark">C</span><span>Core CMS<small>'+biz+'</small></span></div>';
  var overlay=document.createElement('div');overlay.id='cmsOverlay';
@@ -162,11 +315,11 @@ function buildLayout(){
  if(login&&!login.querySelector('.cms-brand')){
   var card=login.querySelector('.card');
   if(card){var b=document.createElement('div');b.className='cms-brand';
-   b.innerHTML='<span class="mark">C</span><span><b>Core CMS</b><small>'+biz+' — Admin</small></span>';
+   b.innerHTML='<span class="mark">C</span><span><b>Core CMS</b><small>'+biz+' — '+T('Admin','অ্যাডমিন')+'</small></span>';
    card.insertBefore(b,card.firstChild);}
  }
 }
-buildLayout();
+buildLayout();cmsApplyChrome();
 if(typeof show==='function'){var origShow=show;
  show=function(){origShow();buildLayout();var a=document.getElementById('app');if(a)a.style.display='block'};}
 
@@ -189,18 +342,23 @@ function cmsFeatures(){
 }
 /* sidebar order + familiar labels/icons; tab ids unchanged underneath */
 var MENU=[
- ['dash','▦','Dashboard'],
+ ['dash','▦','Dashboard','ড্যাশবোর্ড'],
  ['items','🛒',null],            /* CFG.itemLabel: Products / Menu Items / Services… */
  ['orders','🧾',null],           /* CFG.orderLabel: Orders / Appointments / Inquiries… */
- ['customers','👥','Customers'],
- ['pages','📄','Pages'],
- ['media','🖼','Media'],
- ['appearance','🎨','Appearance'],
- ['features','🔌','Plugins'],
- ['pos','🛠','Tools · POS Connect'],
- ['set','⚙','Settings'],
- ['checkout','💳','Payment','sub'] /* Settings > Payment */
+ ['customers','👥','Customers','কাস্টমার'],
+ ['pages','📄','Pages','পেজ'],
+ ['media','🖼','Media','মিডিয়া'],
+ ['appearance','🎨','Appearance','অ্যাপিয়ারেন্স'],
+ ['features','🔌','Plugins','প্লাগইন'],
+ ['pos','🛠','Tools · POS Connect','টুলস · POS কানেক্ট'],
+ ['set','⚙','Settings','সেটিংস'],
+ ['checkout','💳','Payment','পেমেন্ট','sub'] /* Settings > Payment */
 ];
+function menuLabel(entry){
+ if(entry[0]==='items')return cmsLabel(CFG.itemLabel);
+ if(entry[0]==='orders')return cmsLabel(CFG.orderLabel);
+ return T(entry[2],entry[3]);
+}
 renderTabs=function(){origTabs();
  var nav=document.getElementById('tabs');if(!nav)return;
  var feats=cmsFeatures();
@@ -238,10 +396,10 @@ renderTabs=function(){origTabs();
  });
  MENU.forEach(function(entry){
   var id=entry[0],b=byId[id];if(!b)return;
-  var label=entry[2]||(id==='items'?CFG.itemLabel:id==='orders'?CFG.orderLabel:id);
+  var label=menuLabel(entry);
   b.innerHTML='<span class="ic">'+entry[1]+'</span>'+esc(label);
   b.classList.toggle('on',tab===id);
-  if(entry[3])b.classList.add('sub');
+  if(entry[4])b.classList.add('sub');
   nav.appendChild(b); /* append in MENU order = sidebar order */
   if(id==='orders'||id==='media'||id==='pos'){
    var sep=document.createElement('div');sep.className='sep';nav.appendChild(sep);}
@@ -249,9 +407,11 @@ renderTabs=function(){origTabs();
 };
 
 /* ================= render dispatch + page furniture ================= */
-var TITLES={dash:'Dashboard',appearance:'Appearance — Customize',features:'Plugins',
- checkout:'Settings — Payment',set:'Settings — General',pages:'Pages',media:'Media Library',
- customers:'Customers',pos:'Tools — POS Connect'};
+function cmsTitles(){return{dash:T('Dashboard','ড্যাশবোর্ড'),
+ appearance:T('Appearance — Customize','অ্যাপিয়ারেন্স — কাস্টমাইজ'),features:T('Plugins','প্লাগইন'),
+ checkout:T('Settings — Payment','সেটিংস — পেমেন্ট'),set:T('Settings — General','সেটিংস — সাধারণ'),
+ pages:T('Pages','পেজ'),media:T('Media Library','মিডিয়া লাইব্রেরি'),
+ customers:T('Customers','কাস্টমার'),pos:T('Tools — POS Connect','টুলস — POS কানেক্ট')}}
 function payCfg(){return CoreCMS.settings()}
 function field(id,label,val,ph){return '<label>'+label+'</label><input id="'+id+'" value="'+esc(val||'')+'" placeholder="'+(ph||'')+'">'}
 render=function(){
@@ -266,7 +426,7 @@ render=function(){
   if(tab==='items'||tab==='orders')enhanceList();}
  var v=document.getElementById('view');
  if(v&&!v.querySelector('.cmsTitle')){
-  var t=TITLES[tab]||(tab==='items'?CFG.itemLabel:tab==='orders'?CFG.orderLabel:'');
+  var t=cmsTitles()[tab]||(tab==='items'?cmsLabel(CFG.itemLabel):tab==='orders'?cmsLabel(CFG.orderLabel):'');
   if(t){var h=document.createElement('h1');h.className='cmsTitle';h.textContent=t;
    v.insertBefore(h,v.firstChild);}
  }
@@ -275,13 +435,13 @@ render=function(){
 function renderWelcome(){
  var v=document.getElementById('view');if(!v||v.querySelector('.cmsWelcome'))return;
  var d=document.createElement('div');d.className='cmsWelcome';
- d.innerHTML='<h2>Welcome to Core CMS 👋</h2>'
-  +'<p><small>বাম দিকের menu থেকে '+esc(CFG.itemLabel)+', '
-  +esc(CFG.orderLabel)+', Appearance আর Plugins সামলান। '
-  +'Data এখন এই browser-এ থাকে; server connect হলে সব device-এ sync হবে।</small></p>'
-  +'<div class="row"><button class="btn" onclick="tab=\'appearance\';renderTabs();render()">🎨 Customize site</button>'
-  +'<button class="btn2" onclick="tab=\'features\';renderTabs();render()">🔌 Plugins</button>'
-  +'<a class="btn2" style="text-decoration:none" href="./index.html" target="_blank" rel="noopener">👁 View Site</a></div>';
+ d.innerHTML='<h2>'+T('Welcome to Core CMS 👋','Core CMS-এ স্বাগতম 👋')+'</h2>'
+  +'<p><small>'+T('Manage ','বাম দিকের menu থেকে ')+esc(cmsLabel(CFG.itemLabel))+', '
+  +esc(cmsLabel(CFG.orderLabel))+T(', Appearance and Plugins from the menu on the left. ',' , Appearance আর Plugins সামলান। ')
+  +T('Data is stored in this browser for now; it will sync across devices once the server is connected.','Data এখন এই browser-এ থাকে; server connect হলে সব device-এ sync হবে।')+'</small></p>'
+  +'<div class="row"><button class="btn" onclick="tab=\'appearance\';renderTabs();render()">🎨 '+T('Customize site','সাইট কাস্টমাইজ করুন')+'</button>'
+  +'<button class="btn2" onclick="tab=\'features\';renderTabs();render()">🔌 '+T('Plugins','প্লাগইন')+'</button>'
+  +'<a class="btn2" style="text-decoration:none" href="./index.html" target="_blank" rel="noopener">👁 '+T('View Site','ওয়েবসাইট দেখুন')+'</a></div>';
  v.insertBefore(d,v.firstChild);
 }
 /* list-table feel: search + bulk actions over the existing .item rows */
@@ -290,12 +450,12 @@ function enhanceList(){
  var rows=[].slice.call(v.querySelectorAll('.item'));if(!rows.length)return;
  var bar=document.createElement('div');bar.className='cmsToolbar';
  var bulk=tab==='items'
-  ?'<button class="btn2 danger" onclick="cmsBulkDelete()">Bulk: Delete selected</button>'
-  :'<select id="cmsBulkStatus"><option value="">Bulk actions…</option>'
-   +['new','confirmed','delivered','cancelled'].map(function(s){return '<option>'+s+'</option>'}).join('')
-   +'</select><button class="btn2" onclick="cmsBulkStatus()">Apply</button>';
- bar.innerHTML='<input type="search" placeholder="Search…" oninput="cmsListSearch(this.value)">'+bulk
-  +'<small>'+rows.length+' item(s)</small>';
+  ?'<button class="btn2 danger" onclick="cmsBulkDelete()">'+T('Bulk: Delete selected','Bulk: বাছাই করা delete')+'</button>'
+  :'<select id="cmsBulkStatus"><option value="">'+T('Bulk actions…','Bulk action…')+'</option>'
+   +['new','confirmed','delivered','cancelled'].map(function(s){return '<option value="'+s+'">'+T(s,CMS_UI_BN[s]||s)+'</option>'}).join('')
+   +'</select><button class="btn2" onclick="cmsBulkStatus()">'+T('Apply','প্রয়োগ করুন')+'</button>';
+ bar.innerHTML='<input type="search" placeholder="'+T('Search…','খুঁজুন…')+'" oninput="cmsListSearch(this.value)">'+bulk
+  +'<small>'+rows.length+' '+T('item(s)','টি আইটেম')+'</small>';
  var anchor=v.querySelector('.card:last-of-type')||v.firstChild;
  if(anchor&&anchor.parentNode===v)v.insertBefore(bar,anchor);else v.appendChild(bar);
  rows.forEach(function(r,i){
@@ -313,18 +473,18 @@ function bulkRows(){
   .map(function(cb){return +cb.getAttribute('data-row')});
 }
 window.cmsBulkDelete=function(){
- var sel=bulkRows();if(!sel.length)return notice('আগে item select করুন','warn');
- if(!confirm(sel.length+'টা item delete হবে। চলবে?'))return;
+ var sel=bulkRows();if(!sel.length)return notice(T('Select an item first','আগে item select করুন'),'warn');
+ if(!confirm(T(sel.length+' item(s) will be deleted. Continue?',sel.length+'টা item delete হবে। চলবে?')))return;
  var ids=sel.map(function(i){return items[i]&&items[i].id});
  items=items.filter(function(it){return ids.indexOf(it.id)<0});
- save('items',items);notice(sel.length+'টা item deleted');render();
+ save('items',items);notice(T(sel.length+' item(s) deleted',sel.length+'টা item deleted'));render();
 };
 window.cmsBulkStatus=function(){
  var s=document.getElementById('cmsBulkStatus').value,sel=bulkRows();
- if(!s||!sel.length)return notice('Status আর row select করুন','warn');
+ if(!s||!sel.length)return notice(T('Select a status and row(s)','Status আর row select করুন'),'warn');
  /* orders list renders newest first: row i = orders[orders.length-1-i] */
  sel.forEach(function(i){var o=orders[orders.length-1-i];if(o)o.status=s});
- save('orders',orders);notice(sel.length+'টা '+CFG.orderLabel+' → '+s);render();
+ save('orders',orders);notice(T(sel.length+' '+CFG.orderLabel+' → '+s,sel.length+'টা '+cmsLabel(CFG.orderLabel)+' → '+(CMS_UI_BN[s]||s)));render();
 };
 
 /* ================= Appearance > Customize ================= */
@@ -337,23 +497,23 @@ function saveModuleSettings(id,obj){
 }
 function renderAppearance(){
  var v=document.getElementById('view'),s=payCfg(),th=moduleSettings('theme');
- v.innerHTML='<div class="card"><h3>🎨 Customize — Logo, colours, identity</h3>'
-  +'<p><small>এখানে বদলালে website-এর সব জায়গায় apply হবে।</small></p>'
+ v.innerHTML='<div class="card"><h3>🎨 '+T('Customize — Logo, colours, identity','কাস্টমাইজ — লোগো, রঙ, পরিচয়')+'</h3>'
+  +'<p><small>'+T('Changes here apply everywhere on the website.','এখানে বদলালে website-এর সব জায়গায় apply হবে।')+'</small></p>'
   +(s.logo?'<img src="'+esc(s.logo)+'" style="height:56px;border-radius:4px;background:#fff;border:1px solid #dcdcde;padding:4px;margin-bottom:8px">':'')
-  +field('cmsLogo','Site logo URL',s.logo,'https://…/logo.png')
-  +'<label>অথবা logo upload</label><input type="file" accept="image/*" id="cmsLogoFile">'
-  +field('cmsBizName','Site title / business name',s.biz,'')
-  +'<div class="row"><div style="flex:1"><label>Primary colour</label>'
+  +field('cmsLogo',T('Site logo URL','সাইট লোগোর URL'),s.logo,'https://…/logo.png')
+  +'<label>'+T('Or upload a logo','অথবা logo upload')+'</label><input type="file" accept="image/*" id="cmsLogoFile">'
+  +field('cmsBizName',T('Site title / business name','সাইটের নাম / ব্যবসার নাম'),s.biz,'')
+  +'<div class="row"><div style="flex:1"><label>'+T('Primary colour','প্রধান রঙ')+'</label>'
   +'<input type="color" id="cmsPrimary" value="'+esc(th.primary||'#0b7a4b')+'" style="height:42px;padding:3px!important"></div>'
-  +'<div style="flex:1"><label>Accent colour</label>'
+  +'<div style="flex:1"><label>'+T('Accent colour','Accent রঙ')+'</label>'
   +'<input type="color" id="cmsAccent" value="'+esc(th.accent||'#f5b301')+'" style="height:42px;padding:3px!important"></div></div>'
-  +'<button class="btn" onclick="cmsSaveAppearance()">Publish changes</button></div>'
-  +'<div class="card"><h3>Menus &amp; widgets</h3><p><small>Menu/footer-এর phone, WhatsApp আর ঠিকানা '
-  +'Settings &gt; General থেকে বদলায় — এক জায়গায় বদলালে সব জায়গায় বদলে যায়।</small></p>'
-  +'<button class="btn2" onclick="tab=\'set\';renderTabs();render()">Settings → General</button></div>';
+  +'<button class="btn" onclick="cmsSaveAppearance()">'+T('Publish changes','পরিবর্তন প্রকাশ করুন')+'</button></div>'
+  +'<div class="card"><h3>'+T('Menus &amp; widgets','মেনু ও widget')+'</h3><p><small>'
+  +T('Menu/footer phone, WhatsApp and address are changed in Settings &gt; General — change once, it updates everywhere.','Menu/footer-এর phone, WhatsApp আর ঠিকানা Settings &gt; General থেকে বদলায় — এক জায়গায় বদলালে সব জায়গায় বদলে যায়।')+'</small></p>'
+  +'<button class="btn2" onclick="tab=\'set\';renderTabs();render()">'+T('Settings → General','সেটিংস → সাধারণ')+'</button></div>';
  var f=document.getElementById('cmsLogoFile');
  if(f)f.onchange=function(){var file=f.files[0];if(!file)return;
-  if(file.size>400*1024){notice('Logo 400KB-এর মধ্যে রাখুন','err');renderNotice();return}
+  if(file.size>400*1024){notice(T('Keep the logo under 400KB','Logo 400KB-এর মধ্যে রাখুন'),'err');renderNotice();return}
   var r=new FileReader();r.onload=function(){document.getElementById('cmsLogo').value=r.result};r.readAsDataURL(file)};
 }
 window.cmsSaveAppearance=function(){
@@ -363,97 +523,116 @@ window.cmsSaveAppearance=function(){
  settings=s;save('settings',settings);
  saveModuleSettings('theme',{primary:document.getElementById('cmsPrimary').value,
   accent:document.getElementById('cmsAccent').value});
- notice('Appearance published — website-এ apply হবে');render();
+ notice(T('Appearance published — it will apply on the website','Appearance published — website-এ apply হবে'));render();
 };
 
 /* ================= Pages / Media / Customers (familiar, functional) ================= */
 function renderPages(){
  var v=document.getElementById('view'),pg=load('pages',{})||{};
- v.innerHTML='<div class="card"><h3>📄 Pages — section text</h3>'
-  +'<p><small>Hero / About / Contact section-এর লেখা এখান থেকে বদলান। '
-  +'Website-এর section-এ <code>data-cms-page</code> tag থাকলে লেখা সরাসরি বসে যাবে; '
-  +'tag না থাকলে লেখা save থাকে, server/theme connect-এর সময় বসবে।</small></p>'
-  +'<label>Hero heading</label><input id="pgHero" value="'+esc(pg.hero||'')+'">'
-  +'<label>Hero sub-text</label><textarea id="pgHeroSub" rows="2">'+esc(pg.hero_sub||'')+'</textarea>'
-  +'<label>About text</label><textarea id="pgAbout" rows="4">'+esc(pg.about||'')+'</textarea>'
-  +'<label>Contact note</label><textarea id="pgContact" rows="2">'+esc(pg.contact||'')+'</textarea>'
-  +'<button class="btn" onclick="cmsSavePages()">Update page</button></div>';
+ v.innerHTML='<div class="card"><h3>📄 '+T('Pages — section text','পেজ — section লেখা')+'</h3>'
+  +'<p><small>'+T('Edit Hero / About / Contact section text here. If a website section has a <code>data-cms-page</code> tag, the text appears there directly; without the tag it stays saved and will be placed when the server/theme is connected.','Hero / About / Contact section-এর লেখা এখান থেকে বদলান। Website-এর section-এ <code>data-cms-page</code> tag থাকলে লেখা সরাসরি বসে যাবে; tag না থাকলে লেখা save থাকে, server/theme connect-এর সময় বসবে।')+'</small></p>'
+  +'<label>'+T('Hero heading','Hero heading')+'</label><input id="pgHero" value="'+esc(pg.hero||'')+'">'
+  +'<label>'+T('Hero sub-text','Hero sub-text')+'</label><textarea id="pgHeroSub" rows="2">'+esc(pg.hero_sub||'')+'</textarea>'
+  +'<label>'+T('About text','About লেখা')+'</label><textarea id="pgAbout" rows="4">'+esc(pg.about||'')+'</textarea>'
+  +'<label>'+T('Contact note','যোগাযোগ নোট')+'</label><textarea id="pgContact" rows="2">'+esc(pg.contact||'')+'</textarea>'
+  +'<button class="btn" onclick="cmsSavePages()">'+T('Update page','পেজ আপডেট করুন')+'</button></div>';
 }
 window.cmsSavePages=function(){
  save('pages',{hero:document.getElementById('pgHero').value.trim(),
   hero_sub:document.getElementById('pgHeroSub').value.trim(),
   about:document.getElementById('pgAbout').value.trim(),
   contact:document.getElementById('pgContact').value.trim()});
- notice('Page updated');render();
+ notice(T('Page updated','পেজ আপডেট হয়েছে'));render();
 };
 function renderMedia(){
  var v=document.getElementById('view'),media=load('media',[])||[],s=payCfg();
  var photos=[];
- if(s.logo)photos.push({url:s.logo,name:'Site logo'});
+ if(s.logo)photos.push({url:s.logo,name:T('Site logo','সাইট লোগো')});
  (typeof items!=='undefined'?items:[]).forEach(function(it){
   if(it.photo)photos.push({url:it.photo,name:it.name})});
  media.forEach(function(m){photos.push(m)});
- v.innerHTML='<div class="card"><h3>🖼 Media Library</h3>'
+ v.innerHTML='<div class="card"><h3>🖼 '+T('Media Library','মিডিয়া লাইব্রেরি')+'</h3>'
   +'<input type="file" accept="image/*" id="cmsMediaFile">'
-  +'<p><small>Upload করা ছবি compress হয়ে এখানে থাকে; URL copy করে item/logo-তে বসাতে পারবেন। '
-  +'Server connect হলে ছবি server-এর media folder-এ যাবে।</small></p></div>'
+  +'<p><small>'+T('Uploaded images are compressed and kept here; copy a URL to use it for an item/logo. Once the server is connected, images will go to the server media folder.','Upload করা ছবি compress হয়ে এখানে থাকে; URL copy করে item/logo-তে বসাতে পারবেন। Server connect হলে ছবি server-এর media folder-এ যাবে।')+'</small></p></div>'
   +'<div class="card">'+(photos.length?photos.map(function(p){
      return '<div class="item"><span class="row"><img src="'+esc(p.url)+'" style="width:52px;height:52px;object-fit:cover;border-radius:4px;border:1px solid #dcdcde">'
-      +'<span><b>'+esc(p.name||'Image')+'</b><br><small style="word-break:break-all">'
+      +'<span><b>'+esc(p.name||T('Image','ছবি'))+'</b><br><small style="word-break:break-all">'
       +esc(String(p.url).slice(0,70))+(String(p.url).length>70?'…':'')+'</small></span></span>'
-      +'<button class="btn2" onclick="cmsCopyMedia(this)" data-url="'+esc(p.url)+'">Copy URL</button></div>'}).join('')
-    :'<p><small>এখনো কোনো ছবি নেই — logo বা item photo যোগ করলে এখানে দেখাবে।</small></p>')+'</div>';
+      +'<button class="btn2" onclick="cmsCopyMedia(this)" data-url="'+esc(p.url)+'">'+T('Copy URL','URL কপি করুন')+'</button></div>'}).join('')
+    :'<p><small>'+T('No images yet — add a logo or item photo and it will appear here.','এখনো কোনো ছবি নেই — logo বা item photo যোগ করলে এখানে দেখাবে।')+'</small></p>')+'</div>';
  var f=document.getElementById('cmsMediaFile');
  if(f)f.onchange=function(){var file=f.files[0];if(!file)return;
-  if(file.size>400*1024){notice('ছবি 400KB-এর মধ্যে রাখুন','err');renderNotice();return}
+  if(file.size>400*1024){notice(T('Keep the image under 400KB','ছবি 400KB-এর মধ্যে রাখুন'),'err');renderNotice();return}
   var r=new FileReader();r.onload=function(){
    var m=load('media',[])||[];m.push({url:r.result,name:file.name});save('media',m);
-   notice('Media uploaded');render()};r.readAsDataURL(file)};
+   notice(T('Media uploaded','মিডিয়া upload হয়েছে'));render()};r.readAsDataURL(file)};
 }
 window.cmsCopyMedia=function(btn){
  var url=btn.getAttribute('data-url');
  if(navigator.clipboard)navigator.clipboard.writeText(url);
- btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy URL'},1500);
+ btn.textContent=T('Copied ✓','কপি হয়েছে ✓');setTimeout(function(){btn.textContent=T('Copy URL','URL কপি করুন')},1500);
 };
 function renderCustomers(){
  var v=document.getElementById('view'),list=(typeof orders!=='undefined'?orders:[]),by={};
  list.forEach(function(o){
   var key=(o.phone||o.sender_phone||o.name||'').trim();if(!key)return;
-  by[key]=by[key]||{name:o.name||'Customer',phone:o.phone||o.sender_phone||'',count:0,last:o.time||''};
+  by[key]=by[key]||{name:o.name||T('Customer','কাস্টমার'),phone:o.phone||o.sender_phone||'',count:0,last:o.time||''};
   by[key].count++;by[key].last=o.time||by[key].last;});
  var rows=Object.keys(by).map(function(k){return by[k]});
- v.innerHTML='<div class="card"><h3>👥 Customers ('+rows.length+')</h3>'
-  +'<p><small>'+esc(CFG.orderLabel)+' থেকে তৈরি customer list। Membership/tiers server connect-এর পর চালু হবে।</small></p>'
+ v.innerHTML='<div class="card"><h3>👥 '+T('Customers','কাস্টমার')+' ('+rows.length+')</h3>'
+  +'<p><small>'+T('Customer list built from '+esc(CFG.orderLabel)+'. Membership/tiers will start after the server is connected.',esc(cmsLabel(CFG.orderLabel))+' থেকে তৈরি customer list। Membership/tiers server connect-এর পর চালু হবে।')+'</small></p>'
   +(rows.length?rows.map(function(c){
      return '<div class="item"><div><b>'+esc(c.name)+'</b><br><small>'+esc(c.phone)
-      +' · শেষ: '+esc(c.last)+'</small></div><span class="badge">'+c.count+' order</span></div>'}).join('')
-    :'<p><small>এখনো customer নেই — order/booking এলেই এখানে জমবে।</small></p>')+'</div>';
+      +' · '+T('Last: ','শেষ: ')+esc(c.last)+'</small></div><span class="badge">'+c.count+' '+T('order','অর্ডার')+'</span></div>'}).join('')
+    :'<p><small>'+T('No customers yet — they will appear here when orders/bookings arrive.','এখনো customer নেই — order/booking এলেই এখানে জমবে।')+'</small></p>')+'</div>';
 }
 
 /* ================= Plugins (Features) — Activate / Deactivate ================= */
+var CMS_MODULE_DESC_BN={
+ products:'দাম, ছবি, ক্যাটাগরি ও availability সহ আইটেম তালিকা।',
+ cart:'Checkout-এর আগে add-to-cart basket।',
+ checkout:'COD, bKash/Nagad manual personal + merchant, card — প্রতিটা Payment tab থেকে enable/disable।',
+ orders:'Order inbox, status flow, manual payment যাচাই।',
+ coupons:'Discount code ও offer banner।',
+ delivery:'এলাকা অনুযায়ী delivery charge, নির্দিষ্ট টাকার উপরে free।',
+ inventory:'Stock count, low-stock warning, out-of-stock লুকানো।',
+ pos_sync:'API link দিয়ে Super Shop / Restaurant POS-এর সঙ্গে menu/products + orders sync।',
+ bookings:'Time slot সহ appointment বা table/site-visit booking।',
+ leads:'Inquiry form থেকে inbox, follow-up status সহ।',
+ donations:'টাকা + TrxID যাচাই সহ bKash/Nagad donation।',
+ customers:'Customer তালিকা, order history, membership tier।',
+ reviews:'Customer review, publish-এর আগে admin অনুমোদন।',
+ notifications:'Order/booking event-এর WhatsApp/email message template।',
+ pages:'Admin থেকে hero লেখা/ছবি, about, contact section এডিট।',
+ blog:'Cover ছবি, ক্যাটাগরি, publish তারিখ সহ post।',
+ gallery:'Photo gallery section।',
+ media:'Upload করা ছবি এক জায়গায়, যেকোনো জায়গায় আবার ব্যবহার।',
+ multilang:'Website-এ বাংলা + English content toggle।',
+ staff:'Role permission সহ owner/manager/staff login।',
+ reports:'Sales/orders/leads সারসংক্ষেপ, top item, period মোট।',
+ theme:'Brand রঙ, accent, logo — পুরো website-এ apply হয়।',
+ seo:'প্রতি site-এর title, meta description, OG ছবি, schema।'};
 function renderFeatures(){
  var v=document.getElementById('view'),R=CoreCMSModules,feats=cmsFeatures();
- var h='<div class="card"><h3>🔌 Plugins — কোন system চালু থাকবে</h3>'
-  +'<p><small>সব system build করা আছে, '
-  +'যেটা লাগবে <b>Activate</b>, যেটা লাগবে না <b>Deactivate</b>। '
-  +'Deactivate করা module-এর menu ও website section দেখাবে না।</small></p>'
-  +'<label>Website type preset (plugin bundle)</label><select id="cmsPreset">'
+ var h='<div class="card"><h3>🔌 '+T('Plugins — choose which systems are on','প্লাগইন — কোন system চালু থাকবে')+'</h3>'
+  +'<p><small>'+T('Every system is built in. <b>Activate</b> what you need, <b>Deactivate</b> what you do not. A deactivated module hides its menu and website section.','সব system build করা আছে, যেটা লাগবে <b>Activate</b>, যেটা লাগবে না <b>Deactivate</b>। Deactivate করা module-এর menu ও website section দেখাবে না।')+'</small></p>'
+  +'<label>'+T('Website type preset (plugin bundle)','Website type preset (plugin bundle)')+'</label><select id="cmsPreset">'
   +Object.keys(R.PRESETS).map(function(t){
-    return '<option value="'+t+'"'+(feats.type===t?' selected':'')+'>'+t+' ('+R.PRESETS[t].length+' plugins)</option>'}).join('')
-  +'</select><button class="btn2" onclick="cmsApplyPreset()" style="margin-left:8px">Preset apply</button>'
-  +'<p><small>Active: <b>'+feats.on.length+' / '+R.MODULES.length+'</b> · type: '+esc(feats.type)+'</small></p></div>';
+    return '<option value="'+t+'"'+(feats.type===t?' selected':'')+'>'+t+' ('+R.PRESETS[t].length+' '+T('plugins','প্লাগইন')+')</option>'}).join('')
+  +'</select><button class="btn2" onclick="cmsApplyPreset()" style="margin-left:8px">'+T('Apply preset','Preset apply করুন')+'</button>'
+  +'<p><small>'+T('Active','চালু')+': <b>'+feats.on.length+' / '+R.MODULES.length+'</b> · '+T('type','ধরন')+': '+esc(feats.type)+'</small></p></div>';
  R.GROUPS.forEach(function(g){
   var mods=R.MODULES.filter(function(m){return m.group===g.id});
-  h+='<div class="card"><h3>'+esc(g.labelBn)+' · '+esc(g.label)+'</h3>'
+  h+='<div class="card"><h3>'+esc(T(g.label,g.labelBn))+(cmsLang()==='bn'?' · '+esc(g.label):'')+'</h3>'
    +mods.map(function(m){
      var on=!!feats.state[m.id];
      return '<div class="cmsPlugin '+(on?'active':'inactive')+'"><div>'
-      +'<b style="color:#4c1d95">'+esc(m.labelBn)+'</b> <small>'+esc(m.label)+'</small>'
-      +(on?' <span class="badge">Active</span>':'')
-      +'<br><small>'+esc(m.desc)+(m.requires.length?' · লাগবে: '+m.requires.join(', '):'')+'</small></div>'
+      +'<b style="color:#4c1d95">'+esc(T(m.label,m.labelBn))+'</b>'+(cmsLang()==='bn'?' <small>'+esc(m.label)+'</small>':'')
+      +(on?' <span class="badge">'+T('Active','চালু')+'</span>':'')
+      +'<br><small>'+esc(T(m.desc,CMS_MODULE_DESC_BN[m.id]||m.desc))+(m.requires.length?' · '+T('Requires: ','লাগবে: ')+m.requires.join(', '):'')+'</small></div>'
       +'<span class="acts">'+(on
-        ?'<a class="deact" onclick="cmsTogglePlugin(\''+m.id+'\',false)">Deactivate</a>'
-        :'<a onclick="cmsTogglePlugin(\''+m.id+'\',true)">Activate</a>')+'</span></div>'}).join('')
+        ?'<a class="deact" onclick="cmsTogglePlugin(\''+m.id+'\',false)">'+T('Deactivate','বন্ধ করুন')+'</a>'
+        :'<a onclick="cmsTogglePlugin(\''+m.id+'\',true)">'+T('Activate','চালু করুন')+'</a>')+'</span></div>'}).join('')
    +'</div>';
  });
  v.innerHTML=h;
@@ -463,21 +642,21 @@ window.cmsTogglePlugin=function(id,on){
  var resolved=CoreCMSModules.resolveFeatures(CFG.type||MODE,over);
  save('features',resolved.state);
  var m=CoreCMSModules.BY_ID[id];
- notice((m?m.labelBn:id)+(resolved.state[id]?' activated ✓':' deactivated'));
+ notice((m?T(m.label,m.labelBn):id)+(resolved.state[id]?T(' activated ✓',' চালু হয়েছে ✓'):T(' deactivated',' বন্ধ হয়েছে')));
  renderTabs();render();
 };
 window.cmsApplyPreset=function(){
  var t=document.getElementById('cmsPreset').value;
- if(!confirm(t+' preset apply করলে plugin Activate/Deactivate preset অনুযায়ী হয়ে যাবে। চলবে?'))return;
+ if(!confirm(T('Applying the '+t+' preset will Activate/Deactivate plugins to match it. Continue?',t+' preset apply করলে plugin Activate/Deactivate preset অনুযায়ী হয়ে যাবে। চলবে?')))return;
  var on=CoreCMSModules.PRESETS[t],over={};
  CoreCMSModules.MODULES.forEach(function(m){over[m.id]=on.indexOf(m.id)>=0});
  save('features',over);save('cms_type',t);CFG.type=t;
- notice('Preset applied: '+t);renderTabs();render();
+ notice(T('Preset applied: ','Preset apply হয়েছে: ')+t);renderTabs();render();
 };
 
 /* ================= Settings grouped: General / Payment / Delivery / SEO ================= */
 function settingsSubnav(active){
- var items=[['set','General'],['checkout','Payment'],['delivery','Delivery'],['seo','SEO']];
+ var items=[['set',T('General','সাধারণ')],['checkout',T('Payment','পেমেন্ট')],['delivery',T('Delivery','ডেলিভারি')],['seo','SEO']];
  return '<div class="cmsSubnav">'+items.map(function(x){
   return '<button class="'+(active===x[0]?'on':'')+'" onclick="cmsSettingsGo(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
 }
@@ -492,33 +671,36 @@ function renderSettingsExtra(){
  var sub=document.createElement('div');sub.innerHTML=settingsSubnav('set');
  v.insertBefore(sub,v.firstChild);
  var d=document.createElement('div');d.className='card';
- d.innerHTML='<h3>🏪 General — Logo / Address / Phone</h3>'
+ d.innerHTML='<h3>🏪 '+T('General — Logo / Address / Phone','সাধারণ — লোগো / ঠিকানা / ফোন')+'</h3>'
+  +'<label>'+T('Language','ভাষা')+'</label><select id="cmsLanguage" onchange="cmsSetLanguage(this.value)">'
+  +'<option value="en"'+(cmsLang()==='en'?' selected':'')+'>English</option>'
+  +'<option value="bn"'+(cmsLang()==='bn'?' selected':'')+'>বাংলা</option></select>'
+  +'<p><small>'+T('The CMS is in English by default. Choose বাংলা to switch the admin panel to Bangla — it applies instantly and stays saved on this device.','CMS by default English-এ থাকে। বাংলা বাছলে admin panel বাংলায় বদলে যাবে — সঙ্গে সঙ্গে apply হবে এবং এই device-এ save থাকবে।')+'</small></p>'
   +(s.logo?'<img src="'+esc(s.logo)+'" style="height:56px;border-radius:4px;background:#fff;border:1px solid #dcdcde;padding:4px;margin-bottom:8px">':'')
-  +field('cmsLogo','Logo URL',s.logo,'https://…/logo.png')
-  +'<label>অথবা logo upload</label><input type="file" accept="image/*" id="cmsLogoFile">'
-  +field('cmsAddress','Address (ঠিকানা)',s.address,'Shop address, area, city')
-  +field('cmsPhone','Phone (সব জায়গায় দেখাবে)',s.phone,'01XXXXXXXXX')
-  +field('cmsEmail','Email',s.email,'shop@example.com')
-  +'<button class="btn" onclick="cmsSaveSettings()">Save Changes</button>'
-  +'<p><small>Logo, ঠিকানা আর phone website-এর সব জায়গায় (header/footer/WhatsApp/call button) নিজে নিজে বদলে যাবে। '
-  +'রঙ বদলাতে Appearance &gt; Customize।</small></p>';
- v.appendChild(d);
+  +field('cmsLogo',T('Logo URL','লোগোর URL'),s.logo,'https://…/logo.png')
+  +'<label>'+T('Or upload a logo','অথবা logo upload')+'</label><input type="file" accept="image/*" id="cmsLogoFile">'
+  +field('cmsAddress',T('Address','ঠিকানা'),s.address,T('Shop address, area, city','দোকানের ঠিকানা, এলাকা, শহর'))
+  +field('cmsPhone',T('Phone (shown everywhere)','ফোন (সব জায়গায় দেখাবে)'),s.phone,'01XXXXXXXXX')
+  +field('cmsEmail',T('Email','ইমেইল'),s.email,'shop@example.com')
+  +'<button class="btn" onclick="cmsSaveSettings()">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>'
+  +'<p><small>'+T('Logo, address and phone update everywhere on the website (header/footer/WhatsApp/call button) automatically. Change colours in Appearance &gt; Customize.','Logo, ঠিকানা আর phone website-এর সব জায়গায় (header/footer/WhatsApp/call button) নিজে নিজে বদলে যাবে। রঙ বদলাতে Appearance &gt; Customize।')+'</small></p>';
+ v.insertBefore(d,sub.nextSibling); /* language + general first, visible at top */
  var del=document.createElement('div');del.className='card';del.id='cmsDeliveryCard';
- del.innerHTML='<h3>🚚 Delivery</h3>'
-  +field('cmsDelivery','Delivery charge (৳)',s.delivery,'60')
-  +'<button class="btn" onclick="cmsSaveDelivery()">Save Changes</button>'
-  +'<p><small>Checkout-এ এই charge যোগ হবে। Area-wise zone server connect-এর পর।</small></p>';
+ del.innerHTML='<h3>🚚 '+T('Delivery','ডেলিভারি')+'</h3>'
+  +field('cmsDelivery',T('Delivery charge (৳)','ডেলিভারি চার্জ (৳)'),s.delivery,'60')
+  +'<button class="btn" onclick="cmsSaveDelivery()">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>'
+  +'<p><small>'+T('This charge is added at checkout. Area-wise zones come after the server is connected.','Checkout-এ এই charge যোগ হবে। Area-wise zone server connect-এর পর।')+'</small></p>';
  v.appendChild(del);
  var seoCard=document.createElement('div');seoCard.className='card';seoCard.id='cmsSeoCard';
  seoCard.innerHTML='<h3>🔎 SEO</h3>'
-  +field('cmsSeoTitle','Page title (Google-এ দেখাবে)',seo.title,'')
-  +'<label>Meta description</label><textarea id="cmsSeoDesc" rows="2">'+esc(seo.meta_desc||'')+'</textarea>'
-  +field('cmsSeoOg','OG image URL (Facebook share ছবি)',seo.og_image,'https://…')
-  +'<button class="btn" onclick="cmsSaveSeo()">Save Changes</button>';
+  +field('cmsSeoTitle',T('Page title (shown on Google)','Page title (Google-এ দেখাবে)'),seo.title,'')
+  +'<label>'+T('Meta description','Meta description')+'</label><textarea id="cmsSeoDesc" rows="2">'+esc(seo.meta_desc||'')+'</textarea>'
+  +field('cmsSeoOg',T('OG image URL (Facebook share image)','OG image URL (Facebook share ছবি)'),seo.og_image,'https://…')
+  +'<button class="btn" onclick="cmsSaveSeo()">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>';
  v.appendChild(seoCard);
  var f=document.getElementById('cmsLogoFile');
  if(f)f.onchange=function(){var file=f.files[0];if(!file)return;
-  if(file.size>400*1024){notice('Logo 400KB-এর মধ্যে রাখুন','err');renderNotice();return}
+  if(file.size>400*1024){notice(T('Keep the logo under 400KB','Logo 400KB-এর মধ্যে রাখুন'),'err');renderNotice();return}
   var r=new FileReader();r.onload=function(){document.getElementById('cmsLogo').value=r.result};r.readAsDataURL(file)};
 }
 window.cmsSaveSettings=function(){
@@ -529,60 +711,60 @@ window.cmsSaveSettings=function(){
  s.email=document.getElementById('cmsEmail').value.trim();
  var wa=document.getElementById('swa');if(wa)s.wa=wa.value.replace(/\D/g,'');
  var biz=document.getElementById('sbiz');if(biz)s.biz=biz.value;
- settings=s;save('settings',settings);notice('Settings saved — website-এ apply হবে');render();
+ s.language=cmsLang();settings=s;save('settings',settings);notice(T('Settings saved — they will apply on the website','Settings saved — website-এ apply হবে'));render();
 };
 window.cmsSaveDelivery=function(){
  var s=payCfg();s.delivery=+document.getElementById('cmsDelivery').value||0;
- settings=s;save('settings',settings);notice('Delivery charge saved');render();
+ settings=s;save('settings',settings);notice(T('Delivery charge saved','ডেলিভারি চার্জ সেভ হয়েছে'));render();
 };
 window.cmsSaveSeo=function(){
  saveModuleSettings('seo',{title:document.getElementById('cmsSeoTitle').value.trim(),
   meta_desc:document.getElementById('cmsSeoDesc').value.trim(),
   og_image:document.getElementById('cmsSeoOg').value.trim()});
- notice('SEO settings saved');render();
+ notice(T('SEO settings saved','SEO সেটিংস সেভ হয়েছে'));render();
 };
 
 /* ================= Settings > Payment (checkout methods) ================= */
 function methodCard(m,s){
  var c=s.pay[m.id]||{};
- var h='<div class="card"><label style="font-size:15px"><input type="checkbox" id="pay_'+m.id+'_on" '+(c.on?'checked':'')+'> <b>'+esc(m.labelBn)+'</b> <small>'+esc(m.label)+'</small></label>';
+ var h='<div class="card"><label style="font-size:15px"><input type="checkbox" id="pay_'+m.id+'_on" '+(c.on?'checked':'')+'> <b>'+esc(T(m.label,m.labelBn))+'</b>'+(cmsLang()==='bn'?' <small>'+esc(m.label)+'</small>':'')+'</label>';
  if(m.kind==='manual'){
-  h+=field('pay_'+m.id+'_number',m.brand+' '+m.acct+' number (customer এই নম্বরে Send Money করবে)',c.number,'01XXXXXXXXX')
-   +field('pay_'+m.id+'_name','Account name (ঐচ্ছিক)',c.name,'');
-  h+='<p><small>Checkout-এ উপরে মোট টাকা + এই নম্বর দেখাবে। Customer sender number + Transaction ID দিলে তবেই order place হবে; order আসবে “payment_pending_verification” অবস্থায় — যাচাই করে confirm করবেন।</small></p>';
+  h+=field('pay_'+m.id+'_number',m.brand+' '+m.acct+T(' number (customers Send Money to this number)',' নম্বর (customer এই নম্বরে Send Money করবে)'),c.number,'01XXXXXXXXX')
+   +field('pay_'+m.id+'_name',T('Account name (optional)','অ্যাকাউন্টের নাম (ঐচ্ছিক)'),c.name,'');
+  h+='<p><small>'+T('Checkout shows the total amount + this number at the top. The order is placed only when the customer gives their sender number + Transaction ID; it arrives as “payment_pending_verification” — verify it, then confirm.','Checkout-এ উপরে মোট টাকা + এই নম্বর দেখাবে। Customer sender number + Transaction ID দিলে তবেই order place হবে; order আসবে “payment_pending_verification” অবস্থায় — যাচাই করে confirm করবেন।')+'</small></p>';
  }
  if(m.kind==='merchant'){
-  h+=field('pay_'+m.id+'_number',m.brand+' merchant number',c.number,'01XXXXXXXXX')
+  h+=field('pay_'+m.id+'_number',m.brand+T(' merchant number',' merchant নম্বর'),c.number,'01XXXXXXXXX')
    +field('pay_'+m.id+'_merchant','Merchant ID',c.merchant_id,'')
-   +field('pay_'+m.id+'_key','Gateway key (server deploy-এর পর live হবে)',c.gateway_key,'');
-  h+='<p><small>⚠️ Merchant gateway live হতে merchant account + server deploy লাগবে। ততদিন checkout-এ সৎভাবে “gateway setup প্রয়োজন” দেখাবে — ভুয়া success নয়।</small></p>';
+   +field('pay_'+m.id+'_key',T('Gateway key (goes live after server deploy)','Gateway key (server deploy-এর পর live হবে)'),c.gateway_key,'');
+  h+='<p><small>'+T('⚠️ A merchant account + server deploy are needed for the merchant gateway to go live. Until then checkout honestly shows “gateway setup required” — never a fake success.','⚠️ Merchant gateway live হতে merchant account + server deploy লাগবে। ততদিন checkout-এ সৎভাবে “gateway setup প্রয়োজন” দেখাবে — ভুয়া success নয়।')+'</small></p>';
  }
  if(m.id==='card'){
   h+=field('pay_card_gateway','Card gateway (SSLCommerz / aamarPay / Stripe…)',c.gateway,'')
    +field('pay_card_key','Gateway store/key ID',c.gateway_key,'');
-  h+='<p><small>⚠️ Card payment-এ gateway account লাগে (সাধারণত setup/transaction fee থাকে)। Server deploy ছাড়া live হবে না।</small></p>';
+  h+='<p><small>'+T('⚠️ Card payment needs a gateway account (usually with setup/transaction fees). It will not go live without the server deploy.','⚠️ Card payment-এ gateway account লাগে (সাধারণত setup/transaction fee থাকে)। Server deploy ছাড়া live হবে না।')+'</small></p>';
  }
- if(m.kind==='cod')h+='<p><small>পণ্য পেয়ে টাকা — বাংলাদেশে সবচেয়ে বেশি ব্যবহৃত মাধ্যম।</small></p>';
+ if(m.kind==='cod')h+='<p><small>'+T('Pay when you receive the product — the most used method in Bangladesh.','পণ্য পেয়ে টাকা — বাংলাদেশে সবচেয়ে বেশি ব্যবহৃত মাধ্যম।')+'</small></p>';
  return h+'</div>';
 }
 function renderCheckout(){
  var v=document.getElementById('view'),s=payCfg();
- var note={order:'Ordering site — checkout-এ সব enabled মাধ্যম prominent দেখাবে।',
-  booking:'Booking site — pay-at-visit প্রধান, advance payment ঐচ্ছিক secondary option হিসেবে দেখাবে।',
-  donation:'NGO site — donation মাধ্যম (bKash/Nagad) প্রধান।',
-  inquiry:'Inquiry-first site — checkout UI website-এ দেখাবে না, মাধ্যম শুধু admin-এ ready থাকবে।'}[MODE]||'';
+ var note={order:T('Ordering site — every enabled method shows prominently at checkout.','Ordering site — checkout-এ সব enabled মাধ্যম prominent দেখাবে।'),
+  booking:T('Booking site — pay-at-visit is primary; advance payment shows as an optional secondary option.','Booking site — pay-at-visit প্রধান, advance payment ঐচ্ছিক secondary option হিসেবে দেখাবে।'),
+  donation:T('NGO site — donation methods (bKash/Nagad) are primary.','NGO site — donation মাধ্যম (bKash/Nagad) প্রধান।'),
+  inquiry:T('Inquiry-first site — checkout UI does not show on the website; methods stay ready in admin only.','Inquiry-first site — checkout UI website-এ দেখাবে না, মাধ্যম শুধু admin-এ ready থাকবে।')}[MODE]||'';
  var pending=(typeof orders!=='undefined'?orders:[]).filter(function(o){return o.payment_status==='payment_pending_verification'});
  var h=settingsSubnav('checkout')
-  +'<div class="card"><h3>💳 Payment Methods</h3><p><small>'+note+' কোন মাধ্যম চালু থাকবে তা এখান থেকে enable/disable করুন।</small></p></div>';
+  +'<div class="card"><h3>💳 '+T('Payment Methods','পেমেন্ট মাধ্যম')+'</h3><p><small>'+note+T(' Enable/disable which methods are on from here.',' কোন মাধ্যম চালু থাকবে তা এখান থেকে enable/disable করুন।')+'</small></p></div>';
  h+=CoreCMS.METHODS.map(function(m){return methodCard(m,s)}).join('');
- h+='<button class="btn" onclick="cmsSaveCheckout()" style="margin:0 0 16px">Save Changes</button>';
- h+='<div class="card"><h3>🔎 Manual payment verification ('+pending.length+')</h3>'
+ h+='<button class="btn" onclick="cmsSaveCheckout()" style="margin:0 0 16px">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>';
+ h+='<div class="card"><h3>🔎 '+T('Manual payment verification','Manual payment যাচাই')+' ('+pending.length+')</h3>'
   +(pending.length?pending.map(function(o){var i=orders.indexOf(o);
     return '<div class="item"><div><b>'+esc(o.payment_method||'')+'</b> · '+CoreCMS.money(o.amount||0)
-     +'<br><small>Sender: '+esc(o.sender_phone||'')+' · TrxID: <b>'+esc(o.txn_id||'')+'</b> · '+esc(o.time||'')+'</small></div>'
-     +'<span class="row"><button class="btn2" onclick="cmsVerify('+i+',true)">✅ Verified</button>'
-     +'<button class="btn2 danger" onclick="cmsVerify('+i+',false)">Reject</button></span></div>'}).join('')
-   :'<p><small>যাচাই বাকি কোনো manual payment নেই।</small></p>')+'</div>';
+     +'<br><small>'+T('Sender: ','প্রেরক: ')+esc(o.sender_phone||'')+' · TrxID: <b>'+esc(o.txn_id||'')+'</b> · '+esc(o.time||'')+'</small></div>'
+     +'<span class="row"><button class="btn2" onclick="cmsVerify('+i+',true)">✅ '+T('Verified','যাচাই হয়েছে')+'</button>'
+     +'<button class="btn2 danger" onclick="cmsVerify('+i+',false)">'+T('Reject','বাতিল করুন')+'</button></span></div>'}).join('')
+   :'<p><small>'+T('No manual payments waiting for verification.','যাচাই বাকি কোনো manual payment নেই।')+'</small></p>')+'</div>';
  v.innerHTML=h;
 }
 window.cmsSaveCheckout=function(){
@@ -595,12 +777,12 @@ window.cmsSaveCheckout=function(){
   var key=document.getElementById('pay_'+m.id+'_key');if(key)s.pay[m.id].gateway_key=key.value.trim();
  });
  var gw=document.getElementById('pay_card_gateway');if(gw)s.pay.card.gateway=gw.value.trim();
- settings=s;save('settings',settings);notice('Payment settings saved');render();
+ settings=s;save('settings',settings);notice(T('Payment settings saved','পেমেন্ট সেটিংস সেভ হয়েছে'));render();
 };
 window.cmsVerify=function(i,ok){
  orders[i].payment_status=ok?'verified':'rejected';
  orders[i].status=ok?'confirmed':'cancelled';
- save('orders',orders);notice(ok?'Payment verified — order confirmed':'Payment rejected');render();
+ save('orders',orders);notice(ok?T('Payment verified — order confirmed','Payment যাচাই হয়েছে — order confirmed'):T('Payment rejected','Payment বাতিল হয়েছে'));render();
 };
 
 /* ================= Polish + animated chart (2026-12-30) ================= */
@@ -725,7 +907,7 @@ function applyScheme(s){document.body.classList.remove('cms-scheme-light','cms-s
  if(s!=='default')document.body.classList.add('cms-scheme-'+s);
  try{localStorage.setItem(CFG.slug+'_scheme',s)}catch(e){}
  var sel=document.getElementById('cmsScheme');if(sel)sel.value=s;}
-window.cmsSetScheme=function(s){applyScheme(s);toast('Admin colour scheme: '+s)};
+window.cmsSetScheme=function(s){applyScheme(s);toast(T('Admin colour scheme: ','অ্যাডমিন রঙের স্কিম: ')+s)};
 
 function toast(msg){var old=document.querySelector('.cmsToast');if(old)old.remove();
  var t=document.createElement('div');t.className='cmsToast';t.textContent=msg;document.body.appendChild(t);
@@ -742,15 +924,15 @@ window.addEventListener('beforeunload',function(e){if(cmsDirty){e.preventDefault
 function polishTopbar(){
  var top=document.getElementById('cmsTopbar');if(!top||document.getElementById('cmsSearch'))return;
  var wrap=document.createElement('span');wrap.className='hideM';
- wrap.innerHTML='<input id="cmsSearch" type="search" placeholder="🔎 Menu search…" list="cmsMenuList">'
-  +'<datalist id="cmsMenuList">'+MENU.map(function(m){return '<option value="'+esc(m[2]||(m[0]==='items'?CFG.itemLabel:m[0]==='orders'?CFG.orderLabel:m[0]))+'">'}).join('')+'</datalist>'
-  +' <select id="cmsScheme" onchange="cmsSetScheme(this.value)" title="Admin colour scheme">'
+ wrap.innerHTML='<input id="cmsSearch" type="search" placeholder="🔎 '+T('Menu search…','মেনু খুঁজুন…')+'" list="cmsMenuList">'
+  +'<datalist id="cmsMenuList">'+MENU.map(function(m){return '<option value="'+esc(menuLabel(m))+'">'}).join('')+'</datalist>'
+  +' <select id="cmsScheme" onchange="cmsSetScheme(this.value)" title="'+T('Admin colour scheme','অ্যাডমিন রঙের স্কিম')+'">'
   +['default','light','dark','blue'].map(function(s){return '<option value="'+s+'">'+s[0].toUpperCase()+s.slice(1)+'</option>'}).join('')+'</select>';
  var sp=top.querySelector('.sp');top.insertBefore(wrap,sp);
  applyScheme(scheme());
  document.getElementById('cmsSearch').addEventListener('change',function(){
   var q=this.value.toLowerCase();
-  var hit=MENU.filter(function(m){var l=(m[2]||(m[0]==='items'?CFG.itemLabel:m[0]==='orders'?CFG.orderLabel:m[0])).toLowerCase();return l.indexOf(q)>=0})[0];
+  var hit=MENU.filter(function(m){var l=(menuLabel(m)+' '+(m[2]||'')+' '+(m[3]||'')).toLowerCase();return l.indexOf(q)>=0})[0];
   if(hit){tab=hit[0];renderTabs();render();this.value=''}});
  document.addEventListener('keydown',function(e){
   if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
@@ -761,36 +943,36 @@ function setupChecklist(){
  var s=payCfg(),feats=cmsFeatures();
  var payOn=Object.keys(s.pay||{}).some(function(k){return s.pay[k]&&s.pay[k].on});
  var steps=[
-  ['Logo বসানো',!!s.logo,'appearance'],
-  ['Phone / WhatsApp নম্বর',!!(s.phone||s.wa),'set'],
-  ['ঠিকানা (address)',!!s.address,'set'],
-  ['Payment method চালু',payOn,'checkout'],
-  ['Features / Plugins বাছাই ('+feats.on.length+' active)',feats.on.length>0,'features'],
-  [(CFG.itemLabel||'Items')+' যোগ করা',(typeof items!=='undefined'&&items.length>0),'items']
+  [T('Add a logo','Logo বসানো'),!!s.logo,'appearance'],
+  [T('Phone / WhatsApp number','Phone / WhatsApp নম্বর'),!!(s.phone||s.wa),'set'],
+  [T('Address','ঠিকানা (address)'),!!s.address,'set'],
+  [T('Turn on a payment method','Payment method চালু'),payOn,'checkout'],
+  [T('Choose Features / Plugins ('+feats.on.length+' active)','Features / Plugins বাছাই ('+feats.on.length+' active)'),feats.on.length>0,'features'],
+  [T('Add '+(CFG.itemLabel||'Items'),cmsLabel(CFG.itemLabel||'Items')+' যোগ করা'),(typeof items!=='undefined'&&items.length>0),'items']
  ];
  var done=steps.filter(function(x){return x[1]}).length,pct=Math.round(done/steps.length*100);
- return '<div class="card"><h3>🚀 Setup checklist — '+pct+'% ready</h3>'
+ return '<div class="card"><h3>🚀 '+T('Setup checklist','Setup checklist')+' — '+pct+'% '+T('ready','ready')+'</h3>'
   +'<div class="cmsProgress"><i style="width:'+pct+'%"></i></div>'
   +steps.map(function(x){return '<div class="cmsCheck"><span class="'+(x[1]?'done':'todo')+'">'+(x[1]?'✓':'○')+'</span> '+esc(x[0])
-   +(x[1]?'':'<a href="#" onclick="tab=\''+x[2]+'\';renderTabs();render();return false">এখনই করুন →</a>')+'</div>'}).join('')+'</div>';
+   +(x[1]?'':'<a href="#" onclick="tab=\''+x[2]+'\';renderTabs();render();return false">'+T('Do it now →','এখনই করুন →')+'</a>')+'</div>'}).join('')+'</div>';
 }
 function recentCard(){
  var list=(typeof orders!=='undefined'?orders:[]).slice(-5).reverse();
- return '<div class="card"><h3>🧾 Recent '+esc(CFG.orderLabel||'Orders')+'</h3>'
-  +(list.length?list.map(function(o){return '<div class="item"><div><b>'+esc(o.name||'Customer')+'</b><br><small>'
+ return '<div class="card"><h3>🧾 '+T('Recent ','সাম্প্রতিক ')+esc(cmsLabel(CFG.orderLabel||'Orders'))+'</h3>'
+  +(list.length?list.map(function(o){return '<div class="item"><div><b>'+esc(o.name||T('Customer','কাস্টমার'))+'</b><br><small>'
     +esc(o.time||'')+' · '+esc(o.phone||o.sender_phone||'')+'</small></div>'
-    +'<span class="pill '+esc(o.status||'new')+'">'+esc(o.status||'new')+'</span></div>'}).join('')
-   :'<div class="cmsEmpty"><span class="big">🧾</span>এখনো কোনো '+esc(CFG.orderLabel||'order')+' নেই<br><small>Website থেকে এলেই এখানে দেখাবে</small></div>')
-  +'<button class="btn2" onclick="tab=\'orders\';renderTabs();render()">সব দেখুন</button></div>';
+    +'<span class="pill '+esc(o.status||'new')+'">'+esc(T(o.status||'new',CMS_UI_BN[o.status||'new']||o.status||'new'))+'</span></div>'}).join('')
+   :'<div class="cmsEmpty"><span class="big">🧾</span>'+T('No '+(CFG.orderLabel||'orders')+' yet', 'এখনো কোনো '+cmsLabel(CFG.orderLabel||'order')+' নেই')+'<br><small>'+T('They will appear here when they arrive from the website','Website থেকে এলেই এখানে দেখাবে')+'</small></div>')
+  +'<button class="btn2" onclick="tab=\'orders\';renderTabs();render()">'+T('View all','সব দেখুন')+'</button></div>';
 }
 function quickCard(){
- return '<div class="card"><h3>⚡ Quick actions</h3><div class="row" style="flex-wrap:wrap;gap:8px">'
-  +'<button class="btn" onclick="tab=\'items\';renderTabs();render()">+ '+esc(CFG.itemLabel||'Item')+'</button>'
-  +'<button class="btn2" onclick="tab=\'appearance\';renderTabs();render()">🎨 Logo / colour</button>'
-  +'<button class="btn2" onclick="tab=\'checkout\';renderTabs();render()">💳 Payment</button>'
-  +'<button class="btn2" onclick="tab=\'features\';renderTabs();render()">🔌 Plugins</button>'
-  +'<a class="btn2" style="text-decoration:none" href="./index.html" target="_blank" rel="noopener">👁 View Site</a>'
-  +'</div><p><small>Tip: <b>/</b> চাপলেই menu search খুলবে।</small></p></div>';
+ return '<div class="card"><h3>⚡ '+T('Quick actions','Quick action')+'</h3><div class="row" style="flex-wrap:wrap;gap:8px">'
+  +'<button class="btn" onclick="tab=\'items\';renderTabs();render()">+ '+esc(cmsLabel(CFG.itemLabel||'Item'))+'</button>'
+  +'<button class="btn2" onclick="tab=\'appearance\';renderTabs();render()">🎨 '+T('Logo / colour','লোগো / রঙ')+'</button>'
+  +'<button class="btn2" onclick="tab=\'checkout\';renderTabs();render()">💳 '+T('Payment','পেমেন্ট')+'</button>'
+  +'<button class="btn2" onclick="tab=\'features\';renderTabs();render()">🔌 '+T('Plugins','প্লাগইন')+'</button>'
+  +'<a class="btn2" style="text-decoration:none" href="./index.html" target="_blank" rel="noopener">👁 '+T('View Site','ওয়েবসাইট দেখুন')+'</a>'
+  +'</div><p><small>'+T('Tip: press <b>/</b> to open menu search.','Tip: <b>/</b> চাপলেই menu search খুলবে।')+'</small></p></div>';
 }
 
 
@@ -799,12 +981,12 @@ function chartCard(){
  var st={new:0,confirmed:0,delivered:0,cancelled:0};
  list.forEach(function(o){if(st.hasOwnProperty(o.status))st[o.status]++;else st.new++});
  var max=Math.max(1,st.new,st.confirmed,st.delivered,st.cancelled);
- var labels={new:'New',confirmed:'Confirmed',delivered:'Delivered',cancelled:'Cancelled'};
- return '<div class="card"><h3>📊 '+esc(CFG.orderLabel||'Orders')+' overview</h3>'
+ var labels={new:T('New','নতুন'),confirmed:T('Confirmed','নিশ্চিত'),delivered:T('Delivered','ডেলিভারি হয়েছে'),cancelled:T('Cancelled','বাতিল')};
+ return '<div class="card"><h3>📊 '+esc(cmsLabel(CFG.orderLabel||'Orders'))+' '+T('overview','সারসংক্ষেপ')+'</h3>'
   +'<div class="cmsChart">'+Object.keys(st).map(function(k){
     var h=Math.max(7,Math.round(st[k]/max*82));
     return '<div class="cmsBar"><b>'+st[k]+'</b><i style="height:'+h+'px"></i><span>'+labels[k]+'</span></div>'}).join('')
-  +'</div><p><small>মোট '+list.length+'টা — status অনুযায়ী live ছবি।</small></p></div>';
+  +'</div><p><small>'+T('Total '+list.length+' — live view by status.','মোট '+list.length+'টা — status অনুযায়ী live ছবি।')+'</small></p></div>';
 }
 function countUp(){
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -829,10 +1011,10 @@ function polishDashboard(){
 function polishPlugins(){
  var v=document.getElementById('view');if(!v||v.querySelector('.cmsPluginBar'))return;
  var bar=document.createElement('div');bar.className='card cmsPluginBar';
- bar.innerHTML='<div class="cmsToolbar" style="margin:0"><input type="search" placeholder="🔎 Plugin search…" oninput="cmsPluginFilter()">'
-  +'<span class="cmsFilterBtns"><button class="btn2 on" data-f="all" onclick="cmsPluginState(this)">All</button>'
-  +'<button class="btn2" data-f="active" onclick="cmsPluginState(this)">Active</button>'
-  +'<button class="btn2" data-f="inactive" onclick="cmsPluginState(this)">Inactive</button></span>'
+ bar.innerHTML='<div class="cmsToolbar" style="margin:0"><input type="search" placeholder="🔎 '+T('Plugin search…','প্লাগইন খুঁজুন…')+'" oninput="cmsPluginFilter()">'
+  +'<span class="cmsFilterBtns"><button class="btn2 on" data-f="all" onclick="cmsPluginState(this)">'+T('All','সব')+'</button>'
+  +'<button class="btn2" data-f="active" onclick="cmsPluginState(this)">'+T('Active','চালু')+'</button>'
+  +'<button class="btn2" data-f="inactive" onclick="cmsPluginState(this)">'+T('Inactive','বন্ধ')+'</button></span>'
   +'<small id="cmsPluginCount"></small></div>';
  var first=v.querySelector('.card');v.insertBefore(bar,first?first.nextSibling:null);
  cmsPluginFilter();
@@ -850,20 +1032,20 @@ window.cmsPluginFilter=function(){
  [].slice.call(document.querySelectorAll('#view .card')).forEach(function(c){
   var rows=c.querySelectorAll('.cmsPlugin');if(!rows.length)return;
   c.style.display=[].slice.call(rows).some(function(r){return r.style.display!=='none'})?'':'none';});
- var cnt=document.getElementById('cmsPluginCount');if(cnt)cnt.textContent=shown+' plugin দেখাচ্ছে';
+ var cnt=document.getElementById('cmsPluginCount');if(cnt)cnt.textContent=T(shown+' plugin(s) shown',shown+' plugin দেখাচ্ছে');
 };
 function polishAppearance(){
  var v=document.getElementById('view');if(!v||v.querySelector('.cmsPreview'))return;
  var card=v.querySelector('.card');if(!card)return;
  var p=document.createElement('div');p.className='cmsPreview';p.innerHTML='<div class="cmsPreviewBar" id="cmsPvBar"></div>'
-  +'<div class="cmsPreviewBody"><b id="cmsPvTitle"></b><br><small>Live preview — colour/logo বদলালেই এখানে দেখাবে</small><br><br>'
-  +'<span class="cmsPreviewBtn" id="cmsPvBtn">Order Now</span></div>';
+  +'<div class="cmsPreviewBody"><b id="cmsPvTitle"></b><br><small>'+T('Live preview — colour/logo changes show here instantly','Live preview — colour/logo বদলালেই এখানে দেখাবে')+'</small><br><br>'
+  +'<span class="cmsPreviewBtn" id="cmsPvBtn">'+T('Order Now','অর্ডার করুন')+'</span></div>';
  card.appendChild(p);
  function upd(){
   var prim=(document.getElementById('cmsPrimary')||{}).value||'#0b7a4b';
   var acc=(document.getElementById('cmsAccent')||{}).value||'#f5b301';
   var logo=(document.getElementById('cmsLogo')||{}).value||'';
-  var biz=(document.getElementById('cmsBizName')||{}).value||CFG.biz||'My Site';
+  var biz=(document.getElementById('cmsBizName')||{}).value||CFG.biz||T('My Site','আমার সাইট');
   document.getElementById('cmsPvBar').style.background=prim;
   document.getElementById('cmsPvBar').innerHTML=(logo?'<img src="'+esc(logo)+'">':'')+esc(biz);
   document.getElementById('cmsPvTitle').textContent=biz;
@@ -873,7 +1055,7 @@ function polishAppearance(){
   var el=document.getElementById(id);if(el)el.addEventListener('input',upd);});
  upd();
  var sc=document.createElement('div');sc.className='card';
- sc.innerHTML='<h3>🖥 Admin colour scheme</h3><p><small>Admin-এর নিজের রঙের theme বাছুন।</small></p>'
+ sc.innerHTML='<h3>🖥 '+T('Admin colour scheme','অ্যাডমিন রঙের স্কিম')+'</h3><p><small>'+T('Choose the admin panel colour theme.','Admin-এর নিজের রঙের theme বাছুন।')+'</small></p>'
   +['default','light','dark','blue'].map(function(s){
    return '<button class="btn2" style="margin-right:6px" onclick="cmsSetScheme(\''+s+'\')">'+s[0].toUpperCase()+s.slice(1)+'</button>'}).join('');
  v.appendChild(sc);
@@ -887,7 +1069,7 @@ function polishLists(){
   if(c.querySelector('.cmsEmpty')||c.querySelector('.item')||c.querySelector('input'))return;
   if(/নেই|empty|no /i.test(c.textContent)&&c.textContent.length<220){
    var d=document.createElement('div');d.className='cmsEmpty';
-   d.innerHTML='<span class="big">📭</span><button class="btn2" onclick="tab=\'items\';renderTabs();render()">+ '+esc(CFG.itemLabel||'Add')+'</button>';
+   d.innerHTML='<span class="big">📭</span><button class="btn2" onclick="tab=\'items\';renderTabs();render()">+ '+esc(cmsLabel(CFG.itemLabel||'Add'))+'</button>';
    c.appendChild(d);}});
 }
 
@@ -901,8 +1083,8 @@ var CMS_IMG_MAX_BYTES=420*1024; /* data-URL budget per image in localStorage */
 function cmsImgStatus(box,msg){var el=box.querySelector('.cmsUpStatus');if(el)el.textContent=msg}
 function cmsCompressImage(file,maxDim){
  return new Promise(function(resolve,reject){
-  if(!file||!/^image\//.test(file.type))return reject(new Error('শুধু ছবি (JPG/PNG/WebP) দেওয়া যাবে'));
-  if(file.size>15*1024*1024)return reject(new Error('ছবি 15MB-এর বেশি — ছোট ছবি দিন'));
+  if(!file||!/^image\//.test(file.type))return reject(new Error(T('Only images (JPG/PNG/WebP) are allowed','শুধু ছবি (JPG/PNG/WebP) দেওয়া যাবে')));
+  if(file.size>15*1024*1024)return reject(new Error(T('Image is over 15MB — please use a smaller image','ছবি 15MB-এর বেশি — ছোট ছবি দিন')));
   var url=URL.createObjectURL(file),img=new Image();
   img.onload=function(){
    URL.revokeObjectURL(url);
@@ -922,7 +1104,7 @@ function cmsCompressImage(file,maxDim){
    r.origBytes=file.size;r.name=file.name;
    resolve(r);
   };
-  img.onerror=function(){URL.revokeObjectURL(url);reject(new Error('ছবি পড়া যায়নি'))};
+  img.onerror=function(){URL.revokeObjectURL(url);reject(new Error(T('Could not read the image','ছবি পড়া যায়নি')))};
   img.src=url;
  });
 }
@@ -941,25 +1123,25 @@ function cmsServerUpload(result){
   .then(function(j){return j.url||j.thumb_url||null});
 }
 function cmsHandleImageFile(file,input,box,onDone){
- cmsImgStatus(box,'⏳ ছবি compress হচ্ছে…');
+ cmsImgStatus(box,T('⏳ Compressing image…','⏳ ছবি compress হচ্ছে…'));
  var maxDim=(input&&/logo/i.test(input.id))?800:1200;
  cmsCompressImage(file,maxDim).then(function(r){
   return cmsServerUpload(r).then(function(serverUrl){
    var value=serverUrl||r.dataUrl;
    if(!serverUrl&&r.bytes>CMS_IMG_MAX_BYTES)
-    throw new Error('Compress করেও ছবি বড় ('+Math.round(r.bytes/1024)+'KB) — browser storage-এ রাখা যাবে না, URL ব্যবহার করুন বা ছোট ছবি দিন');
+    throw new Error(T('Image is still large after compression ('+Math.round(r.bytes/1024)+'KB) — it cannot be kept in browser storage; use a URL or a smaller image','Compress করেও ছবি বড় ('+Math.round(r.bytes/1024)+'KB) — browser storage-এ রাখা যাবে না, URL ব্যবহার করুন বা ছোট ছবি দিন'));
    if(input){input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));}
    cmsUpPreview(box,value);
-   cmsImgStatus(box,(serverUrl?'✅ Server-এ upload হয়েছে':'✅ Upload হয়েছে (এই browser-এ save হবে; server connect হলে server-এ যাবে)')
+   cmsImgStatus(box,(serverUrl?T('✅ Uploaded to server','✅ Server-এ upload হয়েছে'):T('✅ Uploaded (saved in this browser; will go to the server once connected)','✅ Upload হয়েছে (এই browser-এ save হবে; server connect হলে server-এ যাবে)'))
     +' · '+r.width+'×'+r.height+' · '+Math.round(r.bytes/1024)+'KB'
-    +(r.origBytes>r.bytes?' (আগে '+Math.round(r.origBytes/1024)+'KB)':''));
+    +(r.origBytes>r.bytes?T(' (was ',' (আগে ')+Math.round(r.origBytes/1024)+'KB)':''));
    if(onDone)onDone(value,r);
   }).catch(function(err){
    /* server attempt failed -> honest fallback to data URL if it fits */
    if(r.bytes<=CMS_IMG_MAX_BYTES){
     if(input){input.value=r.dataUrl;input.dispatchEvent(new Event('input',{bubbles:true}));}
     cmsUpPreview(box,r.dataUrl);
-    cmsImgStatus(box,'⚠️ Server upload হয়নি ('+err.message+') — ছবি এই browser-এ রাখা হলো · '+Math.round(r.bytes/1024)+'KB');
+    cmsImgStatus(box,T('⚠️ Server upload failed (','⚠️ Server upload হয়নি (')+err.message+T(') — image kept in this browser · ',') — ছবি এই browser-এ রাখা হলো · ')+Math.round(r.bytes/1024)+'KB');
     if(onDone)onDone(r.dataUrl,r);
    }else cmsImgStatus(box,'❌ '+err.message);
   });
@@ -975,9 +1157,9 @@ function cmsImageWidget(input,onDone){
  input.dataset.cmsUp='1';
  var box=document.createElement('div');box.className='cmsUp';
  box.innerHTML='<img alt="" style="display:none">'
-  +'<div class="row"><button type="button" class="btn2">📤 Upload ছবি</button>'
-  +'<button type="button" class="btn2 danger cmsUpRemove" style="display:none">Remove</button></div>'
-  +'<small>অথবা ছবি এখানে drag &amp; drop করুন · উপরে URL-ও বসাতে পারবেন · ছবি নিজে resize/compress হবে</small>'
+  +'<div class="row"><button type="button" class="btn2">📤 '+T('Upload image','ছবি আপলোড করুন')+'</button>'
+  +'<button type="button" class="btn2 danger cmsUpRemove" style="display:none">'+T('Remove','সরান')+'</button></div>'
+  +'<small>'+T('Or drag &amp; drop an image here · you can also paste a URL above · the image is resized/compressed automatically','অথবা ছবি এখানে drag &amp; drop করুন · উপরে URL-ও বসাতে পারবেন · ছবি নিজে resize/compress হবে')+'</small>'
   +'<small class="cmsUpStatus"></small>'
   +'<input type="file" accept="image/*" style="display:none">';
  input.parentNode.insertBefore(box,input.nextSibling);
@@ -986,7 +1168,7 @@ function cmsImageWidget(input,onDone){
  picker.onchange=function(){if(picker.files[0])cmsHandleImageFile(picker.files[0],input,box,onDone);picker.value=''};
  box.querySelector('.cmsUpRemove').onclick=function(){
   input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));
-  cmsUpPreview(box,'');cmsImgStatus(box,'ছবি সরানো হয়েছে — Save করলে apply হবে');};
+  cmsUpPreview(box,'');cmsImgStatus(box,T('Image removed — Save to apply','ছবি সরানো হয়েছে — Save করলে apply হবে'));};
  ['dragenter','dragover'].forEach(function(ev){box.addEventListener(ev,function(e){e.preventDefault();box.classList.add('drag')})});
  ['dragleave','drop'].forEach(function(ev){box.addEventListener(ev,function(e){e.preventDefault();box.classList.remove('drag')})});
  box.addEventListener('drop',function(e){
@@ -994,7 +1176,7 @@ function cmsImageWidget(input,onDone){
   if(f)cmsHandleImageFile(f,input,box,onDone);});
  function mask(){var v=input.value.trim();
   input.type=v.indexOf('data:image')===0?'password':'text';
-  input.title=v.indexOf('data:image')===0?'Uploaded ছবি (data) — বদলাতে Remove বা নতুন Upload/URL দিন':'';}
+  input.title=v.indexOf('data:image')===0?T('Uploaded image (data) — use Remove or a new Upload/URL to change it','Uploaded ছবি (data) — বদলাতে Remove বা নতুন Upload/URL দিন'):'';}
  input.addEventListener('input',function(){cmsUpPreview(box,input.value.trim());mask()});
  cmsUpPreview(box,input.value.trim());mask();
  return box;
@@ -1022,9 +1204,9 @@ function enhanceImages(){
   var hidden=document.createElement('input');hidden.type='hidden';hidden.id='cmsMediaNew';
   card.appendChild(hidden);
   var box=cmsImageWidget(hidden,function(value,r){
-   var m=load('media',[])||[];m.push({url:value,name:r.name||'Uploaded image'});
+   var m=load('media',[])||[];m.push({url:value,name:r.name||T('Uploaded image','Upload করা ছবি')});
    try{save('media',m)}catch(e){}
-   notice('Media uploaded');render();});
+   notice(T('Media uploaded','মিডিয়া upload হয়েছে'));render();});
   if(box)box.classList.add('cmsUpMedia');
  }
 }
@@ -1043,12 +1225,12 @@ function cmsToggleNoteSync(){
      n=document.getElementById('cmsToggleNote');
  if(!a||!p||!n)return;
  var msg,cls='';
- if(p.checked&&a.checked){msg='✅ Live — website-এ দেখাবে এবং order/booking নেওয়া যাবে।'}
+ if(p.checked&&a.checked){msg=T('✅ Live — shown on the website and orders/bookings can be taken.','✅ Live — website-এ দেখাবে এবং order/booking নেওয়া যাবে।')}
  else if(p.checked&&!a.checked){cls='warn';
-  msg='⚠️ Publish ON, কিন্তু Available OFF — website-এ “Unavailable” হিসেবে দেখাবে, order নেওয়া যাবে না। Stock এলে Available ON করুন।'}
+  msg=T('⚠️ Publish is ON but Available is OFF — it will show as “Unavailable” on the website and cannot be ordered. Turn Available ON when stock arrives.','⚠️ Publish ON, কিন্তু Available OFF — website-এ “Unavailable” হিসেবে দেখাবে, order নেওয়া যাবে না। Stock এলে Available ON করুন।')}
  else if(!p.checked&&a.checked){cls='off';
-  msg='👁 Available ON, কিন্তু Publish OFF — item ready, তবে website-এ দেখাবে না (hidden)।'}
- else{cls='off';msg='🚫 দুটোই OFF — item website-এ দেখাবেও না, order-ও নেওয়া যাবে না।'}
+  msg=T('👁 Available is ON but Publish is OFF — the item is ready, but hidden from the website.','👁 Available ON, কিন্তু Publish OFF — item ready, তবে website-এ দেখাবে না (hidden)।')}
+ else{cls='off';msg=T('🚫 Both are OFF — the item is hidden from the website and cannot be ordered.','🚫 দুটোই OFF — item website-এ দেখাবেও না, order-ও নেওয়া যাবে না।')}
  n.textContent=msg;n.className='cmsToggleNote '+cls;
 }
 function cmsToggleCard(input,kind,icon,title,hint){
@@ -1070,16 +1252,16 @@ function enhanceToggles(){
  var v=document.getElementById('view');if(!v)return;
  var a=document.getElementById('iavail'),p=document.getElementById('ipub');
  if(a&&p&&!v.querySelector('.cmsToggleGrid')){
-  var availHint={order:'Stock আছে · order নেওয়া যাবে',
-   booking:'Slot/service available · booking নেওয়া যাবে',
-   donation:'Donation/item available আছে',
-   inquiry:'Available আছে · inquiry নেওয়া যাবে'}[MODE]||'Available আছে · order নেওয়া যাবে';
+  var availHint={order:T('In stock · orders can be taken','স্টক আছে · অর্ডার নেওয়া যাবে'),
+   booking:T('Slot/service available · bookings can be taken','Slot/service available · booking নেওয়া যাবে'),
+   donation:T('Donation/item is available','Donation/item available আছে'),
+   inquiry:T('Available · inquiries can be taken','Available আছে · inquiry নেওয়া যাবে')}[MODE]||T('Available · orders can be taken','Available আছে · order নেওয়া যাবে');
   var grid=document.createElement('div');grid.className='cmsToggleGrid';
   var aLab=a.closest('label'),pLab=p.closest('label');
   var anchor=aLab||a;
   anchor.parentNode.insertBefore(grid,anchor);
-  grid.appendChild(cmsToggleCard(a,'available','📦','Available',availHint));
-  grid.appendChild(cmsToggleCard(p,'publish','🌐','Publish on site','Website-এ customer-দের দেখাবে'));
+  grid.appendChild(cmsToggleCard(a,'available','📦',T('Available','Available'),availHint));
+  grid.appendChild(cmsToggleCard(p,'publish','🌐',T('Publish on site','ওয়েবসাইটে প্রকাশ করুন'),T('Shown to customers on the website','ওয়েবসাইটে কাস্টমারদের দেখাবে')));
   if(aLab)aLab.remove();
   if(pLab)pLab.remove();
   /* drop the old <br><br> spacer before the Save button */
@@ -1114,7 +1296,9 @@ document.addEventListener('click',function(){
 });
 
 function polishAfter(){
- polishTopbar();
+ polishTopbar();cmsApplyChrome();
+ cmsTranslateDom(document.getElementById('view'));
+ cmsTranslateDom(document.getElementById('tabs'));
  var n=document.querySelector('#view .cmsNotice');
  if(n)toast(n.textContent.trim());
  if(tab==='dash'){polishDashboard();countUp()}
