@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>গ্লোত্বক — Soft Luxury Skincare | ক্যাশ অন ডেলিভারি</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="description" content="গ্লোত্বক ডেমো স্কিনকেয়ার শপ — কার্ট, COD চেকআউট, WhatsApp অর্ডার ও Google Sheet ডেমো।">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3d2430;--mut:#7d6470;--rose:#c25e7e;--rose2:#8a3a5c;--blush:#fbe9ee;--peach:#fff1e6;--sage:#e9f2e4;--lilac:#efe8fb;--gold:#c99a3c;--card:#fff;--line:#f0d9e0;--wa:#1faa55;--shadow:0 24px 50px rgba(138,58,92,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;color:var(--ink);background:#fffaf7;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img,svg{max-width:100%}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.demo{background:linear-gradient(90deg,#3d2430,#8a3a5c,#3d2430);color:#ffe9f0;text-align:center;font-size:13px;padding:8px 14px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,247,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-family:Fraunces,serif;font-size:27px;font-weight:700;letter-spacing:-.02em}.logo i{color:var(--rose);font-style:italic}
+.links{display:flex;gap:26px;font-weight:500;color:var(--mut)}.links a{position:relative;padding:4px 0}.links a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:.3s}.links a:hover{color:var(--ink)}.links a:hover:after{width:100%}
+.cartbtn{border:0;background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;box-shadow:0 10px 24px rgba(194,94,126,.35);transition:.25s}.cartbtn:hover{transform:translateY(-2px) scale(1.02)}
+.cartbtn b{background:#fff;color:var(--rose2);border-radius:999px;padding:0 8px;margin-left:4px}
+/* HERO */
+.hero{position:relative;padding:64px 0 70px;background:radial-gradient(600px 400px at 85% 10%,#ffd9e4 0,transparent 60%),radial-gradient(500px 380px at 5% 90%,#ffe8d2 0,transparent 60%),linear-gradient(160deg,#fff6f0,#fdeef2 55%,#f3ecfb)}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:float 9s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600;color:var(--rose2);box-shadow:0 6px 18px rgba(138,58,92,.08)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--wa);animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(31,170,85,.18)}}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.14;margin:18px 0 16px;letter-spacing:-.01em}
+h1 .serif{font-family:Fraunces,serif;font-style:italic;font-weight:600;background:linear-gradient(92deg,var(--rose),#e08a5a,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:34em;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:0;border-radius:999px;padding:14px 28px;font-weight:700;font-size:16px;background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;box-shadow:0 14px 30px rgba(194,94,126,.35);transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 20px 38px rgba(194,94,126,.42)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 20px rgba(138,58,92,.08)}
+.btn.wa{background:linear-gradient(135deg,#25c05e,#128c4a);box-shadow:0 14px 30px rgba(31,170,85,.32)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--mut);font-size:14.5px}.trust b{color:var(--ink);font-size:19px;display:block;line-height:1.2}
+.stage{position:relative;min-height:460px}
+.arch{position:absolute;inset:0 6% 0 10%;border-radius:999px 999px 28px 28px;background:linear-gradient(170deg,#ffdbe6,#f6c6d4 45%,#e9d7f5);box-shadow:var(--shadow);overflow:hidden}
+.arch:before{content:"";position:absolute;inset:18px;border:1.5px solid rgba(255,255,255,.75);border-radius:inherit}
+.bottles{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:14px}
+.bottle{width:74px;border-radius:16px 16px 12px 12px;position:relative;box-shadow:inset -10px 0 18px rgba(0,0,0,.08),0 18px 26px rgba(138,58,92,.22);animation:bob 5s ease-in-out infinite}
+.bottle:before{content:"";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:26px;height:22px;border-radius:6px;background:linear-gradient(#f3d9a4,#c99a3c)}
+.bottle:after{content:attr(data-l);position:absolute;top:38%;left:8px;right:8px;background:rgba(255,255,255,.88);border-radius:8px;font-size:11px;font-weight:700;text-align:center;padding:5px 2px;color:var(--rose2)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.floatcard{position:absolute;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:18px;padding:13px 16px;box-shadow:var(--shadow);font-size:14px;animation:float 7s ease-in-out infinite;z-index:2}
+.floatcard b{display:block;font-size:15.5px}.floatcard span{color:var(--mut)}
+.fc1{top:34px;left:-4px}.fc2{bottom:26px;right:-2px;animation-delay:1.4s}.fc3{top:46%;right:-14px;animation-delay:.7s}
+.stars{color:#e9a13b;letter-spacing:2px}
+/* MARQUEE */
+.marquee{background:var(--ink);color:#ffdbe6;overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02)}
+.mq{display:flex;gap:44px;width:max-content;animation:mq 26s linear infinite;font-weight:600;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:78px 0 10px}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;font-weight:700;color:var(--rose);margin:0 0 10px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 10px}h2 .serif{font-family:Fraunces,serif;font-style:italic;color:var(--rose2)}
+.sub{color:var(--mut);max-width:42em;margin:0 0 34px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+/* QUIZ + ROUTINE */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{border-radius:26px;padding:30px;position:relative;overflow:hidden}
+.panel.rose{background:linear-gradient(150deg,#fdeef2,#fff);border:1px solid var(--line)}
+.panel.sage{background:linear-gradient(150deg,#eef6e9,#fff);border:1px solid #d9e8d2}
+.panel h3{margin:0 0 6px;font-size:23px}.panel p{color:var(--mut);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 17px;font-weight:600;transition:.2s}
+.chips button:hover{border-color:var(--rose);transform:translateY(-2px)}.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.quizout{margin-top:18px;background:#fff;border:1px dashed #e3b7c6;border-radius:16px;padding:16px 18px;display:none}
+.quizout.show{display:block;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.94);opacity:0}}
+.routine{display:grid;gap:0}
+.rstep{display:flex;gap:16px;padding:13px 6px;border-bottom:1px dashed #cfe0c6;align-items:center;transition:.2s;border-radius:12px}
+.rstep:hover{background:#fff;transform:translateX(6px)}.rstep:last-child{border:0}
+.rnum{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#7ba05b,#4e7a3a)}
+.rstep b{display:block}.rstep span{color:var(--mut);font-size:14px}
+/* PRODUCTS */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 19px;font-weight:600;transition:.2s}
+.filters button:hover{border-color:var(--rose);transform:translateY(-2px)}.filters button.on{background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;border-color:transparent;box-shadow:0 10px 22px rgba(194,94,126,.3)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid #f3e2e8;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:.35s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-9px) rotate(-.4deg);box-shadow:0 28px 46px rgba(138,58,92,.17)}
+.tile{aspect-ratio:4/3.1;display:grid;place-items:center;position:relative;overflow:hidden}
+.tile:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.5);transition:.5s}
+.card:hover .tile:before{transform:scale(1.35)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}.tile .badge,.tile .off{z-index:3}.tile .mini{width:56px;height:104px;border-radius:13px 13px 10px 10px;position:relative;box-shadow:inset -8px 0 14px rgba(0,0,0,.1),0 16px 22px rgba(61,36,48,.2);transition:.4s;z-index:1}
+.card:hover .mini{transform:translateY(-7px) rotate(-4deg) scale(1.05)}
+.tile .mini:before{content:"";position:absolute;top:-17px;left:50%;transform:translateX(-50%);width:21px;height:17px;border-radius:5px;background:linear-gradient(#f3d9a4,#c99a3c)}
+.tile .mini:after{content:"গ্লো";position:absolute;top:40%;left:6px;right:6px;background:rgba(255,255,255,.9);border-radius:7px;font-size:11px;font-weight:700;text-align:center;padding:3px 0;color:var(--rose2)}
+.badge{position:absolute;top:13px;left:13px;z-index:2;background:var(--ink);color:#ffdbe6;font-size:12px;font-weight:700;border-radius:999px;padding:4px 11px}
+.off{position:absolute;top:13px;right:13px;z-index:2;background:#fff;color:var(--rose2);font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;box-shadow:0 6px 14px rgba(0,0,0,.1)}
+.cbody{padding:18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#b08a99;font-weight:700}
+.cbody h3{margin:0;font-size:17px;line-height:1.4}.desc{margin:0;color:var(--mut);font-size:14px;flex:1}
+.rate{font-size:13.5px;color:var(--mut)}.price{font-size:20px;font-weight:700;margin-top:7px}.old{color:#c2a7b2;text-decoration:line-through;font-size:14px;font-weight:400;margin-left:6px}
+.add{margin-top:12px;width:100%;padding:12px;border-radius:14px;font-size:15px}
+/* BUNDLE */
+.bundle{margin-top:74px;border-radius:30px;padding:44px;background:radial-gradient(420px 260px at 90% 0,rgba(255,217,228,.5),transparent),linear-gradient(130deg,#3d2430,#6d2f4c 60%,#8a3a5c);color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center;overflow:hidden;position:relative}
+.bundle h2{color:#fff}.bundle p{color:#f3ccd9}
+.count{display:flex;gap:10px;margin:20px 0}.count div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:9px 0;width:68px;text-align:center}.count b{font-size:23px;display:block;line-height:1.1}.count span{font-size:11.5px;color:#f3ccd9}
+.bprice{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:26px;backdrop-filter:blur(6px)}
+.bprice li{margin:7px 0;color:#ffe9f0}.bprice ul{padding-left:20px;margin:12px 0 20px}
+.bprice .big{font-size:36px;font-weight:700}.bprice .big s{font-size:19px;color:#e5a9be}
+/* INGREDIENTS + REVIEWS */
+.ings{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ing{border-radius:22px;padding:24px;transition:.3s}.ing:hover{transform:translateY(-6px) rotate(.5deg)}
+.ing .ic{font-size:30px}.ing h3{margin:10px 0 5px;font-size:18px}.ing p{margin:0;color:var(--mut);font-size:14.5px}
+.reviewwrap{position:relative;background:linear-gradient(150deg,#fff,#fdeef2);border:1px solid var(--line);border-radius:28px;padding:40px;overflow:hidden}
+.review{display:none;text-align:center;max-width:680px;margin:auto}.review.on{display:block;animation:pop .5s}
+.review q{font-family:Fraunces,serif;font-size:clamp(20px,3vw,27px);line-height:1.5;font-style:italic}
+.review .who{margin-top:16px;color:var(--mut)}.dots{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;background:#e8c3d0;transition:.3s;padding:0}.dots button.on{width:30px;background:var(--rose)}
+/* HOW / SHEET */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border:1px solid #f3e2e8;border-radius:24px;padding:28px;transition:.3s;position:relative}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.step .n{font-family:Fraunces,serif;font-size:52px;font-style:italic;color:#f2c9d6;line-height:1}
+.step h3{margin:8px 0 6px}.step p{margin:0;color:var(--mut)}
+/* CHECKOUT */
+.checkout{display:grid;grid-template-columns:1fr 400px;gap:26px;align-items:start;padding-bottom:20px}
+.formcard,.summary{background:#fff;border:1px solid #f3e2e8;border-radius:26px;padding:30px;box-shadow:0 18px 40px rgba(138,58,92,.07)}
+.summary{position:sticky;top:88px;background:linear-gradient(170deg,#fff,#fdf1f4)}
+label{display:block;font-size:14px;font-weight:700;margin:17px 0 6px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;border:1.5px solid #ecd3dc;border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;background:#fffdfb;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 4px rgba(194,94,126,.15)}
+.err{color:#b91c1c;font-size:13px;display:none;margin-top:4px}
+.areaopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.areaopts button{border:1.5px solid #ecd3dc;background:#fff;border-radius:16px;padding:14px;text-align:left;transition:.2s}
+.areaopts button b{display:block}.areaopts button span{color:var(--mut);font-size:13.5px}
+.areaopts button.on{border-color:var(--rose);background:var(--blush);box-shadow:0 8px 18px rgba(194,94,126,.14)}
+.line{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed #f0d9e0;font-size:15px}
+.qty{display:inline-flex;align-items:center;gap:9px;margin-top:5px}.qty button{width:27px;height:27px;border:1.5px solid #ecd3dc;background:#fff;border-radius:9px;line-height:1;transition:.2s}.qty button:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.tot{display:flex;justify-content:space-between;padding:6px 0;color:#5c4350}.tot.grand{font-size:20px;font-weight:700;color:var(--ink);border-top:2px solid #f0d9e0;margin-top:8px;padding-top:13px}
+.promo{display:flex;gap:8px;margin:14px 0 4px}.promo input{text-transform:uppercase}.promo button{flex:none;border-radius:14px;border:0;background:var(--ink);color:#fff;padding:0 18px;font-weight:700}
+.summary .btn{width:100%;margin-top:12px}.small{font-size:13px;color:var(--mut)}
+.ok{display:none;background:#effaf2;border:1px solid #b9e4c6;border-radius:16px;padding:18px;margin-top:18px}.ok.show{display:block;animation:pop .45s}
+.sheetdemo{display:none;margin-top:18px;border:1px solid #cfe5d4;border-radius:16px;overflow:hidden}.sheetdemo.show{display:block;animation:pop .45s}
+.sheetdemo .bar{background:#e6f4ea;color:#14532d;font-weight:700;font-size:13.5px;padding:10px 15px}
+.sheetdemo table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}.sheetdemo th,.sheetdemo td{text-align:left;padding:9px 14px;border-bottom:1px solid #eef3ee;word-break:break-word}.sheetdemo th{color:var(--mut);width:32%}
+/* FAQ */
+details{background:#fff;border:1px solid #f3e2e8;border-radius:18px;padding:18px 22px;margin-bottom:12px;transition:.25s}
+details[open]{border-color:#e3b7c6;box-shadow:0 14px 30px rgba(138,58,92,.09)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--rose);font-size:22px;line-height:1;transition:.3s}details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mut);margin:10px 0 2px}
+footer{margin-top:80px;background:var(--ink);color:#e8c9d4;padding:52px 0 120px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}footer b{color:#fff;font-size:19px}footer a{display:block;margin:7px 0}footer a:hover{color:#fff}
+/* DRAWER + TOAST + STICKY */
+.scrim{position:fixed;inset:0;background:rgba(61,36,48,.45);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.3s}.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:#fffaf7;z-index:90;transform:translateX(105%);transition:.45s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;box-shadow:-24px 0 50px rgba(61,36,48,.25)}
+.drawer.on{transform:none}.drawer header{position:static;background:none;border:0;padding:20px 22px 6px;display:flex;justify-content:space-between;align-items:center}
+.drawer h3{margin:0;font-size:22px}.x{border:0;background:var(--blush);width:38px;height:38px;border-radius:50%;font-size:18px}
+#drawerLines{flex:1;overflow:auto;padding:8px 22px}.drawer .foot{padding:18px 22px 24px;border-top:1px solid var(--line);background:#fff}
+.freebar{height:9px;background:#f6e3ea;border-radius:99px;overflow:hidden;margin:8px 0 4px}.freebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:99px;transition:width .5s}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#ffe9f0;border-radius:999px;padding:12px 22px;font-weight:600;z-index:120;opacity:0;pointer-events:none;transition:.35s;box-shadow:0 18px 36px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.stickybar{display:none}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.ings{grid-template-columns:repeat(2,1fr)}.checkout{grid-template-columns:1fr}.summary{position:static}.split,.bundle{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .links{display:none}.hero{padding:38px 0 46px}.hero-grid{grid-template-columns:1fr;gap:34px}.stage{min-height:400px}
+ .fc3{display:none}.cta .btn{flex:1;padding:14px 12px}section{padding:54px 0 6px}
+ .bundle{padding:30px 22px}.reviewwrap{padding:30px 20px}.formcard,.summary{padding:22px}
+ footer .cols{grid-template-columns:1fr}
+ .stickybar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:rgba(61,36,48,.94);backdrop-filter:blur(10px);color:#fff;border-radius:20px;padding:12px 14px;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(61,36,48,.4)}
+ .stickybar .amt{font-weight:700;white-space:nowrap}.stickybar .amt span{display:block;font-size:11.5px;color:#e8c9d4;font-weight:500}
+ .stickybar a{flex:1;text-align:center;background:linear-gradient(135deg,var(--rose),#e08a5a);border-radius:14px;padding:13px;font-weight:700}
+}
+@media(max-width:400px){.grid{gap:12px}.cbody{padding:13px}.cbody h3{font-size:14.5px}.desc{font-size:12.5px}.wrap{padding:0 14px}.areaopts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Mobile responsiveness audit 2026-12-24 */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe,canvas{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+@media(max-width:640px){
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ input,select,textarea{font-size:16px!important}
+ button,.btn{min-height:44px}
+ h1,h2{overflow-wrap:break-word}
+}
+@media(max-width:380px){.wrap{padding-left:14px!important;padding-right:14px!important}}
+</style>
+<meta name="author" content="Md Shohanuzzaman">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://shohanuzzaman-omi.github.io/portfolio/skincare.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Md Shohanuzzaman — Portfolio">
+<meta property="og:title" content="গ্লোত্বক — Soft Luxury Skincare | ক্যাশ অন ডেলিভারি">
+<meta property="og:description" content="গ্লোত্বক ডেমো স্কিনকেয়ার শপ — কার্ট, COD চেকআউট, WhatsApp অর্ডার ও Google Sheet ডেমো।">
+<meta property="og:url" content="https://shohanuzzaman-omi.github.io/portfolio/skincare.html">
+<meta property="og:image" content="https://shohanuzzaman-omi.github.io/portfolio/img-skincare.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="গ্লোত্বক — Soft Luxury Skincare | ক্যাশ অন ডেলিভারি">
+<meta name="twitter:description" content="গ্লোত্বক ডেমো স্কিনকেয়ার শপ — কার্ট, COD চেকআউট, WhatsApp অর্ডার ও Google Sheet ডেমো।">
+<meta name="twitter:image" content="https://shohanuzzaman-omi.github.io/portfolio/img-skincare.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://shohanuzzaman-omi.github.io/portfolio/skincare.html#webpage", "url": "https://shohanuzzaman-omi.github.io/portfolio/skincare.html", "name": "গ্লোত্বক — Soft Luxury Skincare | ক্যাশ অন ডেলিভারি", "description": "গ্লোত্বক ডেমো স্কিনকেয়ার শপ — কার্ট, COD চেকআউট, WhatsApp অর্ডার ও Google Sheet ডেমো।", "inLanguage": "bn", "isPartOf": {"@type": "WebSite", "@id": "https://shohanuzzaman-omi.github.io/portfolio/#website", "url": "https://shohanuzzaman-omi.github.io/portfolio/", "name": "Md Shohanuzzaman (Shohanuzzaman Omi) — Portfolio"}, "author": {"@type": "Person", "@id": "https://shohanuzzaman-omi.github.io/portfolio/#person", "name": "Md Shohanuzzaman", "alternateName": ["Shohanuzzaman", "Shohanuzzaman Omi"], "url": "https://shohanuzzaman-omi.github.io/portfolio/about.html"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://shohanuzzaman-omi.github.io/portfolio/img-skincare.jpg"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://shohanuzzaman-omi.github.io/portfolio/"}, {"@type": "ListItem", "position": 2, "name": "Skincare e-commerce website sample", "item": "https://shohanuzzaman-omi.github.io/portfolio/skincare.html"}]}}</script>
+</head><body>
+<div class="demo">✦ ডেমো স্যাম্পল — আসল দোকান নয়, এখানে আসল অর্ডার নেওয়া হয় না। নাম, দাম ও নম্বর বদলে নিজের ব্যবসায় ব্যবহার করা যাবে।</div>
+<header><div class="wrap nav"><a class="logo" href="#">গ্লো<i>ত্বক</i></a>
+<nav class="links"><a href="#products">পণ্য</a><a href="#routine">রুটিন</a><a href="#bundle">বান্ডল অফার</a><a href="#faq">জিজ্ঞাসা</a></nav>
+<button class="cartbtn" onclick="openDrawer()">🛍 কার্ট<b id="cartCount">০</b></button></div></header>
+
+<div class="hero">
+<div class="blob" style="width:90px;height:90px;background:#ffc9d9;top:60px;left:4%"></div>
+<div class="blob" style="width:56px;height:56px;background:#ffe0b8;bottom:70px;left:42%;animation-delay:2s"></div>
+<div class="wrap hero-grid">
+<div>
+<span class="pill"><span class="dot"></span> সিল করা অরিজিনাল প্যাক · COD সারাদেশে</span>
+<h1>ত্বকের যত্ন,<br><span class="serif">নরম বিলাসে।</span></h1>
+<p class="lead">তৈলাক্ত, শুষ্ক নাকি সেনসিটিভ — ৩০ সেকেন্ডের কুইজে আপনার রুটিন বেছে নিন। পণ্য হাতে পেয়ে দেখে, তারপর টাকা দিন। কোনো অগ্রিম নয়।</p>
+<div class="cta"><a class="btn" href="#products">পণ্য দেখুন →</a><a class="btn ghost" href="https://wa.me/8801323579979?text=%E0%A6%97%E0%A7%8D%E0%A6%B2%E0%A7%8B%E0%A6%A4%E0%A7%8D%E0%A6%AC%E0%A6%95%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener">💬 WhatsApp-এ জিজ্ঞাসা</a></div>
+<div class="trust"><div><b>২৪–৪৮ ঘণ্টা</b>ঢাকায় ডেলিভারি</div><div><b>৳১,৫০০+</b>অর্ডারে ফ্রি ডেলিভারি</div><div><b>৭ দিন</b>ভুল/ক্ষতিগ্রস্তে বদলি</div></div>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="arch"><img src="img-skincare.jpg" alt="স্কিনকেয়ার সিরাম" style="width:100%;height:100%;object-fit:cover"></div>
+<div class="bottles">
+<div class="bottle" data-l="ক্লিনজার" style="height:150px;background:linear-gradient(160deg,#fff,#f6dbe4)"></div>
+<div class="bottle" data-l="সিরাম" style="height:195px;background:linear-gradient(160deg,#f9c8d8,#e58bab);animation-delay:.6s"></div>
+<div class="bottle" data-l="SPF 50" style="height:135px;background:linear-gradient(160deg,#ffe9c9,#f4c47e);animation-delay:1.2s"></div>
+</div>
+<div class="floatcard fc1"><span class="stars">★★★★★</span><b>৪.৯ / ৫ রেটিং</b><span>নমুনা রিভিউ সংখ্যা</span></div>
+<div class="floatcard fc2"><b>🚚 ক্যাশ অন ডেলিভারি</b><span>পণ্য হাতে পেয়ে টাকা</span></div>
+<div class="floatcard fc3"><b>✦ GLOW10</b><span>কোডে ১০% ছাড় (ডেমো)</span></div>
+</div>
+</div></div>
+
+<div class="marquee"><div class="mq" id="mq"></div></div>
+
+<main class="wrap">
+<section id="routine"><div class="split">
+<div class="panel rose reveal"><p class="eyebrow">Skin Quiz · ৩০ সেকেন্ড</p><h3>আপনার ত্বক কোন ধরনের?</h3><p>একটা বেছে নিন — সাথে সাথে মানানসই রুটিন ও পণ্য সাজিয়ে দিচ্ছি।</p>
+<div class="chips" id="quizChips"></div><div class="quizout" id="quizOut"></div></div>
+<div class="panel sage reveal"><p class="eyebrow" style="color:#4e7a3a">Daily Ritual</p><h3>সকালের সহজ রুটিন</h3><p>চার ধাপ, পাঁচ মিনিট। লেবেলের নির্দেশনা আগে পড়ুন; জ্বালা হলে বন্ধ করুন।</p>
+<div class="routine">
+<div class="rstep"><span class="rnum">১</span><div><b>ক্লিনজার</b><span>হালকা ফোমে মুখ ধুয়ে নিন</span></div></div>
+<div class="rstep"><span class="rnum">২</span><div><b>টোনার / সিরাম</b><span>ভেজা ত্বকে ২–৩ ফোঁটা</span></div></div>
+<div class="rstep"><span class="rnum">৩</span><div><b>ময়েশ্চারাইজার</b><span>আর্দ্রতা লক করুন</span></div></div>
+<div class="rstep"><span class="rnum">৪</span><div><b>সানস্ক্রিন SPF 50</b><span>বাইরে যাওয়ার ১৫ মিনিট আগে</span></div></div>
+</div></div>
+</div></section>
+
+<section id="products"><p class="eyebrow reveal">The Collection</p><h2 class="reveal">আপনার ত্বকের জন্য <span class="serif">বাছাই করা</span></h2>
+<p class="sub reveal">ত্বকের ধরন দিয়ে ফিল্টার করুন। সব দাম ডেমো — আসল দোকানে নিজের দাম বসবে।</p>
+<div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+
+<div class="bundle reveal" id="bundle">
+<div><p class="eyebrow" style="color:#f4c47e">Limited Bundle · ডেমো অফার</p>
+<h2>সম্পূর্ণ গ্লো রুটিন বান্ডল</h2>
+<p>ক্লিনজার + নিয়াসিনামাইড সিরাম + SPF 50 সানস্ক্রিন — একসাথে কিনলে ডেলিভারি ফ্রি। অফার শেষ হতে বাকি:</p>
+<div class="count"><div><b id="cdH">০০</b><span>ঘণ্টা</span></div><div><b id="cdM">০০</b><span>মিনিট</span></div><div><b id="cdS">০০</b><span>সেকেন্ড</span></div></div></div>
+<div class="bprice"><span class="big">৳১,৯৯০ <s>৳২,৪৯০</s></span>
+<ul><li>জেন্টল ক্লিনজার ১৫০ml</li><li>নিয়াসিনামাইড সিরাম ৩০ml</li><li>SPF 50 সানস্ক্রিন ৫০ml</li><li>ফ্রি ডেলিভারি সারাদেশে</li></ul>
+<button class="btn" style="width:100%" onclick="addBundle()">বান্ডল কার্টে যোগ করুন →</button></div>
+</div>
+
+<section><p class="eyebrow reveal">Inside the Bottle</p><h2 class="reveal">উপাদানগুলো <span class="serif">কী করে?</span></h2>
+<p class="sub reveal">লেবেল পড়ে কেনার অভ্যাসই ভালো ত্বকের শুরু।</p>
+<div class="ings">
+<div class="ing reveal" style="background:var(--blush)"><div class="ic">🌸</div><h3>নিয়াসিনামাইড</h3><p>দাগ ও বড় পোরের যত্নে, তেলভাব সামলাতে সাহায্য করে।</p></div>
+<div class="ing reveal" style="background:var(--peach)"><div class="ic">🍊</div><h3>ভিটামিন C</h3><p>নিষ্প্রাণ ত্বকে উজ্জ্বলতা ফেরাতে পরিচিত উপাদান।</p></div>
+<div class="ing reveal" style="background:var(--sage)"><div class="ic">🌿</div><h3>সেন্টেলা</h3><p>লালচে ভাব ও জ্বালা শান্ত করতে ব্যবহৃত হয়।</p></div>
+<div class="ing reveal" style="background:var(--lilac)"><div class="ic">🫧</div><h3>সেরামাইড</h3><p>ত্বকের ব্যারিয়ার মজবুত রাখে, আর্দ্রতা ধরে রাখে।</p></div>
+</div></section>
+
+<section><div class="reviewwrap reveal"><p class="eyebrow" style="text-align:center">Customer Love · নমুনা রিভিউ</p><div id="reviews"></div><div class="dots" id="dots"></div></div></section>
+
+<section id="how"><p class="eyebrow reveal">No Database Needed</p><h2 class="reveal">অর্ডার যায় <span class="serif">WhatsApp + Google Sheet</span>-এ</h2>
+<p class="sub reveal">ছোট ব্যবসার জন্য সার্ভার-ডাটাবেসের ঝামেলা ছাড়াই পুরো অর্ডার ব্যবস্থা। এই ডেমোতে WhatsApp সত্যিই কাজ করে; Sheet-এর প্রিভিউ অর্ডারের পর দেখা যায়।</p>
+<div class="steps">
+<div class="step reveal"><div class="n">01</div><h3>গ্রাহক অর্ডার করেন</h3><p>কার্টে পণ্য যোগ করে নাম, মোবাইল, ঠিকানা দেন। ডেলিভারিসহ মোট আগেই পরিষ্কার দেখা যায়।</p></div>
+<div class="step reveal"><div class="n">02</div><h3>WhatsApp-এ মেসেজ</h3><p>পুরো অর্ডার তৈরি মেসেজ আকারে দোকানের WhatsApp-এ যায় — সেখানেই কথা বলে নিশ্চিত করা যায়।</p></div>
+<div class="step reveal"><div class="n">03</div><h3>Sheet-এ রেকর্ড</h3><p>প্রতিটি অর্ডার Google Sheet-এ এক সারি করে জমা হয় — তারিখ, পণ্য, মোট, স্ট্যাটাস। মোবাইল থেকেই হিসাব।</p></div>
+</div></section>
+
+<section id="checkout"><p class="eyebrow reveal">Checkout · COD</p><h2 class="reveal">অর্ডার <span class="serif">নিশ্চিত করুন</span></h2>
+<p class="sub reveal">অগ্রিম টাকা লাগবে না — পণ্য হাতে পেয়ে দেখে টাকা দিন।</p>
+<div class="checkout">
+<form class="formcard reveal" onsubmit="return false">
+<label for="name">আপনার নাম *</label><input id="name" autocomplete="name" placeholder="যেমন: মোঃ রাহিম উদ্দিন"><span class="err" id="err-name">নাম লিখুন (কমপক্ষে ৩ অক্ষর)।</span>
+<label for="phone">মোবাইল নম্বর *</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"><span class="err" id="err-phone">সঠিক ১১ ডিজিটের নম্বর দিন (01 দিয়ে শুরু)।</span>
+<label for="address">সম্পূর্ণ ঠিকানা *</label><textarea id="address" rows="3" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea><span class="err" id="err-address">ডেলিভারির জন্য সম্পূর্ণ ঠিকানা লিখুন।</span>
+<label>ডেলিভারি এলাকা</label>
+<div class="areaopts">
+<button type="button" class="on" data-fee="60" data-label="ঢাকার ভিতরে" onclick="setArea(this)"><b>ঢাকার ভিতরে — ৳৬০</b><span>২৪–৪৮ ঘণ্টায় ডেলিভারি</span></button>
+<button type="button" data-fee="120" data-label="ঢাকার বাইরে" onclick="setArea(this)"><b>ঢাকার বাইরে — ৳১২০</b><span>২–৪ দিনে ডেলিভারি</span></button>
+</div>
+<label for="note">নোট (ঐচ্ছিক)</label><input id="note" placeholder="বিশেষ নির্দেশনা থাকলে লিখুন">
+<div class="ok" id="ok"></div><div class="sheetdemo" id="sheetDemo"></div>
+</form>
+<aside class="summary reveal"><h3 style="margin:0 0 6px;font-size:21px">অর্ডার সামারি</h3>
+<p class="small" id="freeMsg" style="margin:0"></p><div class="freebar"><i id="freeFill"></i></div>
+<div id="lines"></div>
+<div class="promo"><input id="promo" placeholder="প্রোমো কোড (GLOW10)"><button type="button" onclick="applyPromo()">প্রয়োগ</button></div>
+<p class="small" id="promoMsg"></p>
+<div class="tot"><span>পণ্যের দাম</span><span id="sub">৳০</span></div>
+<div class="tot" id="discRow" style="display:none;color:#128c4a"><span>ছাড় (GLOW10)</span><span id="disc">−৳০</span></div>
+<div class="tot"><span>ডেলিভারি চার্জ</span><span id="del">৳০</span></div>
+<div class="tot grand"><span>সর্বমোট (COD)</span><span id="grand">৳০</span></div>
+<button class="btn wa" id="waBtn" onclick="sendWA()">💬 WhatsApp-এ অর্ডার পাঠান</button>
+<button class="btn ghost" id="placeBtn" onclick="place()">অর্ডার নিশ্চিত করুন (ডেমো)</button>
+<p class="small">WhatsApp বাটনে অর্ডারের বিবরণসহ মেসেজ তৈরি হয়ে খুলবে — শুধু Send চাপলেই হবে। ডেমো নম্বর: wa.me/8801323579979</p>
+</aside></div></section>
+
+<section id="faq"><p class="eyebrow reveal">FAQ</p><h2 class="reveal">সাধারণ <span class="serif">জিজ্ঞাসা</span></h2><div style="margin-top:24px">
+<details class="reveal"><summary>কোন প্রোডাক্ট আমার ত্বকের জন্য?</summary><p>উপরে কুইজ বা ফিল্টার ব্যবহার করুন, অথবা WhatsApp-এ সমস্যা লিখে পরামর্শ নিন। গুরুতর সমস্যায় চিকিৎসকের পরামর্শ নিন।</p></details>
+<details class="reveal"><summary>ডেলিভারি চার্জ ও সময় কত?</summary><p>ঢাকার ভিতরে ৳৬০ (২৪–৪৮ ঘণ্টা), বাইরে ৳১২০ (২–৪ দিন)। ৳১,৫০০+ অর্ডারে ডেলিভারি ফ্রি — ডেমো হার।</p></details>
+<details class="reveal"><summary>পেমেন্ট কীভাবে করবো?</summary><p>ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে দেখে টাকা দিন। অগ্রিম পেমেন্টের দরকার নেই।</p></details>
+<details class="reveal"><summary>ভুল বা ক্ষতিগ্রস্ত পণ্য এলে?</summary><p>ডেলিভারির সময় দেখে জানালে বদলি করে দেওয়া হয় (ডেমো নীতি — আসল দোকানে নিজের নীতি বসবে)।</p></details>
+</div></section>
+
+<section><h2 style="font-size:23px">অ্যাডমিন ডেমো — এই ব্রাউজারের অর্ডার</h2>
+<p class="sub" style="margin-bottom:14px">ডেমো অর্ডারগুলো এখানে জমা হয় (localStorage)। আসল দোকানে এই তালিকাটাই Google Sheet-এ থাকবে।</p>
+<div class="formcard" id="admin" style="padding:8px 26px"></div></section>
+</main>
+
+<footer><div class="wrap cols">
+<div><b>গ্লোত্বক</b> <span>(ডেমো ব্র্যান্ড)</span><p>নরম, যত্নশীল স্কিনকেয়ার — সিল করা অরিজিনাল প্যাক, ক্যাশ অন ডেলিভারি সারাদেশে।</p></div>
+<div><b>লিংক</b><a href="#products">পণ্য</a><a href="#bundle">বান্ডল অফার</a><a href="#checkout">চেকআউট</a><a href="#faq">জিজ্ঞাসা</a></div>
+<div><b>যোগাযোগ</b><a href="https://wa.me/8801323579979" target="_blank" rel="noopener">WhatsApp: wa.me/8801323579979</a><span>মিরপুর, ঢাকা (নমুনা ঠিকানা)</span></div>
+</div><div class="wrap" style="margin-top:30px;font-size:13px">এটি ডেমো স্যাম্পল — আসল অর্ডার, দাম বা সার্ভিসের প্রতিশ্রুতি নয়। রিভিউ/রেটিং নমুনা; আসল দোকানে যাচাই করা তথ্য বসবে।</div><p style="margin-top:10px;font-size:13px;opacity:.85"><a href="./">Portfolio</a> · <a href="about.html">About the developer — Md Shohanuzzaman</a></p></footer>
+
+<div class="scrim" id="scrim" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-label="কার্ট">
+<header><h3>🛍 আপনার কার্ট</h3><button class="x" onclick="closeDrawer()" aria-label="বন্ধ করুন">✕</button></header>
+<div style="padding:0 22px"><p class="small" id="drawerFree" style="margin:4px 0 0"></p><div class="freebar"><i id="drawerFill"></i></div></div>
+<div id="drawerLines"></div>
+<div class="foot"><div class="tot grand" style="border:0;margin:0;padding:0 0 12px"><span>সাবটোটাল</span><span id="drawerTotal">৳০</span></div>
+<button class="btn" style="width:100%" onclick="closeDrawer();document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">চেকআউটে যান →</button>
+<p class="small" style="text-align:center;margin:10px 0 0">ডেলিভারি চার্জ চেকআউটে যোগ হবে · COD</p></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="stickybar"><div class="amt"><span id="barCount">কার্ট খালি</span><span id="barAmt" style="font-size:17px;color:#fff">৳০</span></div><a href="#checkout">অর্ডার করুন →</a></div>
+
+<script>
+const WA='8801323579979',BRAND='গ্লোত্বক',KEY='demo_orders_skincare',FREE_AT=1500;
+// Google Sheet: paste Apps Script web-app URL here for real orders; empty = demo preview only.
+const SHEET_ENDPOINT='';
+const PRODUCTS=[
+{id:1,name:'জেন্টল ফেসিয়াল ক্লিনজার ১৫০ml',desc:'প্রতিদিনের ময়লা ও তেল পরিষ্কারে হালকা ফোমিং ক্লিনজার।',price:650,old:850,cat:'allskin',catBn:'সব ধরনের',badge:'বেস্টসেলার',rate:'৪.৯ (২১৪)',bg:'linear-gradient(150deg,#fdeef2,#f9d7e2)',bot:'linear-gradient(160deg,#fff,#f2c9d6)'},
+{id:2,name:'স্যালিসাইলিক অ্যাসিড ফেসওয়াশ ১০০ml',desc:'তৈলাক্ত ও ব্রণপ্রবণ ত্বকের ডিপ-ক্লিন ফেসওয়াশ।',price:550,old:720,cat:'oily',catBn:'তৈলাক্ত',badge:'',rate:'৪.৮ (১৬৭)',bg:'linear-gradient(150deg,#eef6e9,#d8ecc9)',bot:'linear-gradient(160deg,#eaf5e0,#a9cc8d)'},
+{id:3,name:'নিয়াসিনামাইড ১০% সিরাম ৩০ml',desc:'দাগ, বড় পোর ও অতিরিক্ত তেলভাবের যত্নে।',price:990,old:1290,cat:'oily',catBn:'তৈলাক্ত',badge:'জনপ্রিয়',rate:'৪.৯ (৩০২)',bg:'linear-gradient(150deg,#fff1e6,#ffe0c2)',bot:'linear-gradient(160deg,#ffd9ae,#ee9d5c)'},
+{id:4,name:'ভিটামিন C সিরাম ৩০ml',desc:'নিষ্প্রাণ ত্বকে উজ্জ্বলতা ফেরাতে।',price:1150,old:1450,cat:'allskin',catBn:'সব ধরনের',badge:'',rate:'৪.৭ (১৪১)',bg:'linear-gradient(150deg,#fff7e0,#ffe9a8)',bot:'linear-gradient(160deg,#ffe9a8,#f0b93e)'},
+{id:5,name:'SPF 50 সানস্ক্রিন ৫০ml',desc:'হালকা জেল-ক্রিম, সাদা দাগ ছাড়া।',price:850,old:1100,cat:'allskin',catBn:'সব ধরনের',badge:'প্রতিদিনের must',rate:'৪.৯ (২৮৮)',bg:'linear-gradient(150deg,#e8f3fd,#c9e2f7)',bot:'linear-gradient(160deg,#dceffb,#8dbde3)'},
+{id:6,name:'জেল ময়েশ্চারাইজার ৬০ml',desc:'তেলতেলে ভাব ছাড়া হালকা আর্দ্রতা।',price:550,old:750,cat:'oily',catBn:'তৈলাক্ত',badge:'',rate:'৪.৮ (১১৯)',bg:'linear-gradient(150deg,#e6f7f4,#c2e9e0)',bot:'linear-gradient(160deg,#d3f0e8,#7fc4b2)'},
+{id:7,name:'সেরামাইড ময়েশ্চারাইজিং ক্রিম ১০০ml',desc:'শুষ্ক ও সেনসিটিভ ত্বকের ব্যারিয়ার যত্নে।',price:1250,old:1550,cat:'dry',catBn:'শুষ্ক',badge:'',rate:'৪.৯ (১৭৬)',bg:'linear-gradient(150deg,#efe8fb,#dccdf5)',bot:'linear-gradient(160deg,#e6dbfa,#a98fd6)'},
+{id:8,name:'সেন্টেলা সুদিং টোনার ১৫০ml',desc:'লালচে ভাব ও জ্বালা শান্ত করতে।',price:890,old:1150,cat:'sensitive',catBn:'সেনসিটিভ',badge:'নতুন',rate:'৪.৮ (৯৪)',bg:'linear-gradient(150deg,#fdeef2,#f6d3de)',bot:'linear-gradient(160deg,#f9d7e2,#dd8fab)'}];
+const BUNDLE={id:99,name:'সম্পূর্ণ গ্লো রুটিন বান্ডল (৩টি পণ্য)',price:1990};
+const QUIZ={
+oily:{t:'তৈলাক্ত ত্বক',r:'স্যালিসাইলিক ফেসওয়াশ → নিয়াসিনামাইড সিরাম → জেল ময়েশ্চারাইজার → SPF 50',f:'oily'},
+dry:{t:'শুষ্ক ত্বক',r:'জেন্টল ক্লিনজার → সেরামাইড ক্রিম → SPF 50 (রাতে ক্রিম একটু বেশি)',f:'dry'},
+sensitive:{t:'সেনসিটিভ ত্বক',r:'জেন্টল ক্লিনজার → সেন্টেলা টোনার → সেরামাইড ক্রিম → SPF 50',f:'sensitive'},
+dull:{t:'নিষ্প্রাণ / দাগ',r:'জেন্টল ক্লিনজার → ভিটামিন C সিরাম (সকালে) → ময়েশ্চারাইজার → SPF 50',f:'allskin'}};
+const REVIEWS=[
+{q:'“তিন সপ্তাহে ত্বকটা অনেক শান্ত লাগছে। প্যাকেজিং আর ডেলিভারি — দুটোই যত্নের ছাপ।”',w:'নুসরাত জাহান · ঢাকা (নমুনা রিভিউ)'},
+{q:'“COD থাকায় নিশ্চিন্তে অর্ডার করেছি। WhatsApp-এ রুটিন বুঝিয়ে দেওয়াটা সবচেয়ে ভালো লেগেছে।”',w:'তানিয়া আক্তার · চট্টগ্রাম (নমুনা রিভিউ)'},
+{q:'“সানস্ক্রিনটা সত্যিই হালকা, সাদা দাগ পড়ে না। এখন প্রতিদিন ব্যবহার করি।”',w:'রিমা সুলতানা · সিলেট (নমুনা রিভিউ)'}];
+const bn=n=>'৳'+n.toLocaleString('bn-BD'),num=n=>n.toLocaleString('bn-BD');
+const cart=new Map();let filter='all',areaFee=60,areaLabel='ঢাকার ভিতরে',promoOn=false,toastT;
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
+/* marquee */
+(()=>{const items=['✦ ক্যাশ অন ডেলিভারি','✦ ৳১,৫০০+ অর্ডারে ফ্রি ডেলিভারি','✦ সিল করা অরিজিনাল প্যাক','✦ GLOW10 কোডে ১০% ছাড়','✦ ঢাকায় ২৪–৪৮ ঘণ্টা'];
+$('mq').innerHTML=[...items,...items,...items,...items].map(i=>'<span>'+i+'</span>').join('')})();
+/* quiz */
+$('quizChips').innerHTML=Object.entries(QUIZ).map(([k,v])=>`<button type="button" onclick="quiz('${k}',this)">${v.t}</button>`).join('');
+function quiz(k,el){document.querySelectorAll('#quizChips button').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+const q=QUIZ[k],o=$('quizOut');o.classList.add('show');
+o.innerHTML=`<b>আপনার রুটিন (${q.t}):</b><br>${q.r}<br><button class="btn" style="margin-top:12px;padding:10px 20px;font-size:14.5px" onclick="setFilter('${q.f}');document.getElementById('products').scrollIntoView({behavior:'smooth'})">মানানসই পণ্য দেখুন ↓</button>`}
+/* products */
+const FILTERS=[['all','সব পণ্য'],['oily','তৈলাক্ত'],['dry','শুষ্ক'],['sensitive','সেনসিটিভ'],['allskin','সব ধরনের']];
+function renderFilters(){$('filters').innerHTML=FILTERS.map(([k,t])=>`<button type="button" class="${filter===k?'on':''}" onclick="setFilter('${k}')">${t}</button>`).join('')}
+function setFilter(f){filter=f;renderFilters();render()}
+function render(){$('grid').innerHTML=PRODUCTS.filter(p=>filter==='all'||p.cat===filter).map(p=>`
+<article class="card"><div class="tile" style="background:${p.bg}">${p.badge?`<span class="badge">${p.badge}</span>`:''}<span class="off">−${num(Math.round((1-p.price/p.old)*100))}%</span><img src="img-skincare.jpg" alt="স্কিনকেয়ার পণ্য" loading="lazy" style="object-position:${15+p.id*8}% 50%"><div class="mini" style="background:${p.bot}"></div></div>
+<div class="cbody"><span class="cat">${p.catBn} ত্বক</span><h3>${p.name}</h3><p class="desc">${p.desc}</p>
+<span class="rate"><span class="stars">★★★★★</span> ${p.rate}</span>
+<div class="price">${bn(p.price)}<span class="old">${bn(p.old)}</span></div>
+<button class="btn add" onclick="add(${p.id})">কার্টে যোগ করুন +</button></div></article>`).join('')||'<p>এই ধরনে পণ্য নেই।</p>'}
+/* cart */
+function add(id){const p=id===99?BUNDLE:PRODUCTS.find(x=>x.id===id);const c=cart.get(p.name)||{name:p.name,price:p.price,qty:0};c.qty++;cart.set(p.name,c);update();toast('✓ কার্টে যোগ হয়েছে — '+p.name)}
+function addBundle(){add(99);openDrawer()}
+function chg(name,d){const c=cart.get(name);if(!c)return;c.qty+=d;if(c.qty<1)cart.delete(name);update()}
+function totals(){const sub=[...cart.values()].reduce((a,c)=>a+c.price*c.qty,0);
+const disc=promoOn?Math.round(sub*.10):0;const del=sub===0?0:(sub-disc>=FREE_AT?0:areaFee);
+return{sub,disc,del,grand:sub-disc+del,count:[...cart.values()].reduce((a,c)=>a+c.qty,0)}}
+function lineHTML(){return cart.size?[...cart.values()].map(c=>`<div class="line"><span>${c.name}<br><span class="qty"><button type="button" onclick="chg('${c.name.replace(/'/g,"\\'")}',-1)">−</button>${num(c.qty)}<button type="button" onclick="chg('${c.name.replace(/'/g,"\\'")}',1)">+</button></span></span><b>${bn(c.price*c.qty)}</b></div>`).join('')
+:'<p class="small" style="padding:14px 0">কার্ট খালি। উপরে থেকে পছন্দের পণ্য যোগ করুন 🌸</p>'}
+function update(){const t=totals();$('lines').innerHTML=lineHTML();$('drawerLines').innerHTML=lineHTML();
+$('sub').textContent=bn(t.sub);$('del').textContent=t.sub&&t.del===0?'ফ্রি 🎉':bn(t.del);$('grand').textContent=bn(t.grand);
+$('discRow').style.display=t.disc?'flex':'none';$('disc').textContent='−'+bn(t.disc);
+$('cartCount').textContent=num(t.count);$('barAmt').textContent=bn(t.grand);
+$('barCount').textContent=t.count?num(t.count)+'টি পণ্য · COD মোট':'কার্ট খালি';
+$('drawerTotal').textContent=bn(t.sub-t.disc);
+const left=Math.max(0,FREE_AT-(t.sub-t.disc)),pct=Math.min(100,(t.sub-t.disc)/FREE_AT*100);
+const msg=t.sub===0?`৳${num(FREE_AT)}+ অর্ডারে ডেলিভারি ফ্রি`:left>0?`আর মাত্র ${bn(left)} যোগ করলেই ডেলিভারি ফ্রি!`:'🎉 অভিনন্দন! আপনার ডেলিভারি ফ্রি';
+$('freeMsg').textContent=msg;$('drawerFree').textContent=msg;$('freeFill').style.width=pct+'%';$('drawerFill').style.width=pct+'%';
+$('waBtn').disabled=!cart.size;$('placeBtn').disabled=!cart.size}
+function setArea(el){document.querySelectorAll('.areaopts button').forEach(b=>b.classList.remove('on'));el.classList.add('on');areaFee=+el.dataset.fee;areaLabel=el.dataset.label;update()}
+function applyPromo(){const code=$('promo').value.trim().toUpperCase();
+if(code==='GLOW10'){promoOn=true;$('promoMsg').textContent='✓ GLOW10 প্রয়োগ হয়েছে — ১০% ছাড়!';toast('🎉 ১০% ছাড় প্রয়োগ হয়েছে')}
+else{promoOn=false;$('promoMsg').textContent='কোডটি মিলল না। ডেমো কোড: GLOW10'}update()}
+/* drawer */
+function openDrawer(){$('drawer').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden'}
+function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+/* order */
+function valid(){let ok=true;const phone=$('phone').value.replace(/[\s-]/g,'');
+[['name',$('name').value.trim().length>=3],['phone',/^(\+?880)?01[3-9]\d{8}$/.test(phone)],['address',$('address').value.trim().length>=10]]
+.forEach(([id,good])=>{$('err-'+id).style.display=good?'none':'block';if(!good)ok=false});
+if(!cart.size){toast('আগে কার্টে পণ্য যোগ করুন 🌸');ok=false}
+if(!ok)$('checkout').scrollIntoView({behavior:'smooth'});return ok}
+function orderText(id){const t=totals();return[`নতুন অর্ডার — ${BRAND}${id?' ('+id+')':''}`,'',
+...[...cart.values()].map(c=>`• ${c.name} × ${c.qty} = ${bn(c.price*c.qty)}`),'',
+t.disc?`ছাড় (GLOW10): −${bn(t.disc)}`:'',`ডেলিভারি (${areaLabel}): ${t.del?bn(t.del):'ফ্রি'}`,`সর্বমোট (COD): ${bn(t.grand)}`,'',
+'নাম: '+$('name').value.trim(),'মোবাইল: '+$('phone').value.trim(),'ঠিকানা: '+$('address').value.trim(),
+$('note').value.trim()?'নোট: '+$('note').value.trim():''].filter(Boolean).join('\n')}
+function sendWA(){if(!valid())return;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(orderText()),'_blank')}
+async function place(){if(!valid())return;const id='ORD-'+Date.now().toString(36).toUpperCase().slice(-6);const t=totals();
+const row={'Order ID':id,'সময়':new Date().toLocaleString('bn-BD'),'নাম':$('name').value.trim(),'মোবাইল':$('phone').value.trim(),
+'ঠিকানা':$('address').value.trim(),'এলাকা':areaLabel,'পণ্য':[...cart.values()].map(c=>c.name+' ×'+c.qty).join(', '),'মোট (COD)':bn(t.grand)};
+if(SHEET_ENDPOINT){try{await fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify(row)})}catch(e){}}
+const orders=JSON.parse(localStorage.getItem(KEY)||'[]');orders.push({id,at:new Date().toISOString(),total:t.grand,row});
+localStorage.setItem(KEY,JSON.stringify(orders));
+const ok=$('ok');ok.classList.add('show');
+ok.innerHTML=`<b>ধন্যবাদ! 🌸 ডেমো অর্ডার গৃহীত হয়েছে।</b><br>অর্ডার আইডি: <b>${id}</b> · মোট ${bn(t.grand)} (COD)<br>আসল দোকানে এই অর্ডার WhatsApp ও Google Sheet-এ যাবে।`;
+const sd=$('sheetDemo');sd.classList.add('show');
+sd.innerHTML='<div class="bar">✓ Google Sheet-এ সেভ হয়েছে — “Orders” (ডেমো প্রিভিউ)</div><table>'+
+Object.entries(row).map(([k,v])=>`<tr><th>${k}</th><td>${String(v).replace(/</g,'&lt;')}</td></tr>`).join('')+'</table>';
+ok.scrollIntoView({behavior:'smooth',block:'center'});cart.clear();promoOn=false;$('promo').value='';update();showAdmin();toast('✓ অর্ডার সম্পন্ন — '+id)}
+function showAdmin(){const orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+$('admin').innerHTML=orders.length?orders.slice().reverse().map(o=>`<div class="line"><span><b>${o.id}</b><br><small>${new Date(o.at).toLocaleString('bn-BD')}</small></span><b>${bn(o.total)}</b></div>`).join('')
+:'<p class="small" style="padding:16px 0">এখনো কোনো ডেমো অর্ডার নেই।</p>'}
+/* reviews */
+let ri=0,rtimer;
+function showReview(i){ri=(i+REVIEWS.length)%REVIEWS.length;
+$('reviews').innerHTML=REVIEWS.map((r,j)=>`<div class="review ${j===ri?'on':''}"><div class="stars" style="font-size:20px">★★★★★</div><q>${r.q}</q><div class="who">${r.w}</div></div>`).join('');
+$('dots').innerHTML=REVIEWS.map((_,j)=>`<button type="button" class="${j===ri?'on':''}" onclick="showReview(${j});resetRT()" aria-label="রিভিউ ${j+1}"></button>`).join('')}
+function resetRT(){clearInterval(rtimer);rtimer=setInterval(()=>showReview(ri+1),4500)}
+/* countdown to midnight */
+function tick(){const now=new Date(),end=new Date(now);end.setHours(23,59,59,999);let s=Math.max(0,Math.floor((end-now)/1000));
+const p=n=>num(n).padStart(2,'০');$('cdH').textContent=p(Math.floor(s/3600));$('cdM').textContent=p(Math.floor(s%3600/60));$('cdS').textContent=p(s%60)}
+renderFilters();render();update();showAdmin();showReview(0);resetRT();tick();setInterval(tick,1000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>
