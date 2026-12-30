@@ -2,9 +2,11 @@
    Design language (2026-12-30, অমি direction): familiar structure so people
    relate instantly — left sidebar, Dashboard/Pages/Media/Appearance/Plugins/
    Settings labels, Activate/Deactivate, grouped Settings — BUT our own
-   futuristic identity, NOT a copy of any older CMS: deep-space gradient
-   sidebar with glow, glass top bar, rounded animated cards, violet→cyan→lime
-   accents, hover lift + micro-interactions, animated dashboard chart.
+   our own identity, NOT a copy of any older CMS. THREE selectable admin
+   design themes (অমি, 2026-12-30), Settings > General / Appearance:
+   Professional (default, calm serious middle ground), Nova / Futuristic
+   (the original gradient/glass skin = base design), WP Style (classic
+   familiar admin). Same structure/features in every theme.
    Respects prefers-reduced-motion. Loaded after the site admin script;
    wraps renderTabs/render. All functionality kept: PIN, items, orders,
    POS Connect, settings (logo/address/phone), checkout + verification,
@@ -63,7 +65,7 @@ var CMS_UI_BN={
  'Delivery charge (৳)':'ডেলিভারি চার্জ (৳)','Save settings':'সেটিংস সেভ করুন',
  'Change PIN':'PIN বদলান','New PIN':'নতুন PIN','Backup':'ব্যাকআপ',
  '⬇ Export JSON':'⬇ JSON এক্সপোর্ট','⬆ Import JSON':'⬆ JSON ইমপোর্ট',
- 'General':'সাধারণ','Delivery':'ডেলিভারি','SEO':'SEO','Activate':'চালু করুন',
+ 'General':'সাধারণ','Delivery':'ডেলিভারি','SEO':'SEO','Security & Backup':'নিরাপত্তা ও ব্যাকআপ','Activate':'চালু করুন',
  'Deactivate':'বন্ধ করুন','Active':'চালু','Inactive':'বন্ধ','All':'সব',
  'Bulk: Delete selected':'Bulk: বাছাই করা delete','Apply':'প্রয়োগ করুন',
  'Bulk actions…':'Bulk action…','Search…':'খুঁজুন…','Remove':'সরান',
@@ -79,7 +81,7 @@ var CMS_UI_BN={
  'Demo PIN:':'Demo PIN:','(change in Settings). Data is stored locally in this browser until the server is connected.':'(Settings থেকে বদলানো যাবে)। Server connect না হওয়া পর্যন্ত data এই browser-এই থাকে।',
  'Status: link saved':'অবস্থা: লিংক save আছে','Status: not connected (local mode)':'অবস্থা: connect করা নেই (local mode)',
  'Disconnected — local mode.':'Disconnect হয়েছে — local mode।','Testing…':'টেস্ট হচ্ছে…',
- '✅ Connected — POS responded.':'✅ Connect হয়েছে — POS সাড়া দিয়েছে।'
+ '✓ Connected — POS responded.':'✓ Connect হয়েছে — POS সাড়া দিয়েছে।'
 };
 function cmsTranslateText(trim){
  var hit=CMS_UI_BN[trim]||CMS_LABEL_BN[trim];if(hit)return hit;
@@ -131,13 +133,13 @@ function cmsApplyChrome(){
  var top=document.getElementById('cmsTopbar');
  if(top){
   var links=top.querySelectorAll('a');
-  if(links[0])links[0].textContent='👁 '+T('View Site','ওয়েবসাইট দেখুন');
+  if(links[0])links[0].textContent=T('View Site','ওয়েবসাইট দেখুন');
   var out=document.getElementById('cmsLogout');if(out)out.textContent=T('Log Out','লগ আউট');
   var user=top.querySelector('.user .hideM');if(user)user.textContent=T('Admin','অ্যাডমিন');
   var burger=document.getElementById('cmsBurger');if(burger)burger.setAttribute('aria-label',T('Menu','মেনু'));
  }
  var search=document.getElementById('cmsSearch');
- if(search)search.placeholder='🔎 '+T('Menu search…','মেনু খুঁজুন…');
+ if(search)search.placeholder=T('Menu search…','মেনু খুঁজুন…');
  var scheme=document.getElementById('cmsScheme');
  if(scheme){scheme.title=T('Admin colour scheme','অ্যাডমিন রঙের স্কিম');
   var names={default:T('Default','ডিফল্ট'),light:T('Light','লাইট'),dark:T('Dark','ডার্ক'),blue:T('Blue','ব্লু')};
@@ -260,11 +262,26 @@ var CSS=[
 '.cmsPlugin .acts a{display:inline-block;color:#fff;background:var(--cms-grad);padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:750;cursor:pointer;box-shadow:0 8px 20px rgba(124,58,237,.32);transition:transform .2s,filter .2s}',
 '.cmsPlugin .acts a:hover{transform:translateY(-2px);filter:brightness(1.1)}',
 '.cmsPlugin .acts a.deact{background:#fff;color:#be123c;border:1.5px solid rgba(225,29,72,.4);box-shadow:none}',
-'/* settings pill sub-nav */',
-'.cmsSubnav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px;padding:6px;background:rgba(255,255,255,.65);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:999px;box-shadow:var(--cms-shadow);width:fit-content;max-width:100%}',
-'.cmsSubnav button{background:transparent;border:0;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:650;color:#4c1d95;cursor:pointer;transition:background .22s,color .22s,transform .22s}',
+'.cmsPlugin.locked{opacity:.92;background:linear-gradient(120deg,rgba(254,243,199,.75),rgba(255,255,255,.55));border-color:rgba(217,119,6,.35);border-style:dashed}',
+'.cmsPlugin .acts{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}',
+'.cmsPlugin .acts a.wa{background:linear-gradient(120deg,#16a34a,#059669);box-shadow:0 8px 20px rgba(22,163,74,.3)}',
+'.cmsPlugin .acts a.unlock{background:#fff;color:#92400e;border:1.5px solid rgba(217,119,6,.5);box-shadow:none}',
+'.badge.paid{background:linear-gradient(120deg,#fef3c7,#ffedd5)!important;color:#92400e!important}',
+'.badge.included{background:linear-gradient(120deg,#dbeafe,#e0e7ff)!important;color:#3730a3!important}',
+'.badge.unlocked{background:linear-gradient(120deg,#dcfce7,#fef9c3)!important;color:#166534!important}',
+'.cmsTierSum{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 2px}',
+'.cmsTierSum span{border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;background:rgba(124,58,237,.08);color:#4c1d95}',
+'/* settings real tabs: click opens only that section (no scroll/hash jump) */',
+'.cmsSubnav{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scroll-snap-type:x proximity;margin:0 0 18px;padding:6px;background:rgba(255,255,255,.65);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:20px;box-shadow:var(--cms-shadow);width:fit-content;max-width:100%}',
+'.cmsSubnav::-webkit-scrollbar{height:5px}.cmsSubnav::-webkit-scrollbar-thumb{background:rgba(124,58,237,.35);border-radius:99px}',
+'.cmsSubnav button{flex:0 0 auto;scroll-snap-align:start;display:inline-flex;align-items:center;gap:7px;min-height:44px;background:transparent;border:0;border-radius:14px;padding:10px 18px;font-size:14px;font-weight:650;color:#4c1d95;cursor:pointer;white-space:nowrap;transition:background .22s,color .22s,transform .22s,box-shadow .22s}',
 '.cmsSubnav button:hover{background:rgba(124,58,237,.12);transform:translateY(-1px)}',
+'.cmsSubnav button:focus-visible{outline:3px solid rgba(6,182,212,.6);outline-offset:2px}',
 '.cmsSubnav button.on{background:var(--cms-grad);color:#fff;box-shadow:0 9px 22px rgba(124,58,237,.38)}',
+'[data-cms-set-panel][hidden]{display:none!important}',
+'[data-cms-set-panel]{animation:cmsRise .35s cubic-bezier(.22,1,.36,1) both}',
+'.cmsSetGroup{margin:20px 0 4px;padding-top:16px;border-top:1px solid rgba(124,58,237,.12);font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#6d28d9}',
+'.cmsSetGroup:first-of-type{margin-top:6px;padding-top:0;border-top:0}',
 '.cmsWelcome{position:relative;overflow:hidden;background:radial-gradient(420px 200px at 92% -20%,rgba(163,230,53,.5),transparent 60%),linear-gradient(125deg,#17113f,#3b1470 55%,#065a6e);border:0;border-radius:24px;padding:26px;margin-bottom:18px;color:#eef2ff;box-shadow:0 24px 52px rgba(23,17,63,.35)}',
 '.cmsWelcome h2{margin:0 0 7px;color:#fff;font-weight:850;letter-spacing:-.025em;font-size:25px}',
 '.cmsWelcome small{color:#c7d2fe!important;font-size:14px}',
@@ -278,7 +295,7 @@ var CSS=[
 '#cmsTopbar{left:0}#cmsContent{margin-left:0;padding:20px 15px 70px}#cmsBurger{display:block}',
 '#cmsTopbar .site{max-width:34vw}#cmsTopbar .hideM{display:none}',
 '#cmsContent h1.cmsTitle{font-size:25px}',
-'.item{flex-direction:row!important;flex-wrap:wrap}.cmsPlugin{flex-direction:column}.cmsSubnav{width:100%;border-radius:20px}}',
+'.item{flex-direction:row!important;flex-wrap:wrap}.cmsPlugin{flex-direction:column}.cmsSubnav{width:100%;border-radius:18px}.cmsSubnav button{padding:10px 15px}}',
 '@media(max-width:560px){#cmsTopbar .site{display:none}#cmsTopbar{gap:8px;padding:0 12px}}',
 '@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;scroll-behavior:auto!important}.card:hover,.stat:hover,.item:hover,#tabs button:hover,.btn:hover,.btn2:hover{transform:none}}'
 ].join('\n');
@@ -292,8 +309,8 @@ function buildLayout(){
  var biz=esc((typeof settings!=='undefined'&&settings.biz)||CFG.biz||'My Site');
  var top=document.createElement('div');top.id='cmsTopbar';
  top.innerHTML='<button id="cmsBurger" aria-label="Menu">☰</button>'
-  +'<span class="site">🏠 '+biz+'</span>'
-  +'<a href="./index.html" target="_blank" rel="noopener">👁 '+T('View Site','ওয়েবসাইট দেখুন')+'</a>'
+  +'<span class="site">'+biz+'</span>'
+  +'<a href="./index.html" target="_blank" rel="noopener">'+T('View Site','ওয়েবসাইট দেখুন')+'</a>'
   +'<span class="sp"></span>'
   +'<span class="hideM" style="color:#a7aaad">Core CMS</span>'
   +'<span class="user"><span class="hideM">'+T('Admin','অ্যাডমিন')+'</span><span class="ava">A</span></span>'
@@ -336,23 +353,55 @@ function renderNotice(){
 }
 
 /* ================= tabs: familiar sidebar menu, own futuristic skin ================= */
+/* Plugin tiers (অমি, 2026-12-30): preset plugins are INCLUDED in the
+   website price; anything beyond the preset is a PAID add-on and stays
+   locked until the provider grants it (server entitlement, or the
+   provider unlock code in this local demo — only its SHA-256 hash is
+   in this file, the code itself is documented for অমি in README only,
+   never shown in the UI). */
+var CMS_PROVIDER_WA='8801323579979';
+var CMS_UNLOCK_HASH='6dc17ca0498ff4325978d505ea1dd09692ca522b6d74bbd908123307dd2cd535';
+function cmsEntitlements(){return load('entitlements',{})||{}}
 function cmsFeatures(){
- if(window.CoreCMSModules)return CoreCMSModules.resolveFeatures(CFG.type||MODE,load('features',{})||{});
- return{type:MODE,state:{checkout:true},on:['checkout']};
+ if(window.CoreCMSModules)return CoreCMSModules.resolveFeatures(
+  CFG.type||MODE,load('features',{})||{},cmsEntitlements());
+ return{type:MODE,state:{checkout:true},on:['checkout'],tiers:{},locked:[]};
+}
+function cmsTier(id){
+ if(!window.CoreCMSModules)return 'included';
+ return CoreCMSModules.tierFor(CFG.type||MODE,id,cmsEntitlements());
+}
+function cmsSha256(text){
+ if(window.crypto&&crypto.subtle&&crypto.subtle.digest){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))
+   .then(function(buf){return [].slice.call(new Uint8Array(buf))
+    .map(function(b){return b.toString(16).padStart(2,'0')}).join('')});
+ }
+ return Promise.resolve('');
+}
+function cmsAskUnlock(onOk){
+ var code=prompt(T('Enter the unlock code from your provider (given after payment):',
+  'Provider-এর unlock code দিন (payment-এর পর দেওয়া হয়):'));
+ if(code==null)return;
+ cmsSha256(code.trim()).then(function(hash){
+  if(hash===CMS_UNLOCK_HASH)onOk();
+  else{notice(T('Wrong unlock code. Please contact your provider to activate this paid plugin.',
+   'ভুল unlock code। এই paid plugin চালু করতে provider-এর সঙ্গে যোগাযোগ করুন।'),'err');renderNotice();}
+ });
 }
 /* sidebar order + familiar labels/icons; tab ids unchanged underneath */
 var MENU=[
  ['dash','▦','Dashboard','ড্যাশবোর্ড'],
- ['items','🛒',null],            /* CFG.itemLabel: Products / Menu Items / Services… */
- ['orders','🧾',null],           /* CFG.orderLabel: Orders / Appointments / Inquiries… */
- ['customers','👥','Customers','কাস্টমার'],
- ['pages','📄','Pages','পেজ'],
- ['media','🖼','Media','মিডিয়া'],
- ['appearance','🎨','Appearance','অ্যাপিয়ারেন্স'],
- ['features','🔌','Plugins','প্লাগইন'],
- ['pos','🛠','Tools · POS Connect','টুলস · POS কানেক্ট'],
+ ['items','▤',null],            /* CFG.itemLabel: Products / Menu Items / Services… */
+ ['orders','▥',null],           /* CFG.orderLabel: Orders / Appointments / Inquiries… */
+ ['customers','◉','Customers','কাস্টমার'],
+ ['pages','▭','Pages','পেজ'],
+ ['media','▣','Media','মিডিয়া'],
+ ['appearance','◐','Appearance','অ্যাপিয়ারেন্স'],
+ ['features','⧉','Plugins','প্লাগইন'],
+ ['pos','⚒','Tools · POS Connect','টুলস · POS কানেক্ট'],
  ['set','⚙','Settings','সেটিংস'],
- ['checkout','💳','Payment','পেমেন্ট','sub'] /* Settings > Payment */
+ ['checkout','◈','Payment','পেমেন্ট','sub'] /* Settings > Payment */
 ];
 function menuLabel(entry){
  if(entry[0]==='items')return cmsLabel(CFG.itemLabel);
@@ -380,12 +429,12 @@ renderTabs=function(){origTabs();
   b.onclick=function(){tab=id;document.body.classList.remove('cmsMenuOpen');renderTabs();render()};
   nav.appendChild(b);
  }
- if(feats.state.customers!==false)addTab('customers','👥','Customers');
- if(feats.state.pages!==false)addTab('pages','📄','Pages');
- if(feats.state.media!==false)addTab('media','🖼','Media');
- addTab('appearance','🎨','Appearance');
- if(feats.state.checkout)addTab('checkout','💳','Payment',true);
- if(window.CoreCMSModules)addTab('features','🔌','Plugins');
+ if(feats.state.customers!==false)addTab('customers','◉','Customers');
+ if(feats.state.pages!==false)addTab('pages','▭','Pages');
+ if(feats.state.media!==false)addTab('media','▣','Media');
+ addTab('appearance','◐','Appearance');
+ if(feats.state.checkout)addTab('checkout','◈','Payment',true);
+ if(window.CoreCMSModules)addTab('features','⧉','Plugins');
  /* relabel + reorder the original buttons into sidebar order */
  var byId={};
  [].slice.call(nav.querySelectorAll('button')).forEach(function(b){
@@ -409,12 +458,13 @@ renderTabs=function(){origTabs();
 /* ================= render dispatch + page furniture ================= */
 function cmsTitles(){return{dash:T('Dashboard','ড্যাশবোর্ড'),
  appearance:T('Appearance — Customize','অ্যাপিয়ারেন্স — কাস্টমাইজ'),features:T('Plugins','প্লাগইন'),
- checkout:T('Settings — Payment','সেটিংস — পেমেন্ট'),set:T('Settings — General','সেটিংস — সাধারণ'),
+ checkout:T('Settings — Payment','সেটিংস — পেমেন্ট'),set:cmsSettingsTitle(),
  pages:T('Pages','পেজ'),media:T('Media Library','মিডিয়া লাইব্রেরি'),
  customers:T('Customers','কাস্টমার'),pos:T('Tools — POS Connect','টুলস — POS কানেক্ট')}}
 function payCfg(){return CoreCMS.settings()}
 function field(id,label,val,ph){return '<label>'+label+'</label><input id="'+id+'" value="'+esc(val||'')+'" placeholder="'+(ph||'')+'">'}
 render=function(){
+ if(tab==='set'&&cmsSettingsTab()==='payment'){tab='checkout';renderTabs()}
  if(tab==='checkout'){renderCheckout()}
  else if(tab==='features'){renderFeatures()}
  else if(tab==='appearance'){renderAppearance()}
@@ -435,13 +485,13 @@ render=function(){
 function renderWelcome(){
  var v=document.getElementById('view');if(!v||v.querySelector('.cmsWelcome'))return;
  var d=document.createElement('div');d.className='cmsWelcome';
- d.innerHTML='<h2>'+T('Welcome to Core CMS 👋','Core CMS-এ স্বাগতম 👋')+'</h2>'
+ d.innerHTML='<h2>'+T('Welcome to Core CMS','Core CMS-এ স্বাগতম')+'</h2>'
   +'<p><small>'+T('Manage ','বাম দিকের menu থেকে ')+esc(cmsLabel(CFG.itemLabel))+', '
   +esc(cmsLabel(CFG.orderLabel))+T(', Appearance and Plugins from the menu on the left. ',' , Appearance আর Plugins সামলান। ')
   +T('Data is stored in this browser for now; it will sync across devices once the server is connected.','Data এখন এই browser-এ থাকে; server connect হলে সব device-এ sync হবে।')+'</small></p>'
-  +'<div class="row"><button class="btn" onclick="tab=\'appearance\';renderTabs();render()">🎨 '+T('Customize site','সাইট কাস্টমাইজ করুন')+'</button>'
-  +'<button class="btn2" onclick="tab=\'features\';renderTabs();render()">🔌 '+T('Plugins','প্লাগইন')+'</button>'
-  +'<a class="btn2" style="text-decoration:none" href="./index.html" target="_blank" rel="noopener">👁 '+T('View Site','ওয়েবসাইট দেখুন')+'</a></div>';
+  +'<div class="row"><button class="btn" onclick="tab=\'appearance\';renderTabs();render()">'+T('Customize site','সাইট কাস্টমাইজ করুন')+'</button>'
+  +'<button class="btn2" onclick="tab=\'features\';renderTabs();render()">'+T('Plugins','প্লাগইন')+'</button>'
+  +'<a class="btn2" style="text-decoration:none" href="./index.html" target="_blank" rel="noopener">'+T('View Site','ওয়েবসাইট দেখুন')+'</a></div>';
  v.insertBefore(d,v.firstChild);
 }
 /* list-table feel: search + bulk actions over the existing .item rows */
@@ -497,7 +547,7 @@ function saveModuleSettings(id,obj){
 }
 function renderAppearance(){
  var v=document.getElementById('view'),s=payCfg(),th=moduleSettings('theme');
- v.innerHTML='<div class="card"><h3>🎨 '+T('Customize — Logo, colours, identity','কাস্টমাইজ — লোগো, রঙ, পরিচয়')+'</h3>'
+ v.innerHTML='<div class="card"><h3>'+T('Customize — Logo, colours, identity','কাস্টমাইজ — লোগো, রঙ, পরিচয়')+'</h3>'
   +'<p><small>'+T('Changes here apply everywhere on the website.','এখানে বদলালে website-এর সব জায়গায় apply হবে।')+'</small></p>'
   +(s.logo?'<img src="'+esc(s.logo)+'" style="height:56px;border-radius:4px;background:#fff;border:1px solid #dcdcde;padding:4px;margin-bottom:8px">':'')
   +field('cmsLogo',T('Site logo URL','সাইট লোগোর URL'),s.logo,'https://…/logo.png')
@@ -508,14 +558,87 @@ function renderAppearance(){
   +'<div style="flex:1"><label>'+T('Accent colour','Accent রঙ')+'</label>'
   +'<input type="color" id="cmsAccent" value="'+esc(th.accent||'#f5b301')+'" style="height:42px;padding:3px!important"></div></div>'
   +'<button class="btn" onclick="cmsSaveAppearance()">'+T('Publish changes','পরিবর্তন প্রকাশ করুন')+'</button></div>'
+  +footerCardHTML(s)
   +'<div class="card"><h3>'+T('Menus &amp; widgets','মেনু ও widget')+'</h3><p><small>'
   +T('Menu/footer phone, WhatsApp and address are changed in Settings &gt; General — change once, it updates everywhere.','Menu/footer-এর phone, WhatsApp আর ঠিকানা Settings &gt; General থেকে বদলায় — এক জায়গায় বদলালে সব জায়গায় বদলে যায়।')+'</small></p>'
-  +'<button class="btn2" onclick="tab=\'set\';renderTabs();render()">'+T('Settings → General','সেটিংস → সাধারণ')+'</button></div>';
+  +'<button class="btn2" onclick="cmsSettingsGo(\'general\')">'+T('Settings → General','সেটিংস → সাধারণ')+'</button></div>';
  var f=document.getElementById('cmsLogoFile');
  if(f)f.onchange=function(){var file=f.files[0];if(!file)return;
   if(file.size>400*1024){notice(T('Keep the logo under 400KB','Logo 400KB-এর মধ্যে রাখুন'),'err');renderNotice();return}
   var r=new FileReader();r.onload=function(){document.getElementById('cmsLogo').value=r.result};r.readAsDataURL(file)};
+ cmsFootPreview();
+ ['cmsFootAbout','cmsFootCopy','cmsFootCredit'].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.addEventListener('input',cmsFootPreview);});
 }
+/* ================= Appearance > Footer =================
+   Footer text / link columns / social / copyright are owner-editable;
+   the small provider credit stays subtle in the bottom bar (default ON,
+   owner can switch it off — e.g. on a paid white-label plan). */
+function footerCardHTML(s){
+ var fc=CoreCMS.footerCfg(s);
+ function linksField(id,label,val){
+  return '<label>'+label+'</label><textarea id="'+id+'" rows="4" '
+   +'placeholder="Menu | #menu&#10;Reviews | #reviews&#10;Facebook | https://facebook.com/…">'
+   +esc(val||'')+'</textarea>'
+   +'<p><small>'+T('One link per line: Label | URL','প্রতি লাইনে একটা link: Label | URL')+'</small></p>';
+ }
+ return '<div class="card"><h3>'+T('Footer','ফুটার')+'</h3>'
+  +'<p><small>'+T('The footer is organised automatically — brand, links and contact columns, then a bottom bar. Edit the words here; phone, WhatsApp and address come from Settings &gt; General.','Footer নিজে নিজে organize হয় — brand, link আর contact column, নিচে bottom bar। লেখা এখানে বদলান; phone, WhatsApp আর ঠিকানা Settings &gt; General থেকে আসে।')+'</small></p>'
+  +'<label>'+T('Footer about text','Footer-এর পরিচিতি লেখা')+'</label>'
+  +'<textarea id="cmsFootAbout" rows="3" placeholder="'+esc(T('One or two lines about the business…','ব্যবসা নিয়ে এক-দুই লাইন…'))+'">'+esc(fc.about)+'</textarea>'
+  +'<div class="row"><div style="flex:1">'
+  +field('cmsFootCol1Title',T('Column 1 heading','Column 1-এর heading'),fc.col1_title,'Explore')
+  +linksField('cmsFootCol1',T('Column 1 links','Column 1-এর link'),fc.col1_links)
+  +'</div><div style="flex:1">'
+  +field('cmsFootCol2Title',T('Column 2 heading','Column 2-এর heading'),fc.col2_title,'Quick links')
+  +linksField('cmsFootCol2',T('Column 2 links','Column 2-এর link'),fc.col2_links)
+  +'</div></div>'
+  +'<p class="cmsSetGroup">'+T('Social links (icons appear in the footer)','Social link (footer-এ icon আসবে)')+'</p>'
+  +'<div class="row"><div style="flex:1">'+field('cmsFootFb','Facebook',fc.social.facebook,'https://facebook.com/…')+'</div>'
+  +'<div style="flex:1">'+field('cmsFootIg','Instagram',fc.social.instagram,'https://instagram.com/…')+'</div></div>'
+  +'<div class="row"><div style="flex:1">'+field('cmsFootYt','YouTube',fc.social.youtube,'https://youtube.com/@…')+'</div>'
+  +'<div style="flex:1">'+field('cmsFootLi','LinkedIn',fc.social.linkedin,'https://linkedin.com/…')+'</div></div>'
+  +field('cmsFootCopy',T('Copyright line (after © year)','Copyright লাইন (© বছরের পরে)'),fc.copyright,
+    T('Your Business. All rights reserved.','আপনার ব্যবসা। সর্বস্বত্ব সংরক্ষিত।'))
+  +'<label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;cursor:pointer">'
+  +'<input type="checkbox" id="cmsFootCredit" '+(fc.credit_on?'checked':'')+' style="width:auto;margin-top:3px">'
+  +'<span><b>'+T('Show developer credit','Developer credit দেখান')+'</b><br><small>'
+  +T('A small, quiet “✦ Crafted by Shohanuzzaman” in the footer bottom bar — it never competes with your brand. Switch off only on a white-label plan.','Footer-এর bottom bar-এ ছোট, শান্ত “✦ Crafted by Shohanuzzaman” — আপনার brand-এর সঙ্গে কখনো পাল্লা দেয় না। White-label plan ছাড়া বন্ধ করবেন না।')
+  +'</small></span></label>'
+  +'<div id="cmsFootPreview" style="background:#101828;color:#e8eefc;border-radius:14px;padding:16px 18px;margin:6px 0 14px"></div>'
+  +'<button class="btn" onclick="cmsSaveFooter()">'+T('Publish footer','Footer প্রকাশ করুন')+'</button></div>';
+}
+function cmsFootPreview(){
+ var box=document.getElementById('cmsFootPreview');if(!box)return;
+ var s=payCfg(),biz=s.biz||CFG.biz||'Your Business';
+ var about=(document.getElementById('cmsFootAbout')||{}).value||'';
+ var copy=(document.getElementById('cmsFootCopy')||{}).value||(biz+'. All rights reserved.');
+ var credit=(document.getElementById('cmsFootCredit')||{}).checked;
+ box.innerHTML='<div style="font-weight:800;font-size:17px">'+esc(biz)+'</div>'
+  +(about?'<p style="opacity:.75;font-size:13px;line-height:1.6;margin:8px 0 0">'+esc(about)+'</p>':'')
+  +'<div style="border-top:1px solid #ffffff2b;margin-top:16px;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;font-size:12.5px">'
+  +'<span style="opacity:.72">© '+new Date().getFullYear()+' '+esc(copy)+'</span>'
+  +(credit?'<span style="font-size:11.5px;opacity:.5;letter-spacing:.3px">✦ Crafted by '
+    +'<span style="font-weight:650;border-bottom:1px dotted #ffffff88">Shohanuzzaman</span></span>':'')
+  +'</div>'
+  +'<p style="opacity:.45;font-size:11px;margin:12px 0 0">'+T('Preview — bottom bar only. Full footer shows on the website.','Preview — শুধু bottom bar। পুরো footer website-এ দেখাবে।')+'</p>';
+}
+window.cmsSaveFooter=function(){
+ var s=payCfg();
+ s.footer={about:document.getElementById('cmsFootAbout').value.trim(),
+  copyright:document.getElementById('cmsFootCopy').value.trim(),
+  col1_title:document.getElementById('cmsFootCol1Title').value.trim(),
+  col1_links:document.getElementById('cmsFootCol1').value.trim(),
+  col2_title:document.getElementById('cmsFootCol2Title').value.trim(),
+  col2_links:document.getElementById('cmsFootCol2').value.trim(),
+  social:{facebook:document.getElementById('cmsFootFb').value.trim(),
+   instagram:document.getElementById('cmsFootIg').value.trim(),
+   youtube:document.getElementById('cmsFootYt').value.trim(),
+   linkedin:document.getElementById('cmsFootLi').value.trim()},
+  credit_on:document.getElementById('cmsFootCredit').checked};
+ settings=s;save('settings',settings);
+ notice(T('Footer published — it will apply on the website','Footer published — website-এ apply হবে'));render();
+};
 window.cmsSaveAppearance=function(){
  var s=payCfg();
  s.logo=document.getElementById('cmsLogo').value.trim();
@@ -529,7 +652,7 @@ window.cmsSaveAppearance=function(){
 /* ================= Pages / Media / Customers (familiar, functional) ================= */
 function renderPages(){
  var v=document.getElementById('view'),pg=load('pages',{})||{};
- v.innerHTML='<div class="card"><h3>📄 '+T('Pages — section text','পেজ — section লেখা')+'</h3>'
+ v.innerHTML='<div class="card"><h3>'+T('Pages — section text','পেজ — section লেখা')+'</h3>'
   +'<p><small>'+T('Edit Hero / About / Contact section text here. If a website section has a <code>data-cms-page</code> tag, the text appears there directly; without the tag it stays saved and will be placed when the server/theme is connected.','Hero / About / Contact section-এর লেখা এখান থেকে বদলান। Website-এর section-এ <code>data-cms-page</code> tag থাকলে লেখা সরাসরি বসে যাবে; tag না থাকলে লেখা save থাকে, server/theme connect-এর সময় বসবে।')+'</small></p>'
   +'<label>'+T('Hero heading','Hero heading')+'</label><input id="pgHero" value="'+esc(pg.hero||'')+'">'
   +'<label>'+T('Hero sub-text','Hero sub-text')+'</label><textarea id="pgHeroSub" rows="2">'+esc(pg.hero_sub||'')+'</textarea>'
@@ -551,7 +674,7 @@ function renderMedia(){
  (typeof items!=='undefined'?items:[]).forEach(function(it){
   if(it.photo)photos.push({url:it.photo,name:it.name})});
  media.forEach(function(m){photos.push(m)});
- v.innerHTML='<div class="card"><h3>🖼 '+T('Media Library','মিডিয়া লাইব্রেরি')+'</h3>'
+ v.innerHTML='<div class="card"><h3>'+T('Media Library','মিডিয়া লাইব্রেরি')+'</h3>'
   +'<input type="file" accept="image/*" id="cmsMediaFile">'
   +'<p><small>'+T('Uploaded images are compressed and kept here; copy a URL to use it for an item/logo. Once the server is connected, images will go to the server media folder.','Upload করা ছবি compress হয়ে এখানে থাকে; URL copy করে item/logo-তে বসাতে পারবেন। Server connect হলে ছবি server-এর media folder-এ যাবে।')+'</small></p></div>'
   +'<div class="card">'+(photos.length?photos.map(function(p){
@@ -579,7 +702,7 @@ function renderCustomers(){
   by[key]=by[key]||{name:o.name||T('Customer','কাস্টমার'),phone:o.phone||o.sender_phone||'',count:0,last:o.time||''};
   by[key].count++;by[key].last=o.time||by[key].last;});
  var rows=Object.keys(by).map(function(k){return by[k]});
- v.innerHTML='<div class="card"><h3>👥 '+T('Customers','কাস্টমার')+' ('+rows.length+')</h3>'
+ v.innerHTML='<div class="card"><h3>'+T('Customers','কাস্টমার')+' ('+rows.length+')</h3>'
   +'<p><small>'+T('Customer list built from '+esc(CFG.orderLabel)+'. Membership/tiers will start after the server is connected.',esc(cmsLabel(CFG.orderLabel))+' থেকে তৈরি customer list। Membership/tiers server connect-এর পর চালু হবে।')+'</small></p>'
   +(rows.length?rows.map(function(c){
      return '<div class="item"><div><b>'+esc(c.name)+'</b><br><small>'+esc(c.phone)
@@ -611,93 +734,269 @@ var CMS_MODULE_DESC_BN={
  staff:'Role permission সহ owner/manager/staff login।',
  reports:'Sales/orders/leads সারসংক্ষেপ, top item, period মোট।',
  theme:'Brand রঙ, accent, logo — পুরো website-এ apply হয়।',
- seo:'প্রতি site-এর title, meta description, OG ছবি, schema।'};
+ seo:'প্রতি site-এর title, meta description, OG ছবি, schema।',
+ abandoned_carts:'অসম্পূর্ণ cart দেখুন, customer ফেরাতে reminder draft পাঠান।',
+ webhooks:'Order/lead-এর signed webhook আপনার অন্য tool-এ পাঠান।'};
+function cmsPluginRequestUrl(m){
+ var msg=T('Hello, I want to activate the paid plugin "'+m.label+'" (৳'+m.price
+   +'/month) on my website ('+(CFG.biz||CFG.slug)+', type: '+(CFG.type||MODE)
+   +'). Please tell me how to pay.',
+  'আসসালামু আলাইকুম, আমার website ('+(CFG.biz||CFG.slug)+', type: '+(CFG.type||MODE)
+   +')-এ paid plugin "'+(m.labelBn||m.label)+'" (৳'+m.price
+   +'/মাস) চালু করতে চাই। Payment কীভাবে করব জানাবেন।');
+ return 'https://wa.me/'+CMS_PROVIDER_WA+'?text='+encodeURIComponent(msg);
+}
 function renderFeatures(){
  var v=document.getElementById('view'),R=CoreCMSModules,feats=cmsFeatures();
- var h='<div class="card"><h3>🔌 '+T('Plugins — choose which systems are on','প্লাগইন — কোন system চালু থাকবে')+'</h3>'
-  +'<p><small>'+T('Every system is built in. <b>Activate</b> what you need, <b>Deactivate</b> what you do not. A deactivated module hides its menu and website section.','সব system build করা আছে, যেটা লাগবে <b>Activate</b>, যেটা লাগবে না <b>Deactivate</b>। Deactivate করা module-এর menu ও website section দেখাবে না।')+'</small></p>'
-  +'<label>'+T('Website type preset (plugin bundle)','Website type preset (plugin bundle)')+'</label><select id="cmsPreset">'
+ var tiers=feats.tiers||{};
+ var inc=R.MODULES.filter(function(m){return tiers[m.id]==='included'});
+ var unl=R.MODULES.filter(function(m){return tiers[m.id]==='paid_unlocked'});
+ var lck=R.MODULES.filter(function(m){return tiers[m.id]==='paid_locked'});
+ var monthly=unl.reduce(function(a,m){return a+(m.price||0)},0);
+ var h='<div class="card"><h3>'+T('Plugins — included & paid add-ons','প্লাগইন — included ও paid add-on')+'</h3>'
+  +'<p><small>'+T('Plugins marked <b>Included</b> come with your website ('+esc(feats.type)
+    +' bundle) at no extra cost — Activate/Deactivate them freely. '
+    +'Plugins marked <b>Paid add-on</b> are extra systems beyond your bundle: '
+    +'they need extra payment and are unlocked by your provider, so they cannot be switched on from here alone.',
+    '<b>Included</b> plugin গুলো আপনার website ('+esc(feats.type)
+    +' bundle)-এর সঙ্গে বাড়তি খরচ ছাড়াই আছে — ইচ্ছেমতো Activate/Deactivate করুন। '
+    +'<b>Paid add-on</b> plugin গুলো bundle-এর বাইরের বাড়তি system: '
+    +'এগুলোতে extra payment লাগে এবং provider unlock করে দেন, তাই এখান থেকে একা চালু করা যায় না।')+'</small></p>'
+  +'<div class="cmsTierSum"><span>'+T('Included','Included')+': '+inc.length+'</span>'
+  +'<span>'+T('Paid add-ons unlocked','Paid add-on unlocked')+': '+unl.length
+  +(monthly?' (৳'+monthly.toLocaleString()+'/'+T('month','মাস')+')':'')+'</span>'
+  +'<span>'+T('Paid add-ons available','Paid add-on পাওয়া যাবে')+': '+lck.length+'</span>'
+  +'<span>'+T('Active','চালু')+': '+feats.on.length+' / '+R.MODULES.length+'</span></div>'
+  +'<label>'+T('Your website bundle (plugin preset)','আপনার website bundle (plugin preset)')+'</label><select id="cmsPreset">'
   +Object.keys(R.PRESETS).map(function(t){
-    return '<option value="'+t+'"'+(feats.type===t?' selected':'')+'>'+t+' ('+R.PRESETS[t].length+' '+T('plugins','প্লাগইন')+')</option>'}).join('')
+    return '<option value="'+t+'"'+(feats.type===t?' selected':'')+'>'+t+' ('+R.PRESETS[t].length+' '+T('included plugins','included plugin')+')</option>'}).join('')
   +'</select><button class="btn2" onclick="cmsApplyPreset()" style="margin-left:8px">'+T('Apply preset','Preset apply করুন')+'</button>'
-  +'<p><small>'+T('Active','চালু')+': <b>'+feats.on.length+' / '+R.MODULES.length+'</b> · '+T('type','ধরন')+': '+esc(feats.type)+'</small></p></div>';
+  +'<p><small>'+T('Changing the bundle changes which plugins are included, so it is done by your provider (unlock code required).',
+    'Bundle বদলালে কোন plugin included হবে তা বদলে যায়, তাই এটি provider করেন (unlock code লাগবে)।')+'</small></p></div>';
  R.GROUPS.forEach(function(g){
   var mods=R.MODULES.filter(function(m){return m.group===g.id});
   h+='<div class="card"><h3>'+esc(T(g.label,g.labelBn))+(cmsLang()==='bn'?' · '+esc(g.label):'')+'</h3>'
    +mods.map(function(m){
-     var on=!!feats.state[m.id];
-     return '<div class="cmsPlugin '+(on?'active':'inactive')+'"><div>'
-      +'<b style="color:#4c1d95">'+esc(T(m.label,m.labelBn))+'</b>'+(cmsLang()==='bn'?' <small>'+esc(m.label)+'</small>':'')
-      +(on?' <span class="badge">'+T('Active','চালু')+'</span>':'')
-      +'<br><small>'+esc(T(m.desc,CMS_MODULE_DESC_BN[m.id]||m.desc))+(m.requires.length?' · '+T('Requires: ','লাগবে: ')+m.requires.join(', '):'')+'</small></div>'
-      +'<span class="acts">'+(on
+     var on=!!feats.state[m.id],tier=tiers[m.id]||'included',locked=tier==='paid_locked';
+     var tierBadge=tier==='included'
+       ?' <span class="badge included">'+T('Included','Included')+'</span>'
+       :tier==='paid_unlocked'
+       ?' <span class="badge unlocked">'+T('Paid add-on · Unlocked','Paid add-on · Unlocked')
+         +' · ৳'+m.price+'/'+T('month','মাস')+'</span>'
+       :' <span class="badge paid">🔒 '+T('Paid add-on','Paid add-on')
+         +' · ৳'+m.price+'/'+T('month','মাস')+'</span>';
+     var acts=locked
+       ?'<a class="wa" target="_blank" rel="noopener" href="'+cmsPluginRequestUrl(m)+'">'
+         +T('Request on WhatsApp','WhatsApp-এ অনুরোধ করুন')+'</a>'
+         +'<a class="unlock" onclick="cmsUnlockPlugin(\''+m.id+'\')">'
+         +T('Unlock code','Unlock code')+'</a>'
+       :(on
         ?'<a class="deact" onclick="cmsTogglePlugin(\''+m.id+'\',false)">'+T('Deactivate','বন্ধ করুন')+'</a>'
-        :'<a onclick="cmsTogglePlugin(\''+m.id+'\',true)">'+T('Activate','চালু করুন')+'</a>')+'</span></div>'}).join('')
+        :'<a onclick="cmsTogglePlugin(\''+m.id+'\',true)">'+T('Activate','চালু করুন')+'</a>');
+     return '<div class="cmsPlugin '+(on?'active':'inactive')+(locked?' locked':'')
+      +'" data-tier="'+tier+'"><div>'
+      +'<b style="color:#4c1d95">'+esc(T(m.label,m.labelBn))+'</b>'+(cmsLang()==='bn'?' <small>'+esc(m.label)+'</small>':'')
+      +tierBadge
+      +(on?' <span class="badge">'+T('Active','চালু')+'</span>':'')
+      +'<br><small>'+esc(T(m.desc,CMS_MODULE_DESC_BN[m.id]||m.desc))+(m.requires.length?' · '+T('Requires: ','লাগবে: ')+m.requires.join(', '):'')
+      +(locked?'<br>'+T('Extra payment required — message your provider on WhatsApp, pay, and the plugin will be unlocked for you.',
+        'Extra payment লাগবে — WhatsApp-এ provider-কে message করুন, payment করুন, plugin unlock করে দেওয়া হবে।'):'')
+      +'</small></div>'
+      +'<span class="acts">'+acts+'</span></div>'}).join('')
    +'</div>';
  });
  v.innerHTML=h;
 }
-window.cmsTogglePlugin=function(id,on){
- var over=load('features',{})||{};over[id]=on;
- var resolved=CoreCMSModules.resolveFeatures(CFG.type||MODE,over);
- save('features',resolved.state);
+window.cmsUnlockPlugin=function(id){
  var m=CoreCMSModules.BY_ID[id];
+ cmsAskUnlock(function(){
+  var ent=cmsEntitlements();
+  ent[id]={unlocked_at:new Date().toISOString(),source:'unlock_code'};
+  save('entitlements',ent);
+  var over=load('features',{})||{};over[id]=true;
+  var resolved=CoreCMSModules.resolveFeatures(CFG.type||MODE,over,ent);
+  save('features',resolved.state);
+  notice((m?T(m.label,m.labelBn):id)+T(' unlocked and activated ✓',' unlock হয়ে চালু হয়েছে ✓'));
+  renderTabs();render();
+ });
+};
+window.cmsTogglePlugin=function(id,on){
+ var m=CoreCMSModules.BY_ID[id];
+ if(on&&cmsTier(id)==='paid_locked'){
+  notice((m?T(m.label,m.labelBn):id)+' — '
+   +T('paid add-on (৳'+(m?m.price:0)+'/month). Extra payment and provider unlock are required; use Request on WhatsApp.',
+      'paid add-on (৳'+(m?m.price:0)+'/মাস)। Extra payment ও provider unlock লাগবে; WhatsApp-এ অনুরোধ করুন।'),'warn');
+  renderNotice();return;
+ }
+ var over=load('features',{})||{};over[id]=on;
+ var resolved=CoreCMSModules.resolveFeatures(CFG.type||MODE,over,cmsEntitlements());
+ save('features',resolved.state);
  notice((m?T(m.label,m.labelBn):id)+(resolved.state[id]?T(' activated ✓',' চালু হয়েছে ✓'):T(' deactivated',' বন্ধ হয়েছে')));
  renderTabs();render();
 };
 window.cmsApplyPreset=function(){
  var t=document.getElementById('cmsPreset').value;
- if(!confirm(T('Applying the '+t+' preset will Activate/Deactivate plugins to match it. Continue?',t+' preset apply করলে plugin Activate/Deactivate preset অনুযায়ী হয়ে যাবে। চলবে?')))return;
- var on=CoreCMSModules.PRESETS[t],over={};
- CoreCMSModules.MODULES.forEach(function(m){over[m.id]=on.indexOf(m.id)>=0});
- save('features',over);save('cms_type',t);CFG.type=t;
- notice(T('Preset applied: ','Preset apply হয়েছে: ')+t);renderTabs();render();
+ if(t===(CFG.type||MODE)){notice(T('This bundle is already applied.','এই bundle ইতিমধ্যে apply করা আছে।'));renderNotice();return}
+ cmsAskUnlock(function(){
+  if(!confirm(T('Applying the '+t+' preset will Activate/Deactivate plugins to match it. Continue?',t+' preset apply করলে plugin Activate/Deactivate preset অনুযায়ী হয়ে যাবে। চলবে?')))return;
+  var on=CoreCMSModules.PRESETS[t],over={};
+  CoreCMSModules.MODULES.forEach(function(m){over[m.id]=on.indexOf(m.id)>=0});
+  save('features',over);save('cms_type',t);CFG.type=t;
+  notice(T('Preset applied: ','Preset apply হয়েছে: ')+t);renderTabs();render();
+ });
 };
 
-/* ================= Settings grouped: General / Payment / Delivery / SEO ================= */
+/* ================= Settings: real tabs (General / Payment / Delivery / SEO / Security)
+   অমি (2026-12-30): the top buttons must open that section as a tab — only
+   that section visible, active tab highlighted — NOT scroll/hash to a card
+   further down one long page. Last tab is remembered per site; the tab bar
+   scrolls horizontally on mobile; full keyboard support (Tab + ←/→/Home/End,
+   roving tabindex, aria tab/tabpanel). Switching inside Settings toggles
+   panels in place (no re-render, no scroll jump, unsaved edits kept);
+   Payment lives in the checkout render, so crossing to/from it re-renders
+   while preserving scroll position + unsaved field values. */
+var CMS_SET_KEY=(typeof K!=='undefined'?K:'adm_'+CFG.slug+'_')+'cms_settings_tab';
+function cmsSettingsTabs(){return [
+ ['general','',T('General','সাধারণ')],
+ ['payment','',T('Payment','পেমেন্ট')],
+ ['delivery','',T('Delivery','ডেলিভারি')],
+ ['seo','','SEO'],
+ ['security','',T('Security & Backup','নিরাপত্তা ও ব্যাকআপ')]]}
+function cmsSettingsTab(){
+ try{var v=localStorage.getItem(CMS_SET_KEY);
+  if(cmsSettingsTabs().some(function(x){return x[0]===v}))return v;}catch(e){}
+ return 'general';}
+function cmsSettingsTitle(){
+ var hit=cmsSettingsTabs().filter(function(x){return x[0]===cmsSettingsTab()})[0];
+ return T('Settings','সেটিংস')+' — '+(hit?hit[2]:T('General','সাধারণ'));}
 function settingsSubnav(active){
- var items=[['set',T('General','সাধারণ')],['checkout',T('Payment','পেমেন্ট')],['delivery',T('Delivery','ডেলিভারি')],['seo','SEO']];
- return '<div class="cmsSubnav">'+items.map(function(x){
-  return '<button class="'+(active===x[0]?'on':'')+'" onclick="cmsSettingsGo(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
+ return '<div class="cmsSubnav" role="tablist" aria-label="'+esc(T('Settings sections','Settings section'))+'">'
+  +cmsSettingsTabs().map(function(x){
+   var on=active===x[0];
+   return '<button type="button" role="tab" id="cmsSetTab-'+x[0]+'" data-cms-set-tab="'+x[0]+'"'
+    +' aria-selected="'+(on?'true':'false')+'" aria-controls="cmsSetPanel-'+x[0]+'"'
+    +' tabindex="'+(on?'0':'-1')+'" class="'+(on?'on':'')+'"'
+    +' onclick="cmsSettingsGo(\''+x[0]+'\')" onkeydown="cmsSettingsKey(event,\''+x[0]+'\')">'
+    +'<span aria-hidden="true">'+x[1]+'</span>'+esc(x[2])+'</button>'}).join('')+'</div>';
 }
-window.cmsSettingsGo=function(where){
- if(where==='checkout'){tab='checkout';renderTabs();render();return}
- tab='set';renderTabs();render();
- var target=document.getElementById(where==='seo'?'cmsSeoCard':'cmsDeliveryCard');
- if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+function cmsApplySettingsTab(active){
+ [].slice.call(document.querySelectorAll('[data-cms-set-tab]')).forEach(function(b){
+  var on=b.getAttribute('data-cms-set-tab')===active;
+  b.classList.toggle('on',on);
+  b.setAttribute('aria-selected',on?'true':'false');
+  b.tabIndex=on?0:-1;});
+ [].slice.call(document.querySelectorAll('[data-cms-set-panel]')).forEach(function(pn){
+  pn.hidden=pn.getAttribute('data-cms-set-panel')!==active;});
+ var h=document.querySelector('#view .cmsTitle');
+ if(h)h.textContent=cmsSettingsTitle();
+}
+window.cmsSettingsKey=function(e,cur){
+ var ids=cmsSettingsTabs().map(function(x){return x[0]}),i=ids.indexOf(cur),next=null;
+ if(e.key==='ArrowRight')next=ids[(i+1)%ids.length];
+ else if(e.key==='ArrowLeft')next=ids[(i-1+ids.length)%ids.length];
+ else if(e.key==='Home')next=ids[0];
+ else if(e.key==='End')next=ids[ids.length-1];
+ else return;
+ e.preventDefault();cmsSettingsGo(next,{focus:true});
 };
+window.cmsSettingsGo=function(where,opts){
+ opts=opts||{};
+ if(where==='set')where='general';            /* legacy ids */
+ if(where==='checkout')where='payment';
+ if(!cmsSettingsTabs().some(function(x){return x[0]===where}))where='general';
+ try{localStorage.setItem(CMS_SET_KEY,where)}catch(e){}
+ /* in-place switch: already on the Settings page and target panel exists */
+ if(tab==='set'&&where!=='payment'&&document.querySelector('[data-cms-set-panel="'+where+'"]')){
+  cmsApplySettingsTab(where);
+  if(opts.focus){var b=document.getElementById('cmsSetTab-'+where);
+   if(b)b.focus({preventScroll:true});}
+  return;
+ }
+ /* crossing to/from Payment re-renders: keep scroll + unsaved values */
+ var keep={},sc=window.scrollY||0;
+ [].slice.call(document.querySelectorAll('#view input[id],#view select[id],#view textarea[id]'))
+  .forEach(function(el){keep[el.id]={v:el.value,c:el.checked}});
+ tab=(where==='payment')?'checkout':'set';
+ document.body.classList.remove('cmsMenuOpen');
+ renderTabs();render();
+ Object.keys(keep).forEach(function(id){if(id==='cmsLanguage')return;
+  var el=document.getElementById(id);if(!el||el.type==='file')return;
+  if(el.type==='checkbox'||el.type==='radio')el.checked=keep[id].c;
+  else el.value=keep[id].v;});
+ window.scrollTo(0,sc);                       /* no scroll jump */
+ var btn=document.getElementById('cmsSetTab-'+where);
+ if(btn)btn.focus({preventScroll:true});
+};
+function cmsSetPanel(el,id){
+ el.setAttribute('data-cms-set-panel',id);
+ el.setAttribute('role','tabpanel');
+ el.setAttribute('aria-labelledby','cmsSetTab-'+id);
+ if(!document.getElementById('cmsSetPanel-'+id))el.id='cmsSetPanel-'+id;
+ return el;
+}
 function renderSettingsExtra(){
  var v=document.getElementById('view'),s=payCfg(),seo=moduleSettings('seo');
- var sub=document.createElement('div');sub.innerHTML=settingsSubnav('set');
+ var active=cmsSettingsTab();if(active==='payment')active='general';
+ var sub=document.createElement('div');sub.innerHTML=settingsSubnav(active);
  v.insertBefore(sub,v.firstChild);
- var d=document.createElement('div');d.className='card';
- d.innerHTML='<h3>🏪 '+T('General — Logo / Address / Phone','সাধারণ — লোগো / ঠিকানা / ফোন')+'</h3>'
-  +'<label>'+T('Language','ভাষা')+'</label><select id="cmsLanguage" onchange="cmsSetLanguage(this.value)">'
+ /* --- General: language / identity / contact, grouped cleanly --- */
+ var d=document.createElement('div');d.className='card';cmsSetPanel(d,'general');
+ d.innerHTML='<h3>'+T('General — Logo / Address / Phone','সাধারণ — লোগো / ঠিকানা / ফোন')+'</h3>'
+  +'<p class="cmsSetGroup">'+T('Language','ভাষা')+'</p>'
+  +'<label>'+T('Admin language','অ্যাডমিনের ভাষা')+'</label><select id="cmsLanguage" onchange="cmsSetLanguage(this.value)">'
   +'<option value="en"'+(cmsLang()==='en'?' selected':'')+'>English</option>'
   +'<option value="bn"'+(cmsLang()==='bn'?' selected':'')+'>বাংলা</option></select>'
   +'<p><small>'+T('The CMS is in English by default. Choose বাংলা to switch the admin panel to Bangla — it applies instantly and stays saved on this device.','CMS by default English-এ থাকে। বাংলা বাছলে admin panel বাংলায় বদলে যাবে — সঙ্গে সঙ্গে apply হবে এবং এই device-এ save থাকবে।')+'</small></p>'
+  +'<p class="cmsSetGroup">'+T('Admin design theme','অ্যাডমিন ডিজাইন থিম')+'</p>'
+  +'<label>'+T('Design theme','ডিজাইন থিম')+'</label><select id="cmsTheme" onchange="cmsSetTheme(this.value)">'+cmsThemeOptions()+'</select>'
+  +'<p><small>'+T('Professional is the calm default. Nova is the futuristic gradient/glass look, WP Style is the classic familiar admin. Applies instantly, stays saved, all features stay the same.','Professional হলো শান্ত default। Nova futuristic gradient/glass look, WP Style classic পরিচিত admin। সঙ্গে সঙ্গে apply হবে, save থাকবে, সব feature একই থাকবে।')+'</small></p>'
+  +'<p class="cmsSetGroup">'+T('Business identity','ব্যবসার পরিচয়')+'</p>'
   +(s.logo?'<img src="'+esc(s.logo)+'" style="height:56px;border-radius:4px;background:#fff;border:1px solid #dcdcde;padding:4px;margin-bottom:8px">':'')
   +field('cmsLogo',T('Logo URL','লোগোর URL'),s.logo,'https://…/logo.png')
   +'<label>'+T('Or upload a logo','অথবা logo upload')+'</label><input type="file" accept="image/*" id="cmsLogoFile">'
+  +'<p class="cmsSetGroup">'+T('Contact','যোগাযোগ')+'</p>'
   +field('cmsAddress',T('Address','ঠিকানা'),s.address,T('Shop address, area, city','দোকানের ঠিকানা, এলাকা, শহর'))
   +field('cmsPhone',T('Phone (shown everywhere)','ফোন (সব জায়গায় দেখাবে)'),s.phone,'01XXXXXXXXX')
   +field('cmsEmail',T('Email','ইমেইল'),s.email,'shop@example.com')
   +'<button class="btn" onclick="cmsSaveSettings()">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>'
   +'<p><small>'+T('Logo, address and phone update everywhere on the website (header/footer/WhatsApp/call button) automatically. Change colours in Appearance &gt; Customize.','Logo, ঠিকানা আর phone website-এর সব জায়গায় (header/footer/WhatsApp/call button) নিজে নিজে বদলে যাবে। রঙ বদলাতে Appearance &gt; Customize।')+'</small></p>';
- v.insertBefore(d,sub.nextSibling); /* language + general first, visible at top */
- var del=document.createElement('div');del.className='card';del.id='cmsDeliveryCard';
- del.innerHTML='<h3>🚚 '+T('Delivery','ডেলিভারি')+'</h3>'
+ v.insertBefore(d,sub.nextSibling);
+ /* --- Delivery --- */
+ var del=document.createElement('div');del.className='card';cmsSetPanel(del,'delivery');
+ del.innerHTML='<h3>'+T('Delivery','ডেলিভারি')+'</h3>'
   +field('cmsDelivery',T('Delivery charge (৳)','ডেলিভারি চার্জ (৳)'),s.delivery,'60')
   +'<button class="btn" onclick="cmsSaveDelivery()">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>'
   +'<p><small>'+T('This charge is added at checkout. Area-wise zones come after the server is connected.','Checkout-এ এই charge যোগ হবে। Area-wise zone server connect-এর পর।')+'</small></p>';
  v.appendChild(del);
- var seoCard=document.createElement('div');seoCard.className='card';seoCard.id='cmsSeoCard';
- seoCard.innerHTML='<h3>🔎 SEO</h3>'
+ /* --- SEO --- */
+ var seoCard=document.createElement('div');seoCard.className='card';cmsSetPanel(seoCard,'seo');
+ seoCard.innerHTML='<h3>SEO</h3>'
   +field('cmsSeoTitle',T('Page title (shown on Google)','Page title (Google-এ দেখাবে)'),seo.title,'')
   +'<label>'+T('Meta description','Meta description')+'</label><textarea id="cmsSeoDesc" rows="2">'+esc(seo.meta_desc||'')+'</textarea>'
   +field('cmsSeoOg',T('OG image URL (Facebook share image)','OG image URL (Facebook share ছবি)'),seo.og_image,'https://…')
   +'<button class="btn" onclick="cmsSaveSeo()">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>';
  v.appendChild(seoCard);
+ /* --- native per-site cards, sorted into their tab ---
+    Business name/WhatsApp -> General (its duplicate delivery field is
+    dropped: Delivery tab owns the charge now; saveSettings guards sdel).
+    Change PIN + Backup -> Security & Backup. Unknown cards -> General. */
+ var native=[].slice.call(v.querySelectorAll(':scope > .card')).filter(function(c){
+  return !c.hasAttribute('data-cms-set-panel')});
+ var order={general:[],delivery:[del],seo:[seoCard],security:[]};
+ native.forEach(function(c){
+  if(c.querySelector('#newpin')||/exportJson/.test(c.innerHTML)){cmsSetPanel(c,'security');order.security.push(c);return}
+  if(c.querySelector('#sbiz')){
+   var sd=c.querySelector('#sdel');
+   if(sd){var lab=sd.previousElementSibling;
+    if(lab&&lab.tagName==='LABEL')lab.remove();sd.remove();}
+   var h3=c.querySelector('h3');
+   if(h3)h3.textContent=''+T('Business name & WhatsApp','ব্যবসার নাম ও WhatsApp');
+   cmsSetPanel(c,'general');order.general.push(c);return}
+  cmsSetPanel(c,'general');order.general.push(c);});
+ /* clean DOM order: tab bar, General, Delivery, SEO, Security */
+ [d].concat(order.general,order.delivery,order.seo,order.security)
+  .forEach(function(el){v.appendChild(el)});
+ cmsApplySettingsTab(active);
  var f=document.getElementById('cmsLogoFile');
  if(f)f.onchange=function(){var file=f.files[0];if(!file)return;
   if(file.size>400*1024){notice(T('Keep the logo under 400KB','Logo 400KB-এর মধ্যে রাখুন'),'err');renderNotice();return}
@@ -754,17 +1053,19 @@ function renderCheckout(){
   donation:T('NGO site — donation methods (bKash/Nagad) are primary.','NGO site — donation মাধ্যম (bKash/Nagad) প্রধান।'),
   inquiry:T('Inquiry-first site — checkout UI does not show on the website; methods stay ready in admin only.','Inquiry-first site — checkout UI website-এ দেখাবে না, মাধ্যম শুধু admin-এ ready থাকবে।')}[MODE]||'';
  var pending=(typeof orders!=='undefined'?orders:[]).filter(function(o){return o.payment_status==='payment_pending_verification'});
- var h=settingsSubnav('checkout')
-  +'<div class="card"><h3>💳 '+T('Payment Methods','পেমেন্ট মাধ্যম')+'</h3><p><small>'+note+T(' Enable/disable which methods are on from here.',' কোন মাধ্যম চালু থাকবে তা এখান থেকে enable/disable করুন।')+'</small></p></div>';
+ try{localStorage.setItem(CMS_SET_KEY,'payment')}catch(e){}
+ var h=settingsSubnav('payment')
+  +'<div data-cms-set-panel="payment" role="tabpanel" id="cmsSetPanel-payment" aria-labelledby="cmsSetTab-payment">'
+  +'<div class="card"><h3>'+T('Payment Methods','পেমেন্ট মাধ্যম')+'</h3><p><small>'+note+T(' Enable/disable which methods are on from here.',' কোন মাধ্যম চালু থাকবে তা এখান থেকে enable/disable করুন।')+'</small></p></div>';
  h+=CoreCMS.METHODS.map(function(m){return methodCard(m,s)}).join('');
  h+='<button class="btn" onclick="cmsSaveCheckout()" style="margin:0 0 16px">'+T('Save Changes','পরিবর্তন সেভ করুন')+'</button>';
- h+='<div class="card"><h3>🔎 '+T('Manual payment verification','Manual payment যাচাই')+' ('+pending.length+')</h3>'
+ h+='<div class="card"><h3>'+T('Manual payment verification','Manual payment যাচাই')+' ('+pending.length+')</h3>'
   +(pending.length?pending.map(function(o){var i=orders.indexOf(o);
     return '<div class="item"><div><b>'+esc(o.payment_method||'')+'</b> · '+CoreCMS.money(o.amount||0)
      +'<br><small>'+T('Sender: ','প্রেরক: ')+esc(o.sender_phone||'')+' · TrxID: <b>'+esc(o.txn_id||'')+'</b> · '+esc(o.time||'')+'</small></div>'
-     +'<span class="row"><button class="btn2" onclick="cmsVerify('+i+',true)">✅ '+T('Verified','যাচাই হয়েছে')+'</button>'
+     +'<span class="row"><button class="btn2" onclick="cmsVerify('+i+',true)">✓ '+T('Verified','যাচাই হয়েছে')+'</button>'
      +'<button class="btn2 danger" onclick="cmsVerify('+i+',false)">'+T('Reject','বাতিল করুন')+'</button></span></div>'}).join('')
-   :'<p><small>'+T('No manual payments waiting for verification.','যাচাই বাকি কোনো manual payment নেই।')+'</small></p>')+'</div>';
+   :'<p><small>'+T('No manual payments waiting for verification.','যাচাই বাকি কোনো manual payment নেই।')+'</small></p>')+'</div></div>';
  v.innerHTML=h;
 }
 window.cmsSaveCheckout=function(){
@@ -899,6 +1200,339 @@ var polishCSS=[
 'body.cms-scheme-dark .cmsToggle[data-kind=publish]:has(input:checked){background:linear-gradient(125deg,rgba(124,58,237,.4),rgba(6,182,212,.28))}',
 'body.cms-scheme-dark .cmsToggleNote{background:rgba(124,58,237,.18);color:#ddd6fe}',
 '@media(max-width:640px){.cmsToggleGrid{grid-template-columns:1fr}.cmsToggle{min-height:72px;padding:13px 14px}.cmsToggleIcon{width:40px;height:40px;font-size:19px}}'
+,
+/* ===== Admin design themes (অমি 2026-12-30): THREE selectable ===== */
+/* 1) Professional (DEFAULT): calm serious middle ground — flat slate/white,
+      one restrained violet accent, subtle shadow, 10-12px radius, 150ms. */
+'body.cms-theme-professional{--cms-ink:#1e293b;--cms-muted:#64748b;--cms-violet:#6d28d9;--cms-cyan:#64748b;--cms-lime:#64748b;--cms-grad:#6d28d9;--cms-grad2:#475569;--cms-card:#ffffff;--cms-line:#e2e8f0;--cms-shadow:0 1px 2px rgba(15,23,42,.05)}',
+'body.cms-theme-professional{background:#f1f5f9!important;background-attachment:scroll!important;font-size:14px}',
+'body.cms-theme-professional::selection{background:rgba(109,40,217,.18)}',
+'body.cms-theme-professional #login{animation:cmsFade .15s ease both}',
+'body.cms-theme-professional #login .card{background:#fff!important;backdrop-filter:none;border:1px solid #e2e8f0!important;border-radius:12px!important;box-shadow:0 4px 16px rgba(15,23,42,.08)!important}',
+'body.cms-theme-professional #login h2{font-weight:700}',
+'body.cms-theme-professional .cms-brand .mark,body.cms-theme-professional #cmsSidebar .brand .mark{width:34px;height:34px;border-radius:8px;background:#6d28d9;font-weight:700;font-size:16px;box-shadow:none}',
+'body.cms-theme-professional .cms-brand b{font-size:16px}',
+'body.cms-theme-professional #cmsTopbar{background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #e2e8f0;box-shadow:none}',
+'body.cms-theme-professional #cmsTopbar a{font-weight:550;padding:6px 10px;border-radius:6px;transition:background .15s,color .15s}',
+'body.cms-theme-professional #cmsTopbar a:hover{background:#f1f5f9;color:#6d28d9;transform:none}',
+'body.cms-theme-professional #cmsTopbar .site{font-weight:650}',
+'body.cms-theme-professional #cmsTopbar .ava{width:30px;height:30px;border-radius:50%;background:#334155;color:#fff;font-weight:650;font-size:13px;box-shadow:none}',
+'body.cms-theme-professional #cmsBurger{background:#f1f5f9;border-radius:6px}',
+'body.cms-theme-professional #cmsSidebar{background:#1e293b;box-shadow:none;padding:16px 10px 30px;transition:transform .2s ease;scrollbar-color:rgba(148,163,184,.5) transparent}',
+'body.cms-theme-professional #cmsSidebar::-webkit-scrollbar-thumb{background:rgba(148,163,184,.45)}',
+'body.cms-theme-professional #cmsSidebar .brand{font-weight:650;padding:2px 8px 16px}',
+'body.cms-theme-professional #cmsSidebar .brand small{color:#94a3b8}',
+'body.cms-theme-professional #tabs button{gap:10px;border-radius:8px!important;color:#cbd5e1!important;padding:9px 11px!important;margin:1px 0;font-size:14px;font-weight:500;transition:background .15s,color .15s}',
+'body.cms-theme-professional #tabs button:hover{background:rgba(255,255,255,.07)!important;color:#fff!important;transform:none}',
+'body.cms-theme-professional #tabs button:hover .ic,body.cms-theme-professional #tabs button.on .ic{transform:none}',
+'body.cms-theme-professional #tabs button.on{background:#6d28d9!important;color:#fff!important;font-weight:650;box-shadow:none}',
+'body.cms-theme-professional #tabs button .ic{width:20px;height:20px;border-radius:0;background:transparent;font-size:13px;color:#94a3b8;transition:none}',
+'body.cms-theme-professional #tabs button.on .ic{background:transparent;color:#fff}',
+'body.cms-theme-professional #tabs button.sub{color:#94a3b8!important;padding:8px 11px!important}',
+'body.cms-theme-professional #tabs button.sub.on{color:#fff!important}',
+'body.cms-theme-professional #tabs .sep{background:rgba(148,163,184,.22);margin:9px 8px}',
+'body.cms-theme-professional #cmsOverlay{background:rgba(15,23,42,.45);backdrop-filter:none}',
+'body.cms-theme-professional #cmsContent h1.cmsTitle{font-size:24px;font-weight:700;letter-spacing:-.01em;margin-bottom:16px;background:none;-webkit-text-fill-color:#1e293b;color:#1e293b;animation:cmsFade .15s ease both}',
+'body.cms-theme-professional #view>.card,body.cms-theme-professional #view>.cmsWelcome,body.cms-theme-professional #view>.stats,body.cms-theme-professional #view>.cmsPolishDash,body.cms-theme-professional #view>.cmsGrid{animation:cmsFade .15s ease both}',
+'body.cms-theme-professional #view>*:nth-child(2),body.cms-theme-professional #view>*:nth-child(3),body.cms-theme-professional #view>*:nth-child(4),body.cms-theme-professional #view>*:nth-child(5),body.cms-theme-professional #view>*:nth-child(6){animation-delay:0s}',
+'body.cms-theme-professional .card{background:#ffffff!important;backdrop-filter:none;border:1px solid #e2e8f0!important;border-radius:12px!important;box-shadow:var(--cms-shadow);padding:18px 20px!important;transition:none}',
+'body.cms-theme-professional .card:hover{transform:none;box-shadow:var(--cms-shadow)}',
+'body.cms-theme-professional .card h3{font-size:15.5px;font-weight:650;letter-spacing:0}',
+'body.cms-theme-professional label{color:#334155!important;font-weight:600}',
+'body.cms-theme-professional input,body.cms-theme-professional select,body.cms-theme-professional textarea{background:#ffffff!important;border:1px solid #cbd5e1!important;border-radius:8px!important;padding:9px 12px!important;font-size:14px;transition:border-color .15s,box-shadow .15s}',
+'body.cms-theme-professional input:hover,body.cms-theme-professional select:hover,body.cms-theme-professional textarea:hover{border-color:#94a3b8!important}',
+'body.cms-theme-professional input:focus,body.cms-theme-professional select:focus,body.cms-theme-professional textarea:focus{border-color:#6d28d9!important;box-shadow:0 0 0 3px rgba(109,40,217,.15)}',
+'body.cms-theme-professional input[type=checkbox],body.cms-theme-professional input[type=radio]{transform:none}',
+'body.cms-theme-professional .btn{background:#6d28d9!important;border-radius:8px!important;padding:10px 18px!important;font-weight:600!important;box-shadow:none;transition:background .15s}',
+'body.cms-theme-professional .btn:hover{transform:none;filter:none;background:#5b21b6!important;box-shadow:none}',
+'body.cms-theme-professional .btn:active{transform:none}',
+'body.cms-theme-professional .btn2{background:#ffffff!important;color:#334155!important;border:1px solid #cbd5e1!important;border-radius:8px!important;padding:8px 15px!important;font-weight:600;transition:background .15s,border-color .15s}',
+'body.cms-theme-professional .btn2:hover{background:#f8fafc!important;border-color:#94a3b8!important;transform:none;box-shadow:none}',
+'body.cms-theme-professional .danger{background:#ffffff!important;color:#b91c1c!important;border-color:#fca5a5!important}',
+'body.cms-theme-professional .danger:hover{background:#fef2f2!important}',
+'body.cms-theme-professional .stats{gap:12px}',
+'body.cms-theme-professional .stat{background:#ffffff!important;border:1px solid #e2e8f0!important;border-radius:12px!important;padding:16px!important;box-shadow:var(--cms-shadow);transition:none}',
+'body.cms-theme-professional .stat::before{height:3px;background:#cbd5e1}',
+'body.cms-theme-professional .stat:hover{transform:none;box-shadow:var(--cms-shadow)}',
+'body.cms-theme-professional .stat b{font-size:26px;font-weight:700;letter-spacing:-.01em}.stat span{font-weight:550}',
+'body.cms-theme-professional .item{padding:11px 10px!important;border-bottom:1px solid #eef2f7!important;border-radius:8px;transition:background .15s}',
+'body.cms-theme-professional .item:hover{background:#f8fafc;transform:none;border-color:transparent}',
+'body.cms-theme-professional .item b{color:#1e293b}',
+'body.cms-theme-professional .badge{background:#ecfdf5!important;color:#047857!important;padding:2px 9px!important;font-weight:650}',
+'body.cms-theme-professional .badge.off{background:#fef2f2!important;color:#b91c1c!important}',
+'body.cms-theme-professional .cmsNotice{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;box-shadow:none;padding:12px 15px;color:#166534;animation:cmsFade .15s ease both}',
+'body.cms-theme-professional .cmsNotice.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}',
+'body.cms-theme-professional .cmsNotice.err{background:#fef2f2;border-color:#fecaca;color:#991b1b}',
+'body.cms-theme-professional .cmsPlugin{padding:14px;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;transition:border-color .15s}',
+'body.cms-theme-professional .cmsPlugin:hover{transform:none;box-shadow:none;border-color:#cbd5e1}',
+'body.cms-theme-professional .cmsPlugin.active{background:#f5f3ff;border-color:#ddd6fe}',
+'body.cms-theme-professional .cmsPlugin.inactive{opacity:.75}',
+'body.cms-theme-professional .cmsPlugin .acts a{background:#6d28d9;padding:7px 14px;border-radius:8px;font-weight:600;box-shadow:none;transition:background .15s}',
+'body.cms-theme-professional .cmsPlugin .acts a:hover{transform:none;filter:none;background:#5b21b6}',
+'body.cms-theme-professional .cmsPlugin .acts a.deact{background:#fff;color:#b91c1c;border:1px solid #fca5a5}',
+'body.cms-theme-professional .cmsPlugin.locked{background:#fffbeb;border-color:#fcd34d}',
+'body.cms-theme-professional .cmsPlugin .acts a.wa{background:#15803d;box-shadow:none}',
+'body.cms-theme-professional .cmsPlugin .acts a.wa:hover{background:#166534}',
+'body.cms-theme-professional .cmsPlugin .acts a.unlock{background:#fff;color:#92400e;border:1px solid #fcd34d}',
+'body.cms-theme-professional .badge.paid{background:#fef3c7!important;color:#92400e!important}',
+'body.cms-theme-professional .badge.included{background:#e0e7ff!important;color:#3730a3!important}',
+'body.cms-theme-professional .badge.unlocked{background:#dcfce7!important;color:#166534!important}',
+'body.cms-theme-professional .cmsTierSum span{padding:5px 11px;font-weight:650;background:#f1f5f9;color:#334155}',
+'body.cms-theme-professional .cmsSubnav{gap:2px;margin-bottom:16px;padding:4px;background:#ffffff;backdrop-filter:none;border:1px solid #e2e8f0;border-radius:10px;box-shadow:none}',
+'body.cms-theme-professional .cmsSubnav::-webkit-scrollbar-thumb{background:#cbd5e1}',
+'body.cms-theme-professional .cmsSubnav button{min-height:40px;border-radius:7px;padding:8px 15px;font-weight:600;color:#475569;transition:background .15s,color .15s}',
+'body.cms-theme-professional .cmsSubnav button:hover{background:#f1f5f9;transform:none}',
+'body.cms-theme-professional .cmsSubnav button:focus-visible{outline:2px solid rgba(109,40,217,.5)}',
+'body.cms-theme-professional .cmsSubnav button.on{background:#6d28d9;color:#fff;box-shadow:none}',
+'body.cms-theme-professional [data-cms-set-panel]{animation:cmsFade .15s ease both}',
+'body.cms-theme-professional .cmsSetGroup{border-top:1px solid #e2e8f0;font-weight:700;color:#475569}',
+'body.cms-theme-professional .cmsWelcome{background:#1e293b;border-radius:12px;padding:22px;color:#e2e8f0;box-shadow:none}',
+'body.cms-theme-professional .cmsWelcome h2{color:#fff;font-weight:700;letter-spacing:-.01em;font-size:21px}',
+'body.cms-theme-professional .cmsWelcome small{color:#94a3b8!important}',
+'body.cms-theme-professional .cmsWelcome .btn2{background:transparent!important;color:#e2e8f0!important;border-color:#475569!important}',
+'body.cms-theme-professional .cmsWelcome .btn2:hover{background:rgba(255,255,255,.08)!important}',
+'body.cms-theme-professional #cmsSearch{background:#ffffff!important;border:1px solid #cbd5e1!important;border-radius:8px!important;padding:8px 12px!important;transition:border-color .15s,box-shadow .15s}',
+'body.cms-theme-professional #cmsSearch:focus{width:185px;box-shadow:0 0 0 3px rgba(109,40,217,.15)}',
+'body.cms-theme-professional #cmsSearch::placeholder{color:#94a3b8}',
+'body.cms-theme-professional #cmsScheme{background:#ffffff!important;border:1px solid #cbd5e1!important;border-radius:8px!important;font-weight:600}',
+'body.cms-theme-professional .cmsToast{background:#1e293b;border:1px solid #334155;padding:13px 17px;border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.25);font-weight:600;animation:cmsFade .15s ease both}',
+'body.cms-theme-professional .cmsProgress{height:8px;background:#e2e8f0}',
+'body.cms-theme-professional .cmsProgress i{background:#6d28d9;background-size:auto;transition:width .3s ease;animation:none}',
+'body.cms-theme-professional .cmsCheck{border-bottom:1px solid #eef2f7;transition:background .15s}',
+'body.cms-theme-professional .cmsCheck:hover{background:#f8fafc}',
+'body.cms-theme-professional .cmsCheck .done{color:#047857}.cmsCheck .todo{color:#b45309}',
+'body.cms-theme-professional .cmsCheck a{color:#6d28d9;font-weight:650;transition:none}',
+'body.cms-theme-professional .cmsCheck a:hover{transform:none}',
+'body.cms-theme-professional .pill{padding:2px 10px;font-weight:650}',
+'body.cms-theme-professional .pill.new{background:#fef3c7;color:#92400e}.pill.confirmed{background:#ede9fe;color:#5b21b6}',
+'body.cms-theme-professional .pill.delivered{background:#dcfce7;color:#166534}.pill.cancelled{background:#fee2e2;color:#991b1b}',
+'body.cms-theme-professional .pill.pending{background:#fde68a;color:#92400e}',
+'body.cms-theme-professional .cmsEmpty .big{font-size:26px;color:#94a3b8;animation:none}',
+'body.cms-theme-professional .cmsPreview{border:1px solid #e2e8f0;border-radius:12px;box-shadow:none;transition:none}',
+'body.cms-theme-professional .cmsPreview:hover{transform:none}',
+'body.cms-theme-professional .cmsPreviewBtn{border-radius:8px;transition:background .15s}',
+'body.cms-theme-professional .cmsFilterBtns button.on{background:#6d28d9!important}',
+'body.cms-theme-professional .cmsBar i{max-width:46px;border-radius:4px 4px 0 0;background:#6d28d9;box-shadow:none;animation:none;transition:none}',
+'body.cms-theme-professional .cmsBar:hover i{filter:none;transform:none}',
+'body.cms-theme-professional .cmsBar:nth-child(2) i{background:#64748b;animation-delay:0s}',
+'body.cms-theme-professional .cmsBar:nth-child(3) i{background:#94a3b8;animation-delay:0s}',
+'body.cms-theme-professional .cmsBar:nth-child(4) i{background:#b45309;animation-delay:0s}',
+'body.cms-theme-professional .cmsBar span{font-weight:600}',
+'body.cms-theme-professional.cms-scheme-light{background:#f8fafc!important}',
+'body.cms-theme-professional.cms-scheme-light #cmsSidebar{background:#ffffff;border-right:1px solid #e2e8f0;box-shadow:none}',
+'body.cms-theme-professional.cms-scheme-light #tabs button{color:#334155!important}',
+'body.cms-theme-professional.cms-scheme-light #tabs button:hover{background:#f1f5f9!important;color:#1e293b!important}',
+'body.cms-theme-professional.cms-scheme-light #tabs button.on{background:#6d28d9!important;color:#fff!important}',
+'body.cms-theme-professional.cms-scheme-light #tabs button .ic{background:transparent;color:#94a3b8}',
+'body.cms-theme-professional.cms-scheme-light #tabs button.on .ic{color:#fff}',
+'body.cms-theme-professional.cms-scheme-light #cmsSidebar .brand{color:#1e293b}',
+'body.cms-theme-professional.cms-scheme-blue #cmsSidebar{background:#1e3a5f}',
+'body.cms-theme-professional.cms-scheme-dark{background:#0f172a!important}',
+'body.cms-theme-professional.cms-scheme-dark #cmsSidebar{background:#111827}',
+'body.cms-theme-professional.cms-scheme-dark #cmsTopbar{background:#1e293b;color:#e2e8f0;border-bottom-color:#334155}',
+'body.cms-theme-professional.cms-scheme-dark #cmsTopbar a{color:#e2e8f0}',
+'body.cms-theme-professional.cms-scheme-dark #cmsSearch,body.cms-theme-professional.cms-scheme-dark #cmsScheme{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}',
+'body.cms-theme-professional.cms-scheme-dark #cmsContent{color:#e2e8f0}',
+'body.cms-theme-professional.cms-scheme-dark .card,body.cms-theme-professional.cms-scheme-dark .stat{background:#1e293b!important;color:#e2e8f0!important;border-color:#334155!important}',
+'body.cms-theme-professional.cms-scheme-dark .card h3,body.cms-theme-professional.cms-scheme-dark .stat b{color:#f1f5f9}',
+'body.cms-theme-professional.cms-scheme-dark #cmsContent h1.cmsTitle{color:#f1f5f9;-webkit-text-fill-color:#f1f5f9}',
+'body.cms-theme-professional.cms-scheme-dark label{color:#e2e8f0!important}body.cms-scheme-dark small{color:#94a3b8!important}',
+'body.cms-theme-professional.cms-scheme-dark input,body.cms-theme-professional.cms-scheme-dark select,body.cms-theme-professional.cms-scheme-dark textarea{background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}',
+'body.cms-theme-professional.cms-scheme-dark .item{border-bottom-color:#334155!important}body.cms-scheme-dark .item:hover{background:rgba(255,255,255,.04)}body.cms-scheme-dark .item b{color:#f1f5f9}',
+'body.cms-theme-professional.cms-scheme-dark .cmsPlugin{background:#1e293b;border-color:#334155}',
+'body.cms-theme-professional.cms-scheme-dark .cmsPlugin.active{background:#2e1065;border-color:#4c1d95}',
+'body.cms-theme-professional.cms-scheme-dark .cmsPlugin.locked{background:#451a03;border-color:#92400e}',
+'body.cms-theme-professional.cms-scheme-dark .cmsSubnav{background:#1e293b;border-color:#334155}',
+'body.cms-theme-professional.cms-scheme-dark .cmsSubnav button{color:#cbd5e1}',
+'body.cms-theme-professional.cms-scheme-dark .cmsSubnav button:hover{background:rgba(255,255,255,.07)}',
+'body.cms-theme-professional.cms-scheme-dark .cmsSubnav button.on{background:#6d28d9;color:#fff}',
+'body.cms-theme-professional .cmsUp{border:1.5px dashed #cbd5e1;border-radius:10px;background:#f8fafc;transition:border-color .15s,background .15s}',
+'body.cms-theme-professional .cmsUp.drag{border-color:#6d28d9;background:#f5f3ff}',
+'body.cms-theme-professional .cmsUp img{border-radius:8px;border:1px solid #e2e8f0}',
+'body.cms-theme-professional.cms-scheme-dark .cmsUp{background:rgba(255,255,255,.04);border-color:#475569}',
+'body.cms-theme-professional .cmsToggle{min-height:72px;border:1.5px solid #e2e8f0;border-radius:12px;background:#ffffff;transition:border-color .15s,background .15s}',
+'body.cms-theme-professional .cmsToggle:hover{border-color:#cbd5e1;transform:none;box-shadow:none}',
+'body.cms-theme-professional .cmsToggle:active{transform:none}',
+'body.cms-theme-professional .cmsToggle:has(input:focus-visible){outline:2px solid rgba(109,40,217,.5)}',
+'body.cms-theme-professional .cmsToggleIcon{width:38px;height:38px;border-radius:8px;font-size:16px;background:#f1f5f9;color:#64748b;filter:none;opacity:1;transition:background .15s,color .15s}',
+'body.cms-theme-professional .cmsToggleText b{font-size:15px;font-weight:650}',
+'body.cms-theme-professional .cmsToggleState{font-weight:700;background:#f1f5f9;color:#64748b;transition:background .15s,color .15s}',
+'body.cms-theme-professional .cmsSwitch{width:46px;height:26px;background:#cbd5e1;box-shadow:none;transition:background .15s}',
+'body.cms-theme-professional .cmsSwitch i{width:20px;height:20px;box-shadow:0 1px 3px rgba(15,23,42,.25);transition:transform .15s ease}',
+'body.cms-theme-professional .cmsToggle:has(input:checked){border-color:#86efac;background:#f0fdf4;box-shadow:none}',
+'body.cms-theme-professional .cmsToggle:has(input:checked) .cmsToggleIcon{background:#dcfce7;color:#047857;transform:none}',
+'body.cms-theme-professional .cmsToggle:has(input:checked) .cmsToggleState{background:#15803d}',
+'body.cms-theme-professional .cmsToggle:has(input:checked) .cmsSwitch{background:#15803d}',
+'body.cms-theme-professional .cmsToggle:has(input:checked) .cmsSwitch i{transform:translateX(20px)}',
+'body.cms-theme-professional .cmsToggle[data-kind=publish]:has(input:checked){border-color:#c4b5fd;background:#f5f3ff;box-shadow:none}',
+'body.cms-theme-professional .cmsToggle[data-kind=publish]:has(input:checked) .cmsToggleIcon{background:#ede9fe;color:#6d28d9}',
+'body.cms-theme-professional .cmsToggle[data-kind=publish]:has(input:checked) .cmsToggleState{background:#6d28d9}',
+'body.cms-theme-professional .cmsToggle[data-kind=publish]:has(input:checked) .cmsSwitch{background:#6d28d9}',
+'body.cms-theme-professional .cmsToggleNote{border-radius:10px;font-weight:550;background:#f5f3ff;border:1px solid #ddd6fe;color:#4c1d95;transition:none}',
+'body.cms-theme-professional .cmsToggleNote.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}',
+'body.cms-theme-professional .cmsToggleNote.off{background:#f8fafc;border-color:#e2e8f0;color:#475569}',
+'body.cms-theme-professional .cmsCheckToggle{border:1.5px solid #e2e8f0;border-radius:12px;background:#ffffff;transition:border-color .15s,background .15s}',
+'body.cms-theme-professional .cmsCheckToggle:hover{border-color:#cbd5e1}.cmsCheckToggle:active{transform:none}',
+'body.cms-theme-professional .cmsCheckToggle:has(input:focus-visible){outline:2px solid rgba(109,40,217,.5)}',
+'body.cms-theme-professional .cmsCheckToggle:has(input:checked){border-color:#86efac;background:#f0fdf4}',
+'body.cms-theme-professional .cmsCheckToggle:has(input:checked) .cmsSwitch{background:#15803d}',
+'body.cms-theme-professional .cmsCheckToggle:has(input:checked) .cmsSwitch i{transform:translateX(20px)}',
+'body.cms-theme-professional.cms-scheme-dark .cmsToggle,body.cms-theme-professional.cms-scheme-dark .cmsCheckToggle{background:#1e293b;border-color:#334155}',
+'body.cms-theme-professional.cms-scheme-dark .cmsToggleText b{color:#f1f5f9}',
+'body.cms-theme-professional.cms-scheme-dark .cmsToggle:has(input:checked){background:#052e16}',
+'body.cms-theme-professional.cms-scheme-dark .cmsToggle[data-kind=publish]:has(input:checked){background:#2e1065}',
+'body.cms-theme-professional.cms-scheme-dark .cmsToggleNote{background:#2e1065;border-color:#4c1d95;color:#ddd6fe}',
+'@media(max-width:900px){body.cms-theme-professional #cmsSidebar{box-shadow:8px 0 24px rgba(15,23,42,.3)}body.cms-theme-professional .cmsSubnav{border-radius:10px}}',
+'@media(max-width:640px){body.cms-theme-professional .cmsToggle{min-height:68px}body.cms-theme-professional .cmsToggleIcon{width:36px;height:36px;font-size:15px}}',
+/* 2) Nova / Futuristic: the original skin above (gradient sidebar, glass,
+      animated cards) — no override layer, it IS the base design. */
+/* 3) WP Style: familiar classic admin — dark grey menu, blue accent,
+      light grey background, boxy white panels, left-border notices. */
+'body.cms-theme-wp{--cms-ink:#1d2327;--cms-muted:#646970;--cms-violet:#2271b1;--cms-cyan:#2271b1;--cms-lime:#2271b1;--cms-grad:#2271b1;--cms-grad2:#50575e;--cms-card:#ffffff;--cms-line:#c3c4c7;--cms-shadow:none}',
+'body.cms-theme-wp{background:#f0f0f1!important;background-attachment:scroll!important;font-size:13.5px;line-height:1.5}',
+'body.cms-theme-wp::selection{background:#cfe8f5}',
+'body.cms-theme-wp #login{animation:none}',
+'body.cms-theme-wp #login .card{background:#ffffff!important;backdrop-filter:none;border:1px solid #c3c4c7!important;border-radius:4px!important;box-shadow:0 1px 3px rgba(0,0,0,.08)!important;padding:26px 24px!important}',
+'body.cms-theme-wp #login h2{font-weight:600;font-size:20px}',
+'body.cms-theme-wp .cms-brand .mark,body.cms-theme-wp #cmsSidebar .brand .mark{width:32px;height:32px;border-radius:4px;background:#2271b1;font-weight:700;font-size:15px;box-shadow:none}',
+'body.cms-theme-wp .cms-brand b{font-size:15px}',
+'body.cms-theme-wp #cmsTopbar{background:#1d2327;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;color:#c3c4c7;box-shadow:none;height:46px}',
+'body.cms-theme-wp #cmsTopbar a{color:#c3c4c7;font-weight:500;padding:5px 9px;border-radius:3px;transition:color .15s,background .15s}',
+'body.cms-theme-wp #cmsTopbar a:hover{background:transparent;color:#72aee6;transform:none}',
+'body.cms-theme-wp #cmsTopbar .site{font-weight:600;color:#f0f0f1}',
+'body.cms-theme-wp #cmsTopbar .ava{width:28px;height:28px;border-radius:50%;background:#50575e;color:#fff;font-weight:600;font-size:12px;box-shadow:none}',
+'body.cms-theme-wp #cmsBurger{background:transparent;color:#c3c4c7;border-radius:3px}',
+'body.cms-theme-wp #cmsSidebar{background:#1d2327;box-shadow:none;padding:12px 0 30px;transition:transform .2s ease;scrollbar-color:rgba(195,196,199,.4) transparent}',
+'body.cms-theme-wp #cmsSidebar::-webkit-scrollbar-thumb{background:rgba(195,196,199,.4)}',
+'body.cms-theme-wp #cmsSidebar .brand{font-weight:600;padding:2px 14px 14px}',
+'body.cms-theme-wp #cmsSidebar .brand small{color:#a7aaad}',
+'body.cms-theme-wp #tabs button{gap:9px;border-radius:0!important;color:#c3c4c7!important;padding:8px 14px!important;margin:0;font-size:13.5px;font-weight:500;transition:background .15s,color .15s}',
+'body.cms-theme-wp #tabs button:hover{background:#2c3338!important;color:#72aee6!important;transform:none}',
+'body.cms-theme-wp #tabs button:hover .ic,body.cms-theme-wp #tabs button.on .ic{transform:none}',
+'body.cms-theme-wp #tabs button.on{background:#2271b1!important;color:#fff!important;font-weight:600;box-shadow:none}',
+'body.cms-theme-wp #tabs button .ic{width:19px;height:19px;border-radius:0;background:transparent;font-size:12.5px;color:#a7aaad;transition:none}',
+'body.cms-theme-wp #tabs button.on .ic{background:transparent;color:#fff}',
+'body.cms-theme-wp #tabs button.sub{margin-left:0;width:100%;color:#a7aaad!important;padding:7px 14px 7px 34px!important;font-size:13px}',
+'body.cms-theme-wp #tabs button.sub.on{color:#fff!important}',
+'body.cms-theme-wp #tabs .sep{background:rgba(195,196,199,.18);margin:8px 14px}',
+'body.cms-theme-wp #cmsOverlay{background:rgba(29,35,39,.5);backdrop-filter:none}',
+'body.cms-theme-wp #cmsContent{margin-top:46px}',
+'body.cms-theme-wp #cmsContent h1.cmsTitle{font-size:23px;font-weight:400;letter-spacing:0;margin-bottom:14px;background:none;-webkit-text-fill-color:#1d2327;color:#1d2327;animation:none}',
+'body.cms-theme-wp #view>.card,body.cms-theme-wp #view>.cmsWelcome,body.cms-theme-wp #view>.stats,body.cms-theme-wp #view>.cmsPolishDash,body.cms-theme-wp #view>.cmsGrid{animation:none}',
+'body.cms-theme-wp .card{background:#ffffff!important;backdrop-filter:none;border:1px solid #c3c4c7!important;border-radius:4px!important;box-shadow:0 1px 1px rgba(0,0,0,.04);padding:16px 18px!important;transition:none}',
+'body.cms-theme-wp .card:hover{transform:none;box-shadow:0 1px 1px rgba(0,0,0,.04)}',
+'body.cms-theme-wp .card h3{font-size:15px;font-weight:600;letter-spacing:0}',
+'body.cms-theme-wp label{color:#1d2327!important;font-weight:600;font-size:13px}',
+'body.cms-theme-wp input,body.cms-theme-wp select,body.cms-theme-wp textarea{background:#ffffff!important;border:1px solid #8c8f94!important;border-radius:4px!important;padding:7px 10px!important;font-size:13.5px;transition:border-color .15s,box-shadow .15s}',
+'body.cms-theme-wp input:hover,body.cms-theme-wp select:hover,body.cms-theme-wp textarea:hover{border-color:#646970!important}',
+'body.cms-theme-wp input:focus,body.cms-theme-wp select:focus,body.cms-theme-wp textarea:focus{border-color:#2271b1!important;box-shadow:0 0 0 1px #2271b1}',
+'body.cms-theme-wp input[type=checkbox],body.cms-theme-wp input[type=radio]{transform:none;accent-color:#2271b1}',
+'body.cms-theme-wp .btn{background:#2271b1!important;border:1px solid #2271b1!important;border-radius:3px!important;padding:8px 16px!important;font-weight:600!important;font-size:13.5px;box-shadow:none;transition:background .15s}',
+'body.cms-theme-wp .btn:hover{transform:none;filter:none;background:#135e96!important;box-shadow:none}',
+'body.cms-theme-wp .btn:active{transform:none}',
+'body.cms-theme-wp .btn2{background:#f6f7f7!important;color:#2271b1!important;border:1px solid #2271b1!important;border-radius:3px!important;padding:7px 13px!important;font-size:13px;font-weight:600;transition:background .15s}',
+'body.cms-theme-wp .btn2:hover{background:#f0f6fb!important;transform:none;box-shadow:none}',
+'body.cms-theme-wp .danger{background:#f6f7f7!important;color:#b32d2e!important;border-color:#b32d2e!important}',
+'body.cms-theme-wp .danger:hover{background:#fcf0f1!important}',
+'body.cms-theme-wp .stats{gap:12px}',
+'body.cms-theme-wp .stat{background:#ffffff!important;border:1px solid #c3c4c7!important;border-radius:4px!important;padding:14px!important;box-shadow:none;transition:none}',
+'body.cms-theme-wp .stat::before{height:3px;background:#2271b1}',
+'body.cms-theme-wp .stat:hover{transform:none;box-shadow:none}',
+'body.cms-theme-wp .stat b{font-size:24px;font-weight:600;letter-spacing:0}.stat span{font-weight:500}',
+'body.cms-theme-wp .item{padding:10px 8px!important;border-bottom:1px solid #f0f0f1!important;border-radius:0;transition:background .15s}',
+'body.cms-theme-wp .item:hover{background:#f6f7f7;transform:none;border-color:transparent}',
+'body.cms-theme-wp .item b{color:#2271b1}',
+'body.cms-theme-wp .badge{background:#edfaef!important;color:#007017!important;padding:2px 8px!important;font-weight:600;border-radius:3px!important}',
+'body.cms-theme-wp .badge.off{background:#fcf0f1!important;color:#b32d2e!important}',
+'body.cms-theme-wp .cmsNotice{background:#ffffff;border:1px solid #c3c4c7;border-left:4px solid #00a32a;border-radius:0;box-shadow:0 1px 1px rgba(0,0,0,.04);padding:11px 14px;color:#1d2327;animation:none}',
+'body.cms-theme-wp .cmsNotice.warn{border-left-color:#dba617;background:#ffffff;color:#1d2327}',
+'body.cms-theme-wp .cmsNotice.err{border-left-color:#d63638;background:#ffffff;color:#1d2327}',
+'body.cms-theme-wp .cmsPlugin{padding:13px 14px;border:1px solid #dcdcde;border-radius:0;background:#ffffff;transition:none}',
+'body.cms-theme-wp .cmsPlugin:hover{transform:none;box-shadow:none;border-color:#c3c4c7}',
+'body.cms-theme-wp .cmsPlugin.active{background:#f0f6fb;border-color:#c5d9ed}',
+'body.cms-theme-wp .cmsPlugin.inactive{opacity:.75}',
+'body.cms-theme-wp .cmsPlugin .acts a{background:#2271b1;padding:6px 13px;border-radius:3px;font-weight:600;box-shadow:none;transition:background .15s}',
+'body.cms-theme-wp .cmsPlugin .acts a:hover{transform:none;filter:none;background:#135e96}',
+'body.cms-theme-wp .cmsPlugin .acts a.deact{background:#f6f7f7;color:#b32d2e;border:1px solid #b32d2e}',
+'body.cms-theme-wp .cmsPlugin.locked{background:#fcf9e8;border-color:#dba617}',
+'body.cms-theme-wp .cmsPlugin .acts a.wa{background:#008a20;box-shadow:none}',
+'body.cms-theme-wp .cmsPlugin .acts a.wa:hover{background:#007017}',
+'body.cms-theme-wp .cmsPlugin .acts a.unlock{background:#f6f7f7;color:#996800;border:1px solid #dba617}',
+'body.cms-theme-wp .badge.paid{background:#fcf9e8!important;color:#996800!important}',
+'body.cms-theme-wp .badge.included{background:#e5f0f8!important;color:#135e96!important}',
+'body.cms-theme-wp .badge.unlocked{background:#edfaef!important;color:#007017!important}',
+'body.cms-theme-wp .cmsTierSum span{padding:4px 10px;font-weight:600;background:#f0f0f1;color:#2c3338;border-radius:3px}',
+'body.cms-theme-wp .cmsSubnav{gap:0;margin-bottom:14px;padding:0;background:transparent;backdrop-filter:none;border:0;border-bottom:1px solid #c3c4c7;border-radius:0;box-shadow:none}',
+'body.cms-theme-wp .cmsSubnav button{min-height:40px;border-radius:0;padding:8px 14px;font-weight:600;color:#2271b1;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}',
+'body.cms-theme-wp .cmsSubnav button:hover{background:transparent;color:#135e96;transform:none}',
+'body.cms-theme-wp .cmsSubnav button:focus-visible{outline:2px solid rgba(34,113,177,.5)}',
+'body.cms-theme-wp .cmsSubnav button.on{background:transparent;color:#1d2327;border-bottom-color:#2271b1;box-shadow:none}',
+'body.cms-theme-wp [data-cms-set-panel]{animation:none}',
+'body.cms-theme-wp .cmsSetGroup{border-top:1px solid #dcdcde;font-weight:700;color:#50575e}',
+'body.cms-theme-wp .cmsWelcome{background:#ffffff;border:1px solid #c3c4c7;border-left:4px solid #2271b1;border-radius:4px;padding:20px;color:#1d2327;box-shadow:none}',
+'body.cms-theme-wp .cmsWelcome h2{color:#1d2327;font-weight:600;letter-spacing:0;font-size:20px}',
+'body.cms-theme-wp .cmsWelcome small{color:#646970!important}',
+'body.cms-theme-wp .cmsWelcome .btn2{background:#f6f7f7!important;color:#2271b1!important;border-color:#2271b1!important}',
+'body.cms-theme-wp .cmsWelcome .btn2:hover{background:#f0f6fb!important}',
+'body.cms-theme-wp #cmsSearch{background:#2c3338!important;color:#f0f0f1!important;border:1px solid #50575e!important;border-radius:3px!important;padding:6px 10px!important;transition:border-color .15s}',
+'body.cms-theme-wp #cmsSearch:focus{width:185px;box-shadow:0 0 0 1px #2271b1}',
+'body.cms-theme-wp #cmsSearch::placeholder{color:#a7aaad}',
+'body.cms-theme-wp #cmsScheme{background:#2c3338!important;color:#f0f0f1!important;border:1px solid #50575e!important;border-radius:3px!important;font-weight:600}',
+'body.cms-theme-wp .cmsToast{background:#1d2327;border:1px solid #50575e;border-left:4px solid #00a32a;padding:12px 16px;border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-weight:600;animation:none}',
+'body.cms-theme-wp .cmsProgress{height:8px;background:#dcdcde;border-radius:0}',
+'body.cms-theme-wp .cmsProgress i{background:#2271b1;background-size:auto;border-radius:0;transition:width .3s ease;animation:none}',
+'body.cms-theme-wp .cmsCheck{border-bottom:1px solid #f0f0f1;transition:background .15s}',
+'body.cms-theme-wp .cmsCheck:hover{background:#f6f7f7}',
+'body.cms-theme-wp .cmsCheck .done{color:#007017}.cmsCheck .todo{color:#996800}',
+'body.cms-theme-wp .cmsCheck a{color:#2271b1;font-weight:600;transition:none}',
+'body.cms-theme-wp .cmsCheck a:hover{transform:none}',
+'body.cms-theme-wp .pill{padding:2px 9px;font-weight:600;border-radius:3px}',
+'body.cms-theme-wp .pill.new{background:#fcf9e8;color:#996800}.pill.confirmed{background:#e5f0f8;color:#135e96}',
+'body.cms-theme-wp .pill.delivered{background:#edfaef;color:#007017}.pill.cancelled{background:#fcf0f1;color:#b32d2e}',
+'body.cms-theme-wp .pill.pending{background:#f5e6ab;color:#996800}',
+'body.cms-theme-wp .cmsEmpty .big{font-size:24px;color:#a7aaad;animation:none}',
+'body.cms-theme-wp .cmsPreview{border:1px solid #c3c4c7;border-radius:4px;box-shadow:none;transition:none}',
+'body.cms-theme-wp .cmsPreview:hover{transform:none}',
+'body.cms-theme-wp .cmsPreviewBtn{border-radius:3px;transition:background .15s}',
+'body.cms-theme-wp .cmsFilterBtns button.on{background:#2271b1!important}',
+'body.cms-theme-wp .cmsBar i{max-width:44px;border-radius:0;background:#2271b1;box-shadow:none;animation:none;transition:none}',
+'body.cms-theme-wp .cmsBar:hover i{filter:none;transform:none}',
+'body.cms-theme-wp .cmsBar:nth-child(2) i{background:#50575e;animation-delay:0s}',
+'body.cms-theme-wp .cmsBar:nth-child(3) i{background:#8c8f94;animation-delay:0s}',
+'body.cms-theme-wp .cmsBar:nth-child(4) i{background:#996800;animation-delay:0s}',
+'body.cms-theme-wp .cmsBar span{font-weight:600}',
+'body.cms-theme-wp .cmsUp{border:1.5px dashed #c3c4c7;border-radius:4px;background:#f6f7f7;transition:border-color .15s,background .15s}',
+'body.cms-theme-wp .cmsUp.drag{border-color:#2271b1;background:#f0f6fb}',
+'body.cms-theme-wp .cmsUp img{border-radius:4px;border:1px solid #dcdcde}',
+'body.cms-theme-wp .cmsToggle{min-height:68px;border:1px solid #c3c4c7;border-radius:4px;background:#ffffff;transition:border-color .15s,background .15s}',
+'body.cms-theme-wp .cmsToggle:hover{border-color:#8c8f94;transform:none;box-shadow:none}',
+'body.cms-theme-wp .cmsToggle:active{transform:none}',
+'body.cms-theme-wp .cmsToggle:has(input:focus-visible){outline:2px solid rgba(34,113,177,.5)}',
+'body.cms-theme-wp .cmsToggleIcon{width:36px;height:36px;border-radius:4px;font-size:15px;background:#f0f0f1;color:#646970;filter:none;opacity:1;transition:background .15s,color .15s}',
+'body.cms-theme-wp .cmsToggleText b{font-size:14.5px;font-weight:600}',
+'body.cms-theme-wp .cmsToggleState{font-weight:700;background:#f0f0f1;color:#646970;border-radius:3px;transition:background .15s,color .15s}',
+'body.cms-theme-wp .cmsSwitch{width:44px;height:24px;background:#8c8f94;box-shadow:none;transition:background .15s}',
+'body.cms-theme-wp .cmsSwitch i{width:18px;height:18px;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s ease}',
+'body.cms-theme-wp .cmsToggle:has(input:checked){border-color:#00a32a;background:#edfaef;box-shadow:none}',
+'body.cms-theme-wp .cmsToggle:has(input:checked) .cmsToggleIcon{background:#b8e6bf;color:#007017;transform:none}',
+'body.cms-theme-wp .cmsToggle:has(input:checked) .cmsToggleState{background:#008a20}',
+'body.cms-theme-wp .cmsToggle:has(input:checked) .cmsSwitch{background:#008a20}',
+'body.cms-theme-wp .cmsToggle:has(input:checked) .cmsSwitch i{transform:translateX(20px)}',
+'body.cms-theme-wp .cmsToggle[data-kind=publish]:has(input:checked){border-color:#2271b1;background:#f0f6fb;box-shadow:none}',
+'body.cms-theme-wp .cmsToggle[data-kind=publish]:has(input:checked) .cmsToggleIcon{background:#cfe8f5;color:#135e96}',
+'body.cms-theme-wp .cmsToggle[data-kind=publish]:has(input:checked) .cmsToggleState{background:#2271b1}',
+'body.cms-theme-wp .cmsToggle[data-kind=publish]:has(input:checked) .cmsSwitch{background:#2271b1}',
+'body.cms-theme-wp .cmsToggleNote{border-radius:0;font-weight:550;background:#f0f6fb;border:1px solid #c5d9ed;border-left:4px solid #2271b1;color:#1d2327;transition:none}',
+'body.cms-theme-wp .cmsToggleNote.warn{background:#fcf9e8;border-color:#f5e6ab;border-left-color:#dba617;color:#1d2327}',
+'body.cms-theme-wp .cmsToggleNote.off{background:#f6f7f7;border-color:#dcdcde;border-left-color:#8c8f94;color:#50575e}',
+'body.cms-theme-wp .cmsCheckToggle{border:1px solid #c3c4c7;border-radius:4px;background:#ffffff;transition:border-color .15s,background .15s}',
+'body.cms-theme-wp .cmsCheckToggle:hover{border-color:#8c8f94}.cmsCheckToggle:active{transform:none}',
+'body.cms-theme-wp .cmsCheckToggle:has(input:focus-visible){outline:2px solid rgba(34,113,177,.5)}',
+'body.cms-theme-wp .cmsCheckToggle:has(input:checked){border-color:#00a32a;background:#edfaef}',
+'body.cms-theme-wp .cmsCheckToggle:has(input:checked) .cmsSwitch{background:#008a20}',
+'body.cms-theme-wp .cmsCheckToggle:has(input:checked) .cmsSwitch i{transform:translateX(20px)}',
+'@media(max-width:900px){body.cms-theme-wp #cmsSidebar{box-shadow:8px 0 24px rgba(0,0,0,.35)}body.cms-theme-wp #cmsContent{margin-top:46px}}',
+'@media(max-width:640px){body.cms-theme-wp .cmsToggle{min-height:64px}body.cms-theme-wp .cmsToggleIcon{width:34px;height:34px;font-size:14px}}',
 ].join('\n');
 var ps=document.createElement('style');ps.textContent=polishCSS;document.head.appendChild(ps);
 
@@ -908,6 +1542,30 @@ function applyScheme(s){document.body.classList.remove('cms-scheme-light','cms-s
  try{localStorage.setItem(CFG.slug+'_scheme',s)}catch(e){}
  var sel=document.getElementById('cmsScheme');if(sel)sel.value=s;}
 window.cmsSetScheme=function(s){applyScheme(s);toast(T('Admin colour scheme: ','অ্যাডমিন রঙের স্কিম: ')+s)};
+/* ---- admin design theme: professional (default) / nova / wp ---- */
+function cmsTheme(){try{var v=localStorage.getItem(CFG.slug+'_theme');
+ if(v==='professional'||v==='nova'||v==='wp')return v;
+ var st=load('settings',{})||{};
+ if(st.admin_theme==='professional'||st.admin_theme==='nova'||st.admin_theme==='wp')return st.admin_theme;
+ }catch(e){}return 'professional'}
+function cmsThemeName(t){return t==='nova'?T('Nova / Futuristic','Nova / Futuristic')
+ :t==='wp'?T('WP Style','WP Style'):T('Professional','Professional')}
+function applyTheme(t){if(t!=='nova'&&t!=='wp')t='professional';
+ document.body.classList.remove('cms-theme-professional','cms-theme-nova','cms-theme-wp');
+ document.body.classList.add('cms-theme-'+t);
+ try{localStorage.setItem(CFG.slug+'_theme',t)}catch(e){}
+ ['cmsTheme','cmsThemeAppearance'].forEach(function(id){
+  var sel=document.getElementById(id);if(sel)sel.value=t;});
+ return t;}
+window.cmsSetTheme=function(t){t=applyTheme(t);
+ try{var st=payCfg();st.admin_theme=t;settings=st;save('settings',settings)}catch(e){}
+ toast(T('Admin design: ','অ্যাডমিন ডিজাইন: ')+cmsThemeName(t))};
+function cmsThemeOptions(){var cur=cmsTheme();
+ return [['professional',T('Professional — calm & serious (default)','Professional — শান্ত ও serious (default)')],
+  ['nova',T('Nova / Futuristic — gradient & glass','Nova / Futuristic — gradient ও glass')],
+  ['wp',T('WP Style — classic familiar admin','WP Style — classic পরিচিত admin')]]
+  .map(function(o){return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')}
+applyTheme(cmsTheme());
 
 function toast(msg){var old=document.querySelector('.cmsToast');if(old)old.remove();
  var t=document.createElement('div');t.className='cmsToast';t.textContent=msg;document.body.appendChild(t);
@@ -924,7 +1582,7 @@ window.addEventListener('beforeunload',function(e){if(cmsDirty){e.preventDefault
 function polishTopbar(){
  var top=document.getElementById('cmsTopbar');if(!top||document.getElementById('cmsSearch'))return;
  var wrap=document.createElement('span');wrap.className='hideM';
- wrap.innerHTML='<input id="cmsSearch" type="search" placeholder="🔎 '+T('Menu search…','মেনু খুঁজুন…')+'" list="cmsMenuList">'
+ wrap.innerHTML='<input id="cmsSearch" type="search" placeholder="'+T('Menu search…','মেনু খুঁজুন…')+'" list="cmsMenuList">'
   +'<datalist id="cmsMenuList">'+MENU.map(function(m){return '<option value="'+esc(menuLabel(m))+'">'}).join('')+'</datalist>'
   +' <select id="cmsScheme" onchange="cmsSetScheme(this.value)" title="'+T('Admin colour scheme','অ্যাডমিন রঙের স্কিম')+'">'
   +['default','light','dark','blue'].map(function(s){return '<option value="'+s+'">'+s[0].toUpperCase()+s.slice(1)+'</option>'}).join('')+'</select>';
@@ -944,34 +1602,34 @@ function setupChecklist(){
  var payOn=Object.keys(s.pay||{}).some(function(k){return s.pay[k]&&s.pay[k].on});
  var steps=[
   [T('Add a logo','Logo বসানো'),!!s.logo,'appearance'],
-  [T('Phone / WhatsApp number','Phone / WhatsApp নম্বর'),!!(s.phone||s.wa),'set'],
-  [T('Address','ঠিকানা (address)'),!!s.address,'set'],
+  [T('Phone / WhatsApp number','Phone / WhatsApp নম্বর'),!!(s.phone||s.wa),'set-general'],
+  [T('Address','ঠিকানা (address)'),!!s.address,'set-general'],
   [T('Turn on a payment method','Payment method চালু'),payOn,'checkout'],
   [T('Choose Features / Plugins ('+feats.on.length+' active)','Features / Plugins বাছাই ('+feats.on.length+' active)'),feats.on.length>0,'features'],
   [T('Add '+(CFG.itemLabel||'Items'),cmsLabel(CFG.itemLabel||'Items')+' যোগ করা'),(typeof items!=='undefined'&&items.length>0),'items']
  ];
  var done=steps.filter(function(x){return x[1]}).length,pct=Math.round(done/steps.length*100);
- return '<div class="card"><h3>🚀 '+T('Setup checklist','Setup checklist')+' — '+pct+'% '+T('ready','ready')+'</h3>'
+ return '<div class="card"><h3>'+T('Setup checklist','Setup checklist')+' — '+pct+'% '+T('ready','ready')+'</h3>'
   +'<div class="cmsProgress"><i style="width:'+pct+'%"></i></div>'
   +steps.map(function(x){return '<div class="cmsCheck"><span class="'+(x[1]?'done':'todo')+'">'+(x[1]?'✓':'○')+'</span> '+esc(x[0])
-   +(x[1]?'':'<a href="#" onclick="tab=\''+x[2]+'\';renderTabs();render();return false">'+T('Do it now →','এখনই করুন →')+'</a>')+'</div>'}).join('')+'</div>';
+   +(x[1]?'':'<a href="#" onclick="'+(x[2]==='set-general'?'cmsSettingsGo(\'general\')':'tab=\''+x[2]+'\';renderTabs();render()')+';return false">'+T('Do it now →','এখনই করুন →')+'</a>')+'</div>'}).join('')+'</div>';
 }
 function recentCard(){
  var list=(typeof orders!=='undefined'?orders:[]).slice(-5).reverse();
- return '<div class="card"><h3>🧾 '+T('Recent ','সাম্প্রতিক ')+esc(cmsLabel(CFG.orderLabel||'Orders'))+'</h3>'
+ return '<div class="card"><h3>'+T('Recent ','সাম্প্রতিক ')+esc(cmsLabel(CFG.orderLabel||'Orders'))+'</h3>'
   +(list.length?list.map(function(o){return '<div class="item"><div><b>'+esc(o.name||T('Customer','কাস্টমার'))+'</b><br><small>'
     +esc(o.time||'')+' · '+esc(o.phone||o.sender_phone||'')+'</small></div>'
     +'<span class="pill '+esc(o.status||'new')+'">'+esc(T(o.status||'new',CMS_UI_BN[o.status||'new']||o.status||'new'))+'</span></div>'}).join('')
-   :'<div class="cmsEmpty"><span class="big">🧾</span>'+T('No '+(CFG.orderLabel||'orders')+' yet', 'এখনো কোনো '+cmsLabel(CFG.orderLabel||'order')+' নেই')+'<br><small>'+T('They will appear here when they arrive from the website','Website থেকে এলেই এখানে দেখাবে')+'</small></div>')
+   :'<div class="cmsEmpty"><span class="big">▥</span>'+T('No '+(CFG.orderLabel||'orders')+' yet', 'এখনো কোনো '+cmsLabel(CFG.orderLabel||'order')+' নেই')+'<br><small>'+T('They will appear here when they arrive from the website','Website থেকে এলেই এখানে দেখাবে')+'</small></div>')
   +'<button class="btn2" onclick="tab=\'orders\';renderTabs();render()">'+T('View all','সব দেখুন')+'</button></div>';
 }
 function quickCard(){
- return '<div class="card"><h3>⚡ '+T('Quick actions','Quick action')+'</h3><div class="row" style="flex-wrap:wrap;gap:8px">'
+ return '<div class="card"><h3>'+T('Quick actions','Quick action')+'</h3><div class="row" style="flex-wrap:wrap;gap:8px">'
   +'<button class="btn" onclick="tab=\'items\';renderTabs();render()">+ '+esc(cmsLabel(CFG.itemLabel||'Item'))+'</button>'
-  +'<button class="btn2" onclick="tab=\'appearance\';renderTabs();render()">🎨 '+T('Logo / colour','লোগো / রঙ')+'</button>'
-  +'<button class="btn2" onclick="tab=\'checkout\';renderTabs();render()">💳 '+T('Payment','পেমেন্ট')+'</button>'
-  +'<button class="btn2" onclick="tab=\'features\';renderTabs();render()">🔌 '+T('Plugins','প্লাগইন')+'</button>'
-  +'<a class="btn2" style="text-decoration:none" href="./index.html" target="_blank" rel="noopener">👁 '+T('View Site','ওয়েবসাইট দেখুন')+'</a>'
+  +'<button class="btn2" onclick="tab=\'appearance\';renderTabs();render()">'+T('Logo / colour','লোগো / রঙ')+'</button>'
+  +'<button class="btn2" onclick="tab=\'checkout\';renderTabs();render()">'+T('Payment','পেমেন্ট')+'</button>'
+  +'<button class="btn2" onclick="tab=\'features\';renderTabs();render()">'+T('Plugins','প্লাগইন')+'</button>'
+  +'<a class="btn2" style="text-decoration:none" href="./index.html" target="_blank" rel="noopener">'+T('View Site','ওয়েবসাইট দেখুন')+'</a>'
   +'</div><p><small>'+T('Tip: press <b>/</b> to open menu search.','Tip: <b>/</b> চাপলেই menu search খুলবে।')+'</small></p></div>';
 }
 
@@ -982,13 +1640,13 @@ function chartCard(){
  list.forEach(function(o){if(st.hasOwnProperty(o.status))st[o.status]++;else st.new++});
  var max=Math.max(1,st.new,st.confirmed,st.delivered,st.cancelled);
  var labels={new:T('New','নতুন'),confirmed:T('Confirmed','নিশ্চিত'),delivered:T('Delivered','ডেলিভারি হয়েছে'),cancelled:T('Cancelled','বাতিল')};
- return '<div class="card"><h3>📊 '+esc(cmsLabel(CFG.orderLabel||'Orders'))+' '+T('overview','সারসংক্ষেপ')+'</h3>'
+ return '<div class="card"><h3>'+esc(cmsLabel(CFG.orderLabel||'Orders'))+' '+T('overview','সারসংক্ষেপ')+'</h3>'
   +'<div class="cmsChart">'+Object.keys(st).map(function(k){
     var h=Math.max(7,Math.round(st[k]/max*82));
     return '<div class="cmsBar"><b>'+st[k]+'</b><i style="height:'+h+'px"></i><span>'+labels[k]+'</span></div>'}).join('')
   +'</div><p><small>'+T('Total '+list.length+' — live view by status.','মোট '+list.length+'টা — status অনুযায়ী live ছবি।')+'</small></p></div>';
 }
-function countUp(){
+function countUp(){if(!document.body.classList.contains('cms-theme-nova'))return; /* count-up only in Nova theme */
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  [].slice.call(document.querySelectorAll('.stat b')).forEach(function(el){
   var target=parseFloat(String(el.textContent).replace(/[^0-9.]/g,''));
@@ -1011,10 +1669,12 @@ function polishDashboard(){
 function polishPlugins(){
  var v=document.getElementById('view');if(!v||v.querySelector('.cmsPluginBar'))return;
  var bar=document.createElement('div');bar.className='card cmsPluginBar';
- bar.innerHTML='<div class="cmsToolbar" style="margin:0"><input type="search" placeholder="🔎 '+T('Plugin search…','প্লাগইন খুঁজুন…')+'" oninput="cmsPluginFilter()">'
+ bar.innerHTML='<div class="cmsToolbar" style="margin:0"><input type="search" placeholder="'+T('Plugin search…','প্লাগইন খুঁজুন…')+'" oninput="cmsPluginFilter()">'
   +'<span class="cmsFilterBtns"><button class="btn2 on" data-f="all" onclick="cmsPluginState(this)">'+T('All','সব')+'</button>'
   +'<button class="btn2" data-f="active" onclick="cmsPluginState(this)">'+T('Active','চালু')+'</button>'
-  +'<button class="btn2" data-f="inactive" onclick="cmsPluginState(this)">'+T('Inactive','বন্ধ')+'</button></span>'
+  +'<button class="btn2" data-f="inactive" onclick="cmsPluginState(this)">'+T('Inactive','বন্ধ')+'</button>'
+  +'<button class="btn2" data-f="included" onclick="cmsPluginState(this)">'+T('Included','Included')+'</button>'
+  +'<button class="btn2" data-f="paid" onclick="cmsPluginState(this)">'+T('Paid add-ons','Paid add-on')+'</button></span>'
   +'<small id="cmsPluginCount"></small></div>';
  var first=v.querySelector('.card');v.insertBefore(bar,first?first.nextSibling:null);
  cmsPluginFilter();
@@ -1027,7 +1687,10 @@ window.cmsPluginFilter=function(){
  var f=(document.querySelector('.cmsFilterBtns button.on')||{}).dataset;
  f=f?f.f:'all';var shown=0;
  [].slice.call(document.querySelectorAll('.cmsPlugin')).forEach(function(r){
-  var ok=r.textContent.toLowerCase().indexOf(q)>=0&&(f==='all'||r.classList.contains(f));
+  var tierOk=f==='all'||(f==='included'&&r.getAttribute('data-tier')==='included')
+   ||(f==='paid'&&/^paid_/.test(r.getAttribute('data-tier')||''))
+   ||r.classList.contains(f);
+  var ok=r.textContent.toLowerCase().indexOf(q)>=0&&tierOk;
   r.style.display=ok?'':'none';if(ok)shown++;});
  [].slice.call(document.querySelectorAll('#view .card')).forEach(function(c){
   var rows=c.querySelectorAll('.cmsPlugin');if(!rows.length)return;
@@ -1035,7 +1698,15 @@ window.cmsPluginFilter=function(){
  var cnt=document.getElementById('cmsPluginCount');if(cnt)cnt.textContent=T(shown+' plugin(s) shown',shown+' plugin দেখাচ্ছে');
 };
 function polishAppearance(){
- var v=document.getElementById('view');if(!v||v.querySelector('.cmsPreview'))return;
+ var v=document.getElementById('view');if(!v)return;
+ if(!v.querySelector('.cmsThemeCard')){
+  var tc=document.createElement('div');tc.className='card cmsThemeCard';
+  tc.innerHTML='<h3>'+T('Admin design theme','অ্যাডমিন ডিজাইন থিম')+'</h3>'
+   +'<label>'+T('Design theme','ডিজাইন থিম')+'</label>'
+   +'<select id="cmsThemeAppearance" onchange="cmsSetTheme(this.value)">'+cmsThemeOptions()+'</select>'
+   +'<p><small>'+T('Professional (default) · Nova / Futuristic · WP Style — also in Settings &gt; General.','Professional (default) · Nova / Futuristic · WP Style — Settings &gt; General-এও আছে।')+'</small></p>';
+  v.insertBefore(tc,v.firstChild);}
+ if(v.querySelector('.cmsPreview'))return;
  var card=v.querySelector('.card');if(!card)return;
  var p=document.createElement('div');p.className='cmsPreview';p.innerHTML='<div class="cmsPreviewBar" id="cmsPvBar"></div>'
   +'<div class="cmsPreviewBody"><b id="cmsPvTitle"></b><br><small>'+T('Live preview — colour/logo changes show here instantly','Live preview — colour/logo বদলালেই এখানে দেখাবে')+'</small><br><br>'
@@ -1055,7 +1726,7 @@ function polishAppearance(){
   var el=document.getElementById(id);if(el)el.addEventListener('input',upd);});
  upd();
  var sc=document.createElement('div');sc.className='card';
- sc.innerHTML='<h3>🖥 '+T('Admin colour scheme','অ্যাডমিন রঙের স্কিম')+'</h3><p><small>'+T('Choose the admin panel colour theme.','Admin-এর নিজের রঙের theme বাছুন।')+'</small></p>'
+ sc.innerHTML='<h3>'+T('Admin colour scheme','অ্যাডমিন রঙের স্কিম')+'</h3><p><small>'+T('Choose the admin panel colour theme.','Admin-এর নিজের রঙের theme বাছুন।')+'</small></p>'
   +['default','light','dark','blue'].map(function(s){
    return '<button class="btn2" style="margin-right:6px" onclick="cmsSetScheme(\''+s+'\')">'+s[0].toUpperCase()+s.slice(1)+'</button>'}).join('');
  v.appendChild(sc);
@@ -1069,7 +1740,7 @@ function polishLists(){
   if(c.querySelector('.cmsEmpty')||c.querySelector('.item')||c.querySelector('input'))return;
   if(/নেই|empty|no /i.test(c.textContent)&&c.textContent.length<220){
    var d=document.createElement('div');d.className='cmsEmpty';
-   d.innerHTML='<span class="big">📭</span><button class="btn2" onclick="tab=\'items\';renderTabs();render()">+ '+esc(cmsLabel(CFG.itemLabel||'Add'))+'</button>';
+   d.innerHTML='<span class="big">▭</span><button class="btn2" onclick="tab=\'items\';renderTabs();render()">+ '+esc(cmsLabel(CFG.itemLabel||'Add'))+'</button>';
    c.appendChild(d);}});
 }
 
@@ -1132,7 +1803,7 @@ function cmsHandleImageFile(file,input,box,onDone){
     throw new Error(T('Image is still large after compression ('+Math.round(r.bytes/1024)+'KB) — it cannot be kept in browser storage; use a URL or a smaller image','Compress করেও ছবি বড় ('+Math.round(r.bytes/1024)+'KB) — browser storage-এ রাখা যাবে না, URL ব্যবহার করুন বা ছোট ছবি দিন'));
    if(input){input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));}
    cmsUpPreview(box,value);
-   cmsImgStatus(box,(serverUrl?T('✅ Uploaded to server','✅ Server-এ upload হয়েছে'):T('✅ Uploaded (saved in this browser; will go to the server once connected)','✅ Upload হয়েছে (এই browser-এ save হবে; server connect হলে server-এ যাবে)'))
+   cmsImgStatus(box,(serverUrl?T('✓ Uploaded to server','✓ Server-এ upload হয়েছে'):T('✓ Uploaded (saved in this browser; will go to the server once connected)','✓ Upload হয়েছে (এই browser-এ save হবে; server connect হলে server-এ যাবে)'))
     +' · '+r.width+'×'+r.height+' · '+Math.round(r.bytes/1024)+'KB'
     +(r.origBytes>r.bytes?T(' (was ',' (আগে ')+Math.round(r.origBytes/1024)+'KB)':''));
    if(onDone)onDone(value,r);
@@ -1143,9 +1814,9 @@ function cmsHandleImageFile(file,input,box,onDone){
     cmsUpPreview(box,r.dataUrl);
     cmsImgStatus(box,T('⚠️ Server upload failed (','⚠️ Server upload হয়নি (')+err.message+T(') — image kept in this browser · ',') — ছবি এই browser-এ রাখা হলো · ')+Math.round(r.bytes/1024)+'KB');
     if(onDone)onDone(r.dataUrl,r);
-   }else cmsImgStatus(box,'❌ '+err.message);
+   }else cmsImgStatus(box,'✕ '+err.message);
   });
- }).catch(function(err){cmsImgStatus(box,'❌ '+err.message)});
+ }).catch(function(err){cmsImgStatus(box,'✕ '+err.message)});
 }
 function cmsUpPreview(box,value){
  var img=box.querySelector('img'),rm=box.querySelector('.cmsUpRemove');
@@ -1157,7 +1828,7 @@ function cmsImageWidget(input,onDone){
  input.dataset.cmsUp='1';
  var box=document.createElement('div');box.className='cmsUp';
  box.innerHTML='<img alt="" style="display:none">'
-  +'<div class="row"><button type="button" class="btn2">📤 '+T('Upload image','ছবি আপলোড করুন')+'</button>'
+  +'<div class="row"><button type="button" class="btn2">'+T('Upload image','ছবি আপলোড করুন')+'</button>'
   +'<button type="button" class="btn2 danger cmsUpRemove" style="display:none">'+T('Remove','সরান')+'</button></div>'
   +'<small>'+T('Or drag &amp; drop an image here · you can also paste a URL above · the image is resized/compressed automatically','অথবা ছবি এখানে drag &amp; drop করুন · উপরে URL-ও বসাতে পারবেন · ছবি নিজে resize/compress হবে')+'</small>'
   +'<small class="cmsUpStatus"></small>'
@@ -1225,12 +1896,12 @@ function cmsToggleNoteSync(){
      n=document.getElementById('cmsToggleNote');
  if(!a||!p||!n)return;
  var msg,cls='';
- if(p.checked&&a.checked){msg=T('✅ Live — shown on the website and orders/bookings can be taken.','✅ Live — website-এ দেখাবে এবং order/booking নেওয়া যাবে।')}
+ if(p.checked&&a.checked){msg=T('✓ Live — shown on the website and orders/bookings can be taken.','✓ Live — website-এ দেখাবে এবং order/booking নেওয়া যাবে।')}
  else if(p.checked&&!a.checked){cls='warn';
   msg=T('⚠️ Publish is ON but Available is OFF — it will show as “Unavailable” on the website and cannot be ordered. Turn Available ON when stock arrives.','⚠️ Publish ON, কিন্তু Available OFF — website-এ “Unavailable” হিসেবে দেখাবে, order নেওয়া যাবে না। Stock এলে Available ON করুন।')}
  else if(!p.checked&&a.checked){cls='off';
-  msg=T('👁 Available is ON but Publish is OFF — the item is ready, but hidden from the website.','👁 Available ON, কিন্তু Publish OFF — item ready, তবে website-এ দেখাবে না (hidden)।')}
- else{cls='off';msg=T('🚫 Both are OFF — the item is hidden from the website and cannot be ordered.','🚫 দুটোই OFF — item website-এ দেখাবেও না, order-ও নেওয়া যাবে না।')}
+  msg=T('Available is ON but Publish is OFF — the item is ready, but hidden from the website.','Available ON, কিন্তু Publish OFF — item ready, তবে website-এ দেখাবে না (hidden)।')}
+ else{cls='off';msg=T('Both are OFF — the item is hidden from the website and cannot be ordered.','দুটোই OFF — item website-এ দেখাবেও না, order-ও নেওয়া যাবে না।')}
  n.textContent=msg;n.className='cmsToggleNote '+cls;
 }
 function cmsToggleCard(input,kind,icon,title,hint){
@@ -1260,8 +1931,8 @@ function enhanceToggles(){
   var aLab=a.closest('label'),pLab=p.closest('label');
   var anchor=aLab||a;
   anchor.parentNode.insertBefore(grid,anchor);
-  grid.appendChild(cmsToggleCard(a,'available','📦',T('Available','Available'),availHint));
-  grid.appendChild(cmsToggleCard(p,'publish','🌐',T('Publish on site','ওয়েবসাইটে প্রকাশ করুন'),T('Shown to customers on the website','ওয়েবসাইটে কাস্টমারদের দেখাবে')));
+  grid.appendChild(cmsToggleCard(a,'available','◉',T('Available','Available'),availHint));
+  grid.appendChild(cmsToggleCard(p,'publish','◎',T('Publish on site','ওয়েবসাইটে প্রকাশ করুন'),T('Shown to customers on the website','ওয়েবসাইটে কাস্টমারদের দেখাবে')));
   if(aLab)aLab.remove();
   if(pLab)pLab.remove();
   /* drop the old <br><br> spacer before the Save button */

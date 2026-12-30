@@ -35,6 +35,7 @@ function settings(){
  var s=load('settings',{})||{};
  s.biz=s.biz||CFG.biz||'';s.wa=s.wa||'8801323579979';s.phone=s.phone||fmtPhone(s.wa);
  s.address=s.address||'';s.email=s.email||'';s.logo=s.logo||'';
+ s.footer=footerCfg(s);
  if(s.delivery==null)s.delivery=CFG.delivery?60:0;
  var dp=defaultPay();s.pay=s.pay||{};
  METHODS.forEach(function(m){s.pay[m.id]=Object.assign({},dp[m.id],s.pay[m.id]||{});
@@ -183,12 +184,177 @@ function mountStandalone(){
  },true);
 }
 
+/* ---------- footer: organized columns + CMS-editable + subtle credit ----------
+   Every site footer gets the same calm structure, inheriting the site's own
+   footer colours (currentColor) so each design keeps its identity:
+   brand + about + social | link columns | contact, then a bottom bar with
+   the client's copyright on the left and a small, muted provider credit on
+   the right — visible, but never shouting over the client's brand.
+   Edited in CMS > Appearance > Footer (settings.footer). Rich hand-built
+   footers (grid columns already) keep their columns and only gain the
+   bottom bar, unless the owner saves footer text/columns in the CMS. */
+var CREDIT={text:'Crafted by',name:'Shohanuzzaman',
+ url:'https://shohanuzzaman-omi.github.io/portfolio/'};
+function footerCfg(s){
+ var f=(s&&s.footer)||{};
+ return{about:f.about||'',copyright:f.copyright||'',
+  col1_title:f.col1_title||'',col1_links:f.col1_links||'',
+  col2_title:f.col2_title||'',col2_links:f.col2_links||'',
+  social:Object.assign({facebook:'',instagram:'',youtube:'',linkedin:''},f.social||{}),
+  credit_on:f.credit_on!==false};
+}
+function parseLinks(txt){
+ return String(txt||'').split('\n').map(function(l){
+  var p=l.split('|');if(p.length<2)return null;
+  var label=p[0].trim(),url=p.slice(1).join('|').trim();
+  if(!label||!url)return null;
+  if(!/^(https?:\/\/|#|\/|\.\/)/.test(url))url='https://'+url;
+  return{label:label,url:url};}).filter(Boolean).slice(0,8);
+}
+var SOCIAL_ICONS={
+ facebook:'<path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/>',
+ instagram:'<path d="M12 8.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8zm0-2.1a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm6.9-.3a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0zM12 4.2c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9 0 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.8-1.3-3.9-3.9-.1-1-.1-1.3-.1-3.8s0-2.8.1-3.8c.1-2.6 1.3-3.8 3.9-3.9 1-.1 1.3-.1 3.8-.1z"/>',
+ youtube:'<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/>',
+ linkedin:'<path d="M6.9 8.6H4V20h2.9V8.6zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.9c0-1.4.6-2.3 1.9-2.3 1.2 0 1.8.8 1.8 2.3V20H20v-6.6z"/>',
+ whatsapp:'<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/>'};
+function socialHTML(s,fc){
+ var items=[];
+ if(s.wa)items.push(['whatsapp','https://wa.me/'+String(s.wa).replace(/\D/g,''),'WhatsApp']);
+ ['facebook','instagram','youtube','linkedin'].forEach(function(k){
+  var u=(fc.social[k]||'').trim();if(!u)return;
+  if(!/^https?:\/\//.test(u))u='https://'+u;
+  items.push([k,u,k.charAt(0).toUpperCase()+k.slice(1)]);});
+ if(!items.length)return '';
+ return '<div class="cmsFootSocial">'+items.map(function(it){
+  return '<a href="'+esc(it[1])+'" target="_blank" rel="noopener" aria-label="'+esc(it[2])+'" title="'+esc(it[2])+'">'
+   +'<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">'+SOCIAL_ICONS[it[0]]+'</svg></a>';
+ }).join('')+'</div>';
+}
+function footerStyle(){
+ if(document.getElementById('cmsFootStyle'))return;
+ var st=document.createElement('style');st.id='cmsFootStyle';
+ st.textContent=
+  '.cmsFoot{max-width:1180px;margin:0 auto;padding:0 20px}'
+  +'.cmsFootGrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:34px;padding:44px 0 30px;text-align:left}'
+  +'.cmsFootBrand{font-size:21px;font-weight:800;letter-spacing:.2px;line-height:1.25}'
+  +'.cmsFootAbout{opacity:.78;font-size:14px;line-height:1.65;margin:12px 0 0;max-width:340px}'
+  +'.cmsFoot h4{margin:4px 0 14px;font-size:13px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;opacity:.92}'
+  +'.cmsFootCol a,.cmsFootCol span{display:block;font-size:14px;line-height:1.5;padding:4px 0;opacity:.78;color:inherit;text-decoration:none}'
+  +'.cmsFootCol a{transition:opacity .2s,transform .2s}'
+  +'.cmsFootCol a:hover{opacity:1;transform:translateX(3px)}'
+  +'.cmsFootSocial{display:flex;gap:10px;margin-top:18px}'
+  +'.cmsFootSocial a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:inherit;'
+  +'border:1px solid color-mix(in srgb,currentColor 32%,transparent);opacity:.85;transition:.25s}'
+  +'.cmsFootSocial a:hover{opacity:1;transform:translateY(-3px);border-color:currentColor}'
+  +'.cmsFootNote{opacity:.55;font-size:12.5px;line-height:1.6;padding:0 0 18px;text-align:left}'
+  +'.cmsFootBar{border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);'
+  +'display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding:16px 0 64px;font-size:13px}'
+  +'.cmsFootCopy{opacity:.72}'
+  +'.cmsFootCredit,.cmsFootCredit span{display:inline!important}'
+  +'.cmsFootCredit{flex:none;font-size:12px;opacity:.5;letter-spacing:.3px;transition:opacity .25s;white-space:nowrap}'
+  +'.cmsFootCredit:hover{opacity:.92}'
+  +'.cmsFootBar a{display:inline!important;padding:0!important}'
+  +'.cmsFootCredit a{color:inherit;text-decoration:none;font-weight:650;'
+  +'border-bottom:1px dotted color-mix(in srgb,currentColor 55%,transparent);padding-bottom:1px}'
+  +'.cmsFootCredit .cmsFootAdmin{margin-right:16px;font-weight:500;border-bottom:0}'
+  +'.cmsFootGrid.c3{grid-template-columns:1.6fr 1fr 1.2fr}'
+  +'@media(max-width:860px){.cmsFootGrid,.cmsFootGrid.c3{grid-template-columns:1fr 1fr;gap:26px;padding:36px 0 24px}}'
+  +'@media(max-width:520px){.cmsFootGrid{grid-template-columns:1fr;gap:22px}'
+  +'.cmsFootBar{flex-direction:column;align-items:flex-start;gap:6px}}';
+ document.head.appendChild(st);
+}
+function bottomBarHTML(s,fc,biz,hasAdmin){
+ var year=new Date().getFullYear();
+ var copy=fc.copyright||((biz||'This business')+'. All rights reserved.');
+ var h='<div class="cmsFootBar"><span class="cmsFootCopy">© '+year+' '+esc(copy)+'</span>';
+ h+='<span class="cmsFootCredit">';
+ if(hasAdmin)h+='<a class="cmsFootAdmin" href="admin.html">Admin</a>';
+ if(fc.credit_on)h+='<span aria-hidden="true">✦</span> '+esc(CREDIT.text)+' '
+  +'<a href="'+CREDIT.url+'" target="_blank" rel="noopener">'+esc(CREDIT.name)+'</a>';
+ h+='</span></div>';
+ return h;
+}
+function applyFooter(){
+ var foot=document.querySelector('footer');
+ if(!foot||foot.dataset.cmsFooter)return;
+ foot.dataset.cmsFooter='1';
+ footerStyle();
+ var s=settings(),fc=footerCfg(s);
+ /* harvest what the site already says, so nothing true is lost */
+ var brandEl=foot.querySelector('.logo,.foot-brand b,b'),brandTxt='';
+ if(brandEl){var bc=brandEl.cloneNode(true);
+  [].slice.call(bc.querySelectorAll('small,svg')).forEach(function(x){x.remove()});
+  brandTxt=bc.textContent.replace(/\s+/g,' ').trim();}
+ var biz=s.biz||brandTxt
+  ||document.title.split(/[—|·-]/)[0].trim();
+ var paras=[].slice.call(foot.querySelectorAll('p')).map(function(p){return p.textContent.trim()}).filter(Boolean);
+ var demoNote=paras.filter(function(t){return /demo|ডেমো|নমুনা|sample/i.test(t)})[0]||'';
+ var hours=paras.filter(function(t){return /প্রতিদিন|সকাল|open|am|pm|টা/i.test(t)&&t!==demoNote})[0]||'';
+ var about=fc.about||paras.filter(function(t){return t!==demoNote&&t!==hours&&t.length>25})[0]||'';
+ var hasAdmin=!!foot.querySelector('a[href$="admin.html"]');
+ var rich=!!foot.querySelector('.fgrid,.cols,.foot-grid,.foot-brand');
+ var edited=!!(fc.about||fc.col1_links||fc.col2_links);
+ /* drop the old loud developer line everywhere */
+ [].slice.call(foot.querySelectorAll('p,a')).forEach(function(el){
+  if(/About the developer/.test(el.textContent)&&el.closest('p'))el.closest('p').remove();});
+ if(rich&&!edited){
+  [].slice.call(foot.querySelectorAll('a[href$="admin.html"]')).forEach(function(a){a.remove()});
+  /* keep the hand-built columns; just organise the bottom */
+  var wrap=foot.querySelector('.wrap')||foot;
+  var holder=document.createElement('div');
+  holder.className=wrap===foot?'cmsFoot':'';
+  holder.innerHTML=socialHTML(s,fc)+bottomBarHTML(s,fc,biz,hasAdmin);
+  if(wrap===foot)foot.appendChild(holder);
+  else{var bar=document.createElement('div');bar.className='cmsFoot';
+   bar.innerHTML=holder.innerHTML;foot.appendChild(bar);}
+  return;
+ }
+ /* organised rebuild (simple footers, or owner-edited footer) */
+ var navLinks=[],seen={};
+ [].slice.call(document.querySelectorAll('nav a[href^="#"],header a[href^="#"]'))
+  .forEach(function(a){
+   var label=a.textContent.trim(),url=a.getAttribute('href');
+   if(!label||label.length>28||seen[url]||url==='#'||url==='#top'||/whatsapp/i.test(label)||label===biz)return;
+   seen[url]=1;navLinks.push({label:label,url:url});});
+ navLinks=navLinks.slice(0,6);
+ var col1=parseLinks(fc.col1_links),col2=parseLinks(fc.col2_links);
+ if(!col1.length)col1=navLinks;
+ function colHTML(title,links){
+  if(!links.length)return '';
+  return '<div class="cmsFootCol"><h4>'+esc(title)+'</h4>'
+   +links.map(function(l){return '<a href="'+esc(l.url)+'">'+esc(l.label)+'</a>'}).join('')+'</div>';
+ }
+ var contact='<div class="cmsFootCol"><h4>Contact</h4>';
+ if(s.address)contact+='<span data-cms="address">📍 '+esc(s.address)+'</span>';
+ else if(hours)contact+='<span>'+esc(hours)+'</span>';
+ if(s.phone)contact+='<a href="tel:+88'+esc(String(s.phone).replace(/\D/g,'').replace(/^88/,''))+'">📞 '+esc(s.phone)+'</a>';
+ if(s.wa)contact+='<a href="https://wa.me/'+esc(String(s.wa).replace(/\D/g,''))+'" target="_blank" rel="noopener">💬 WhatsApp</a>';
+ if(s.email)contact+='<a href="mailto:'+esc(s.email)+'">✉️ '+esc(s.email)+'</a>';
+ contact+='</div>';
+ foot.innerHTML='<div class="cmsFoot"><div class="cmsFootGrid'+(col2.length?'':' c3')+'">'
+  +'<div><div class="cmsFootBrand" data-cms="biz">'+esc(biz)+'</div>'
+  +(about?'<p class="cmsFootAbout">'+esc(about)+'</p>':'')
+  +socialHTML(s,fc)+'</div>'
+  +colHTML(fc.col1_title||'Explore',col1)
+  +colHTML(fc.col2_title||'Quick links',col2)
+  +contact
+  +'</div>'
+  +(demoNote?'<p class="cmsFootNote">'+esc(demoNote)+'</p>':'')
+  +bottomBarHTML(s,fc,biz,hasAdmin)
+  +'</div>';
+}
+
 /* ---------- feature registry (modules.js): preset + admin overrides ---------- */
 function features(){
  var type=CFG.type||CFG.mode||'order';
  var overrides=load('features',null);
- if(window.CoreCMSModules)return CoreCMSModules.resolveFeatures(type,overrides||{});
- return{type:type,state:{checkout:true},on:['checkout'],unknown:[]};
+ /* plugin tiers: paid add-ons beyond the preset stay OFF on the site
+    unless the provider granted an entitlement (local demo: unlock code
+    in admin; server: cms_plugin_entitlements) — tampering with the
+    saved features alone cannot switch a paid plugin on. */
+ var ent=load('entitlements',{})||{};
+ if(window.CoreCMSModules)return CoreCMSModules.resolveFeatures(type,overrides||{},ent);
+ return{type:type,state:{checkout:true},on:['checkout'],unknown:[],locked:[]};
 }
 function featureOn(id){return !!features().state[id]}
 function moduleSettings(id){
@@ -227,7 +393,8 @@ function applyModules(){
 window.CoreCMS={settings:settings,saveSettings:saveSettings,METHODS:METHODS,enabledMethods:enabledMethods,
  applySettings:applySettings,validatePayment:validatePayment,CFG:CFG,money:money,fmtPhone:fmtPhone,
  features:features,featureOn:featureOn,moduleSettings:moduleSettings,applyModules:applyModules,
+ applyFooter:applyFooter,footerCfg:footerCfg,CREDIT:CREDIT,
  VERSION:(window.CoreCMSModules?CoreCMSModules.VERSION:'1.0.0')};
-document.addEventListener('DOMContentLoaded',function(){applySettings();applyModules();
+document.addEventListener('DOMContentLoaded',function(){applyFooter();applySettings();applyModules();
  if(featureOn('checkout')){mountCheckout();mountStandalone()}});
 })();
